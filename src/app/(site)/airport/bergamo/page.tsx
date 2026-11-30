@@ -14,8 +14,22 @@ const CANONICAL = '/airport/bergamo';
 // Generic transfer asset. No Bergamo-specific photograph exists in the project,
 // so the alt text describes what the image actually shows rather than implying
 // it is a picture of BGY.
-const HERO_IMAGE = '/images/airport-transfer.webp';
-const HERO_ALT = 'A private transfer vehicle at an airport pickup point';
+/**
+ * Image swapped away from /images/airport-transfer.webp, which had two
+ * problems: a visible "ITALY REVIEW" watermark burned into the bottom-left
+ * corner, meaning it is a third party's image, and the photograph itself
+ * showed a rank of metered taxis in a town piazza, not an airport at all —
+ * so the previous alt text, "A private transfer vehicle at an airport pickup
+ * point", described something the picture did not contain.
+ *
+ * The replacement is a Pexels photograph (free to use, commercial use
+ * permitted, no attribution required, modification permitted), with no
+ * watermark, no branding and no identifiable people. The alt text below
+ * describes what is actually visible and does not claim it is Bergamo.
+ */
+const HERO_IMAGE = '/images/airport-kerbside-transfer.jpg';
+const HERO_ALT =
+    'A white minivan waiting at an airport terminal kerbside under a canopy, with a second vehicle behind it';
 const WHATSAPP =
     'https://wa.me/923148932631?text=Hi%2C%20I%27d%20like%20a%20quote%20for%20a%20private%20transfer%20from%20Bergamo%20Airport%20(BGY).';
 
