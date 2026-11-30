@@ -32,7 +32,24 @@ const JsonLd = () => {
     "@type": ["LocalBusiness", "TaxiService"],
     "@id": "https://www.italytaxiservice.com/#localbusiness",
     "name": "Italy Taxi Service",
-    "description": "Professional private taxi and transfer service across Italy. NCC-licensed drivers, fixed prices, airport transfers, city-to-city rides, and private tours.",
+    /* Accuracy: this description previously read "Professional private taxi
+       and transfer service across Italy. NCC-licensed drivers, fixed prices,
+       airport transfers, city-to-city rides, and private tours."
+
+       "fixed prices" was removed and must not come back. It contradicts the
+       pages themselves, which state that every journey is quoted individually
+       from its own details — a machine-readable claim fighting the visible
+       content is worse than either alone.
+
+       "NCC-licensed drivers" stays. The owner has confirmed that all drivers
+       hold NCC licences, so it is a supported statement of fact.
+
+       Note that NCC licensing is not the same thing as automatic access to
+       every ZTL: that varies by comune and generally needs separate
+       registration, so do not expand this into a universal ZTL-access claim.
+       Do not add fleet, pricing, availability or service guarantees here
+       either; the same rule as the removed aggregateRating below. */
+    "description": "Private transfer enquiries for journeys between airports, cities and destinations across Italy, with NCC-licensed drivers.",
     "url": "https://www.italytaxiservice.com",
     "email": "italytaxiservicee@gmail.com",
     "logo": "https://www.italytaxiservice.com/icon.svg",
@@ -40,14 +57,13 @@ const JsonLd = () => {
     "priceRange": "€€€",
     "currenciesAccepted": "EUR",
     "paymentAccepted": "Cash, Credit Card",
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
-      ],
-      "opens": "00:00",
-      "closes": "23:59"
-    },
+    /* openingHoursSpecification was removed. It declared 00:00 to 23:59 on all
+       seven days, which is a machine-readable 24/7 availability claim. The
+       owner has confirmed that cover is "subject to availability", so that
+       declaration was not true, and it contradicted the pages themselves,
+       which describe early and late journeys as requestable rather than
+       guaranteed. Do not reinstate it, and do not replace it with invented
+       hours — omitting the property says nothing, which is correct here. */
     "areaServed": {
       "@type": "Country",
       "name": "Italy"
