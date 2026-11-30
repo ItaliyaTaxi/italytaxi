@@ -54,7 +54,14 @@ const JsonLd = () => {
     "email": "italytaxiservicee@gmail.com",
     "logo": "https://www.italytaxiservice.com/icon.svg",
     "image": "https://www.italytaxiservice.com/images/hero.webp",
-    "priceRange": "€€€",
+    /* priceRange was removed. "€€€" is a price signal, and this business has
+       no price list at all — every journey is quoted individually from its own
+       details, which is what the pages themselves say. A machine-readable
+       price band fighting the visible content is worse than either alone, the
+       same reasoning that removed "fixed prices" from the description above.
+       Owner-approved on 2026-11-30. Do not reinstate it, and do not replace it
+       with an invented band or a "from" price. currenciesAccepted stays: it
+       says what we are paid in, not what anything costs. */
     "currenciesAccepted": "EUR",
     "paymentAccepted": "Cash, Credit Card",
     /* openingHoursSpecification was removed. It declared 00:00 to 23:59 on all
