@@ -1108,9 +1108,20 @@ export const routes: RouteData[] = [
     {
         slug: 'rome-fiumicino-to-civitavecchia-taxi', from: 'Rome Fiumicino Airport', to: 'Civitavecchia Port',
         title: 'Rome Fiumicino to Civitavecchia Port Taxi Transfer', hero_image: '/images/cruise-port-transfer.webp',
-        description: 'Direct private transfer from Rome Fiumicino Airport to Civitavecchia cruise port. Ideal for cruise passengers who need to reach their ship quickly and reliably, with flight tracking and a confirmed pickup time.',
-        distance: '~70 km', duration: '~1 hour', price: '€110',
-        highlights: ['Airport-to-ship direct transfer', 'Flight tracking for cruise embarkation', 'Help with luggage', 'No train changes', 'Fixed all-inclusive price'],
+        // Explicit metaDescription so this route does not fall back to the
+        // route template's generic string, which asserts "Professional
+        // English-speaking drivers" — a claim the owner has not confirmed.
+        metaDescription: 'Private transfer from Rome Fiumicino Airport to Civitavecchia cruise port, from €190. Flight tracking, a confirmed pickup time and NCC-licensed drivers.',
+        description: 'Direct private transfer from Rome Fiumicino Airport to Civitavecchia cruise port, from €190 for a car and €210 for a van. Ideal for cruise passengers who need to reach their ship reliably, with flight tracking and a confirmed pickup time.',
+        // Price corrected 2026-12-01. This entry published "€110", which was
+        // €80 BELOW the owner's actual rate for this route and was live. His
+        // Civitavecchia rates are from €190 (car, up to 3 passengers and 3
+        // bags), from €210 (van, up to 7 / 10 bags) and from €230 (van, 8 /
+        // 10 bags), in either direction. Shown as "from" on his instruction —
+        // never as a fixed price. "Help with luggage" removed: luggage
+        // assistance is NOT provided.
+        distance: '~70 km', duration: '~1 hour', price: 'from €190',
+        highlights: ['Airport-to-ship direct transfer', 'Flight tracking for cruise embarkation', 'Car from €190, van from €210', 'No train changes', 'Tolls, road charges and parking included'],
         faqs: [
             { q: 'How long does it take from Fiumicino to Civitavecchia?', a: 'About 1 hour by road (around 70 km), making it the fastest, most reliable way to reach your cruise on embarkation day.' },
             { q: 'Is this transfer good for catching a cruise?', a: 'Yes — it is one of our most popular cruise-day transfers. We track your flight and build in a buffer so you reach the ship with time to spare.' },

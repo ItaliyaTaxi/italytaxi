@@ -548,20 +548,21 @@ export const extraRoutesFinal: RouteData[] = [
   },
   {
     "slug": "civitavecchia-to-rome-fiumicino-taxi",
+    "price": "from €190",
     "from": "Civitavecchia Cruise Port",
     "to": "Rome Fiumicino Airport",
     "title": "Civitavecchia Cruise Port to Rome Fiumicino Airport Taxi Transfer",
     "hero_image": "/images/rome airport.webp",
-    "description": "Ending your cruise at Civitavecchia and flying home from Rome Fiumicino? Our private transfer meets you at the port after disembarkation and drives you directly to the airport, around 70 km away. No shuttles, no train changes and no dragging luggage across platforms, just a fixed price and a comfortable door-to-door ride.",
+    "description": "Ending your cruise at Civitavecchia and flying home from Rome Fiumicino? Our private transfer meets you at the port after disembarkation and drives you directly to the airport, around 70 km away. Rates start from €190 for a car and €210 for a van, agreed before you travel — no shuttles, no train changes, no dragging luggage across platforms.",
     "distance": "~70 km",
     "duration": "~1 h – 1 h 15 min",
     "highlights": [
       "Private door-to-door transfer from Civitavecchia cruise port to Rome Fiumicino Airport",
       "Driver meets you after disembarkation with a name sign, no queuing for shuttles or trains",
-      "Fixed price agreed at booking, with no hidden extras",
-      "English-speaking, licensed drivers who know the port and airport routes",
-      "Comfortable vehicles for couples, families and groups, with help loading luggage",
-      "Available 24 hours a day, seven days a week, matched to your flight"
+      "Car from €190, van from €210, van for eight from €230",
+      "NCC-licensed drivers who know the port and airport routes",
+      "Vehicles matched to your party — car takes 3 passengers and 3 bags, van up to 7 and 10 bags",
+      "Early and late transfers can be requested, subject to availability"
     ],
     "faqs": [
       {
@@ -577,24 +578,24 @@ export const extraRoutesFinal: RouteData[] = [
         "a": "We suggest leaving a generous buffer, since disembarkation timing is not always fully within your control and you also need time for the drive and airport check-in. Share your flight and ship details when you book and we will help you choose a sensible pickup time."
       },
       {
-        "q": "Is the price fixed or does it change with traffic?",
-        "a": "The price is agreed when you book and stays fixed for the journey. It does not increase because of traffic or the time of day, so you know the full cost before you travel."
+        "q": "How much is it, and can the price change with traffic?",
+        "a": "Rates start from €190 for a car carrying up to 3 passengers and 3 bags, from €210 for a van carrying up to 7 passengers and up to 10 bags, and from €230 for a van carrying 8. Your exact figure is agreed in writing when you book and does not increase because of traffic or the time of day."
       },
       {
-        "q": "Do your drivers speak English?",
-        "a": "Yes, our transfers are provided by English-speaking, licensed drivers who are familiar with the port and the routes to Fiumicino. They can help with directions, luggage and any questions during the journey."
+        "q": "Who will be driving?",
+        "a": "An NCC-licensed driver — noleggio con conducente, the Italian category for pre-booked private hire — familiar with the port and the routes to Fiumicino."
       },
       {
         "q": "What vehicles are available and will there be room for my luggage?",
-        "a": "We offer sedans, minivans, the Mercedes V-Class and minibuses to suit different group sizes. When you book we ask how many passengers and bags you have so we can assign a vehicle with enough space for both people and cruise luggage."
+        "a": "A car takes up to 3 passengers and 3 bags; a van takes up to 7 passengers and up to 10 bags, or 8 passengers with up to 10 bags. For a larger party we arrange additional vehicles. When you book we ask how many passengers and bags you have so the right vehicle is assigned for both people and cruise luggage."
       },
       {
         "q": "Can I book a transfer for an early morning or late night flight?",
-        "a": "Yes, our service runs 24 hours a day, seven days a week. Whether your ship arrives early or your flight departs late, we can arrange a transfer to match your schedule."
+        "a": "Early-morning and late-evening transfers can be requested and are arranged subject to availability. Tell us your disembarkation time and your flight time when you ask, and we will confirm whether we can cover it before you commit."
       }
     ],
     "metaTitle": "Civitavecchia to Rome Fiumicino Airport Transfer",
-    "metaDescription": "Private taxi transfer from Civitavecchia cruise port to Rome Fiumicino Airport. Meet at the port, fixed price, English-speaking drivers and 24/7 door-to-door",
+    "metaDescription": "Private taxi transfer from Civitavecchia cruise port to Rome Fiumicino Airport, from €190. Meet at the port, NCC-licensed drivers, door-to-door.",
     "imageAlt": "Private transfer vehicle waiting at Civitavecchia cruise port for the drive to Rome Fiumicino Airport",
     "sections": [
       {
@@ -646,10 +647,10 @@ export const extraRoutesFinal: RouteData[] = [
         ]
       },
       {
-        "h2": "Fixed Pricing & 24/7 Booking",
+        "h2": "What the Transfer Costs",
         "p": [
-          "The price for your Civitavecchia to Fiumicino transfer is agreed when you book and stays fixed for the journey. It does not change with traffic or the time of day, so you know the cost of your ride before you travel and can budget with confidence.",
-          "Because cruise arrivals and flight departures happen at all hours, our service operates 24 hours a day, seven days a week. Whether your ship docks early in the morning or your flight leaves late in the evening, we can arrange a transfer to match.",
+          "Rates for this route start from €190 for a car carrying up to 3 passengers and 3 bags, from €210 for a van carrying up to 7 passengers and up to 10 bags, and from €230 for a van carrying 8. Your exact figure is agreed in writing when you book, and it covers motorway tolls, road charges, fuel and parking.",
+          "Cruise arrivals and flight departures happen at awkward hours. Early-morning and late-evening transfers can be requested and are arranged subject to availability, so tell us your disembarkation and flight times when you ask.",
           "Booking is straightforward, and our team is available to answer questions about timing, vehicles or the meeting arrangements at the port. Reach out whenever suits you and we will confirm the details for a smooth, direct ride to your flight home."
         ]
       }
@@ -658,20 +659,21 @@ export const extraRoutesFinal: RouteData[] = [
   },
   {
     "slug": "rome-to-civitavecchia-taxi",
+    "price": "from €190",
     "from": "Rome",
     "to": "Civitavecchia Cruise Port",
     "title": "Rome to Civitavecchia Cruise Port Taxi Transfer",
     "hero_image": "/images/hero.webp",
-    "description": "Travelling from Rome to Civitavecchia cruise port? Our private transfer collects you at your hotel door and drives the roughly 80 km northwest straight to the correct ship terminal. No dragging luggage onto trains or hunting for the port shuttle, just a fixed price, English-speaking drivers and stress-free timing before boarding.",
+    "description": "Travelling from Rome to Civitavecchia cruise port? Our private transfer collects you at your hotel door and drives the roughly 80 km northwest straight to the correct ship terminal. Rates start from €190 for a car and €210 for a van, agreed in writing before you travel, with no trains to change and no port shuttle to hunt for.",
     "distance": "~80 km",
     "duration": "~1 h 15 – 1 h 30 min",
     "highlights": [
       "Door-to-door pickup from any Rome hotel or address",
       "Drop-off at the exact Civitavecchia cruise terminal for your ship",
-      "Fixed price agreed at booking, with no surprise extras",
-      "English-speaking, professional local drivers",
-      "Available 24/7, including very early departures",
-      "Luggage assistance and space for cruise-sized bags"
+      "Car from €190, van from €210, van for eight from €230",
+      "NCC-licensed drivers",
+      "Early departures can be requested, subject to availability",
+      "Space for cruise-sized bags — car takes 3, van up to 10"
     ],
     "faqs": [
       {
@@ -688,7 +690,7 @@ export const extraRoutesFinal: RouteData[] = [
       },
       {
         "q": "Is the price fixed?",
-        "a": "Yes. Your fare is agreed as a fixed price at the time of booking, based on the route, vehicle and number of passengers. There is no meter and no surprise surcharge, so you know the full cost of the transfer in advance."
+        "a": "Rates for this route start from €190 for a car carrying up to 3 passengers and 3 bags, from €210 for a van carrying up to 7 passengers and up to 10 bags, and from €230 for a van carrying 8. Those are starting rates — your exact figure depends on your address and your party, and it is confirmed in writing before you book. There is no meter, and the agreed figure covers motorway tolls, road charges, fuel and parking."
       },
       {
         "q": "Can you collect me from any hotel in Rome?",
@@ -696,15 +698,15 @@ export const extraRoutesFinal: RouteData[] = [
       },
       {
         "q": "How much luggage can I bring?",
-        "a": "We assign a vehicle to fit your group and bags, from a sedan for couples to a minivan, Mercedes V-Class or minibus for larger parties. Tell us your passenger and suitcase count when booking so we allocate enough space, and your driver will help with loading."
+        "a": "A car takes up to 3 passengers and 3 bags; a van takes up to 7 passengers and up to 10 bags, or 8 passengers with up to 10 bags. For a larger party we arrange additional vehicles. Tell us your passenger and suitcase count when booking so the right vehicle is assigned."
       },
       {
         "q": "Do you operate early in the morning?",
-        "a": "Yes. Our service runs 24 hours a day, seven days a week, which suits the early starts that cruise departures often require. Whatever time your pickup needs to be, we can schedule a driver to get you to the port on time."
+        "a": "Early-morning pickups can be requested and are arranged subject to availability, which is what cruise departures usually need. Tell us your boarding cut-off when you ask and we will confirm whether we can cover the time before you commit."
       }
     ],
     "metaTitle": "Rome to Civitavecchia Cruise Port Taxi | Private Transfer",
-    "metaDescription": "Private taxi transfer from your Rome hotel to Civitavecchia cruise port. Door pickup, drop at your ship's terminal, fixed price, English drivers, 24/7 booking.",
+    "metaDescription": "Private taxi transfer from your Rome hotel to Civitavecchia cruise port, from €190. Door pickup, drop at your ship's terminal, NCC-licensed drivers.",
     "imageAlt": "Private transfer vehicle waiting outside a Rome hotel for a Civitavecchia cruise port transfer",
     "sections": [
       {
@@ -712,14 +714,14 @@ export const extraRoutesFinal: RouteData[] = [
         "p": [
           "Civitavecchia is Rome's main cruise port, sitting on the coast roughly 80 kilometres northwest of the city centre. Most major cruise lines sailing the Mediterranean call here, and passengers staying in Rome need a reliable way to reach the port well before their ship departs. A private transfer removes the guesswork from that journey.",
           "Our door-to-door service collects you directly from your Rome hotel and drives you straight to Civitavecchia, dropping you as close as permitted to the correct cruise terminal. The trip usually takes around one hour and fifteen minutes to one hour and thirty minutes, depending on traffic, your hotel's location and the time of day.",
-          "Because embarkation day tends to be busy and a little stressful, we focus on making this leg simple. You get a fixed price confirmed in advance, an English-speaking driver, and a vehicle chosen to fit your party and its luggage comfortably."
+          "Because embarkation day tends to be busy and a little stressful, we focus on making this leg simple. Rates start from €190 for a car and €210 for a van, your figure is confirmed in writing before you travel, and the vehicle is chosen to fit your party and its luggage comfortably."
         ]
       },
       {
         "h2": "Why a Private Transfer to Your Ship",
         "p": [
           "The main public alternative is a train from Rome to Civitavecchia station, followed by a shuttle or walk to the port terminals. That means hauling suitcases through a busy station, managing a change, and then a further transfer at the far end, all while keeping an eye on your boarding time. With cruise luggage in tow, it can be genuinely tiring.",
-          "A private transfer replaces all of that with a single, direct ride. Your driver loads the bags, drives you the whole way, and helps unload at the terminal, so you handle your luggage only when it suits you. There are no tickets to buy, no platforms to find, and no shuttle queue at the port.",
+          "A private transfer replaces all of that with a single, direct ride from your hotel door to the terminal. There are no tickets to buy, no platforms to find, no change to make and no shuttle queue at the port.",
           "For families, older travellers or anyone carrying several large cases, the difference is significant. You travel together in one comfortable vehicle, keep your belongings with you throughout, and arrive at the terminal without having split the journey into multiple stressful stages."
         ]
       },
@@ -751,16 +753,16 @@ export const extraRoutesFinal: RouteData[] = [
         "h2": "Vehicles, Luggage & Groups",
         "p": [
           "We match the vehicle to your group and its bags. A comfortable sedan suits couples and solo travellers, while a spacious minivan works well for families and small groups who need more room for cruise luggage. Larger parties can travel together and avoid splitting across multiple cars.",
-          "For those wanting extra comfort or space, a Mercedes V-Class offers a premium ride with generous room for passengers and cases. Bigger groups can be accommodated in a minibus, keeping everyone and their luggage in a single vehicle for the trip to the port.",
+          "A van carries up to 7 passengers with up to 10 bags, or 8 passengers with up to 10 bags, which keeps a family or a group together with their cases in one vehicle for the trip to the port. Beyond eight we arrange additional vehicles and quote the party together.",
           "Cruise travellers rarely pack light, so luggage capacity matters. Let us know how many passengers and how many large suitcases you have when booking, and we will assign a vehicle with enough space. Your driver assists with loading and unloading at both ends."
         ]
       },
       {
-        "h2": "Fixed Pricing & 24/7 Booking",
+        "h2": "What the Transfer Costs",
         "p": [
-          "Your fare is agreed as a fixed price when you book, based on the route, vehicle and party size. There is no meter ticking in traffic and no unexpected surcharge on arrival, so you know the cost of your Rome to Civitavecchia transfer before the day begins.",
-          "Cruise departures often require early starts, and our service runs 24 hours a day, seven days a week to match. Whether your pickup is at dawn or later in the morning, we can schedule a driver to have you at the port in good time.",
-          "Booking is straightforward: provide your Rome hotel, your ship and sailing details, your boarding cut-off and your group size, and we will confirm the vehicle and a recommended pickup time. English-speaking drivers and clear communication make the whole arrangement easy from start to finish."
+          "Rates for this route start from €190 for a car carrying up to 3 passengers and 3 bags, from €210 for a van carrying up to 7 passengers and up to 10 bags, and from €230 for a van carrying 8. Those are starting rates rather than a tariff; your figure is agreed in writing when you book, and there is no meter ticking in traffic.",
+          "Cruise departures often require early starts. Early-morning pickups can be requested and are arranged subject to availability, so give us your boarding cut-off and we will recommend a pickup time.",
+          "Booking is straightforward: provide your Rome hotel, your ship and sailing details, your boarding cut-off and your group size, and we will confirm the vehicle and the figure before you commit."
         ]
       }
     ],
@@ -768,20 +770,21 @@ export const extraRoutesFinal: RouteData[] = [
   },
   {
     "slug": "civitavecchia-to-rome-taxi",
+    "price": "from €190",
     "from": "Civitavecchia Cruise Port",
     "to": "Rome",
     "title": "Civitavecchia Cruise Port to Rome Taxi Transfer",
     "hero_image": "/images/hero.webp",
-    "description": "Step off your ship at Civitavecchia and travel straight into Rome with a private door-to-door transfer. Your English-speaking driver meets you at the terminal, helps with luggage, and drives the roughly 80 km to your hotel or into the historic centre for a relaxed day of sightseeing.",
+    "description": "Step off your ship at Civitavecchia and travel straight into Rome with a private door-to-door transfer. Your driver meets you at the terminal and drives the roughly 80 km to your hotel or into the historic centre. Rates start from €190 for a car and €210 for a van, agreed before you travel.",
     "distance": "~80 km",
     "duration": "~1 h 15 – 1 h 30 min",
     "highlights": [
       "Driver meets you right at the Civitavecchia cruise terminal with a name sign",
       "Direct door-to-door service to any Rome hotel or address, no changes",
       "Wait-and-return shore excursion option with a return planned well before all-aboard time",
-      "Fixed price agreed at booking, with no meters and no surprise surcharges",
-      "English-speaking drivers who know the port procedures and Rome traffic",
-      "Comfortable sedans, minivans, Mercedes V-Class and minibuses for any group"
+      "Car from €190, van from €210, van for eight from €230 — no meters",
+      "NCC-licensed drivers who know the port procedures and Rome traffic",
+      "Car for up to 3 passengers and 3 bags, van for up to 7 or 8 with up to 10 bags"
     ],
     "faqs": [
       {
@@ -806,15 +809,15 @@ export const extraRoutesFinal: RouteData[] = [
       },
       {
         "q": "What vehicles do you offer for cruise transfers?",
-        "a": "We offer comfortable sedans for couples, minivans for families, the Mercedes V-Class for extra comfort, and minibuses for larger groups. Tell us your passenger numbers and how much luggage you have so we send a vehicle with enough space."
+        "a": "A car takes up to 3 passengers and 3 bags; a van takes up to 7 passengers and up to 10 bags, or 8 passengers with up to 10 bags. For a larger party we arrange additional vehicles. Tell us your passenger and suitcase count when booking so the right vehicle is assigned."
       },
       {
-        "q": "How do we book and is the price fixed?",
-        "a": "You can book any time, day or night. Share your ship details, passenger and luggage numbers, your Rome destination or excursion plan, and your timings. The fare is fixed and agreed at booking, with no meters and no surprise surcharges."
+        "q": "How much does it cost and how do we book?",
+        "a": "Rates start from €190 for a car carrying up to 3 passengers and 3 bags, from €210 for a van carrying up to 7 passengers and up to 10 bags, and from €230 for a van carrying 8. Share your ship details, passenger and luggage numbers, your Rome destination and your timings, and we confirm your exact figure in writing before you book. There are no meters and no surprise surcharges."
       }
     ],
     "metaTitle": "Civitavecchia Port to Rome Taxi | Private Transfer",
-    "metaDescription": "Private transfer from Civitavecchia cruise port to Rome hotels or a wait-and-return shore excursion. Meet at the terminal, fixed price, English drivers, 24/7",
+    "metaDescription": "Private transfer from Civitavecchia cruise port to Rome hotels or a wait-and-return shore excursion, from €190. Meet at the terminal, NCC-licensed drivers.",
     "imageAlt": "Private transfer vehicle waiting at Civitavecchia cruise port for the drive to Rome",
     "sections": [
       {
@@ -863,15 +866,15 @@ export const extraRoutesFinal: RouteData[] = [
         "h2": "Vehicles, Luggage & Groups",
         "p": [
           "We match the vehicle to your party and your bags. A comfortable sedan suits couples and solo travellers, while a spacious minivan works well for families and small groups who want extra room. Cruise luggage tends to be bulky, so having the right size vehicle matters.",
-          "For larger parties or those wanting a touch more comfort, the Mercedes V-Class is a popular choice, and a minibus covers bigger groups travelling together. When you book, tell us how many passengers and how many cases you have so we can send a vehicle with enough space.",
+          "For larger parties a van carries up to 7 passengers with up to 10 bags, or 8 passengers with up to 10 bags, and beyond that we arrange additional vehicles. When you book, tell us how many passengers and how many cases you have so the right vehicle is sent.",
           "Every transfer is private, meaning only your party rides in the car. There is no sharing with strangers and no waiting for a vehicle to fill. This is especially welcome after a long flight or a full cruise itinerary when you simply want a calm, direct ride."
         ]
       },
       {
-        "h2": "Fixed Pricing & 24/7 Booking",
+        "h2": "What the Transfer Costs",
         "p": [
-          "Your fare is fixed and agreed when you book, so you know the cost before the journey begins. There is no meter ticking in traffic and no unexpected additions on arrival. Cruise days often start very early or finish late, and a clear price up front removes one worry from the day.",
-          "You can book at any time, day or night, which suits the varied schedules of ships arriving and departing Civitavecchia. Early morning disembarkations and late returns are all part of normal cruise-port work for us.",
+          "Rates start from €190 for a car carrying up to 3 passengers and 3 bags, from €210 for a van carrying up to 7 passengers and up to 10 bags, and from €230 for a van carrying 8. Your figure is agreed when you book, so you know the cost before the journey begins — no meter ticking in traffic and nothing added on arrival.",
+          "Cruise days often start very early or finish late. Early-morning disembarkations and late returns can be requested and are arranged subject to availability.",
           "To reserve, share your ship details, the number of passengers and bags, your Rome destination or excursion plan, and your key timings. We confirm the arrangements so everything is clear before you sail. If your plans change, get in touch and we will do our best to adjust."
         ]
       }
