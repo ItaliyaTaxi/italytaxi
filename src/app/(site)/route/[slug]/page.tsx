@@ -117,7 +117,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
                             </div>
 
                             {/* Highlights */}
-                            <h2 className="text-2xl font-bold text-navy mb-6">What's Included</h2>
+                            <h2 className="text-2xl font-bold text-navy mb-6">What&apos;s Included</h2>
                             <ul className="space-y-3 mb-10">
                                 {route.highlights.map((highlight, i) => (
                                     <li key={i} className="flex items-center gap-3">
@@ -134,7 +134,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
                             <p className="text-gray-400 text-sm mb-8">Fixed quote before you travel · Professional drivers · Free cancellation</p>
                             <BookingForm sourceName="Route Page" />
                             <div className="mt-8 flex flex-col items-center gap-4">
-                                <p className="text-gray-400 text-xs text-center">Need help? Contact us 24/7</p>
+                                <p className="text-gray-400 text-xs text-center">Questions? Message us and we will come back to you</p>
                                 <a
                                     href="https://wa.me/923148932631"
                                     target="_blank"
@@ -178,7 +178,16 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
                         )}
 
                         <div className="bg-[#0F1C2E] text-white rounded-2xl p-6 grid sm:grid-cols-2 gap-3 text-sm">
-                            {['Fixed price — agreed before you travel', 'Real-time flight monitoring', 'Meet & greet with name sign', 'Professional English-speaking drivers', '24/7 availability', 'Free waiting time after landing', 'Clean, modern vehicles', 'Quote confirmed before you travel'].map((s, i) => (
+                            {/* Accuracy pass 2026-12-02, applied across all 131 pages on this
+                                template. Removed: "Fixed price — agreed before you travel" (the
+                                owner publishes starting rates as "from €X" and has asked that they
+                                never be called fixed) and "24/7 availability" (confirmed FALSE —
+                                availability depends on availability). Retained: English-speaking
+                                drivers and the Mercedes models in STANDARD_VEHICLES above, both
+                                confirmed TRUE by the owner on 2026-12-01. "Meet & greet with name
+                                sign" softened to the arrangement itself, which is what is
+                                confirmed. Waiting wording now matches Terms §5. */}
+                            {['Price agreed in writing before you travel', 'Real-time flight monitoring', 'Meet & greet at arrivals', 'Professional English-speaking drivers', 'Early and late journeys on request', 'Complimentary waiting after landing', 'Clean, modern vehicles', 'Quote confirmed before you book'].map((s, i) => (
                                 <p key={i} className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-gold shrink-0" /> {s}</p>
                             ))}
                         </div>

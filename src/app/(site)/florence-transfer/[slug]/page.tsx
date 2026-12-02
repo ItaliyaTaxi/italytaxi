@@ -42,8 +42,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         ? `${t.dest.name} to ${t.airport.short} Airport Transfer`
         : `${t.airport.short} Airport to ${t.dest.name} Transfer`;
     const description = dep
-        ? `Private departure transfer from ${t.dest.name} (${t.dest.area}) to ${t.airport.name}. Fixed price, on-time pickup, ${t.leg.duration} journey (${t.leg.distance}), luggage assistance.`
-        : `Private transfer from ${t.airport.name} to ${t.dest.name} (${t.dest.area}). Fixed price, ${t.leg.duration} (${t.leg.distance}), meet & greet and flight monitoring.`;
+        ? `Private departure transfer from ${t.dest.name} (${t.dest.area}) to ${t.airport.name}. Price agreed before you travel, on-time pickup, ${t.leg.duration} journey (${t.leg.distance}).`
+        : `Private transfer from ${t.airport.name} to ${t.dest.name} (${t.dest.area}). Price agreed before you travel, ${t.leg.duration} (${t.leg.distance}), meet & greet and flight monitoring.`;
     const url = `${SITE}/florence-transfer/${slug}`;
     const shortTitle = dep ? `${t.dest.name} to ${t.airport.short} Transfer` : `${t.airport.short} to ${t.dest.name} Transfer`;
     const alt = dep
@@ -91,8 +91,8 @@ export default async function FlorenceTransferPage({ params }: { params: Promise
         { q: `How early should I leave ${dest.name} for ${airport.short} Airport?`, a: `${airport.recommendedArrival} The transfer itself takes about ${leg.duration} (${leg.distance}), so your driver recommends a pickup time that comfortably covers the drive and check-in.` },
         { q: `Where does the driver collect me at ${dest.name}?`, a: `Your driver arrives at ${dest.name} in ${dest.area} at the agreed time, helps with your luggage and drives you directly to your departure terminal at ${airport.name}.` },
         { q: `Will the driver help with my luggage?`, a: `Yes — the driver loads and unloads your bags at both ${dest.name} and the airport terminal, so departure day is hands-free.` },
-        { q: `Is the price fixed?`, a: `Yes. Your fare is fixed and agreed in advance with no meter and no hidden charges. The final price depends on vehicle type, passenger count, luggage, pickup time and season.` },
-        { q: `Can I book a very early or late departure?`, a: `Yes — private departure transfers run 24/7, ideal for the early flights common at ${airport.short} when public transport is limited or not yet running.` },
+        { q: `How is the price worked out?`, a: `Each transfer is quoted on its own details and confirmed in writing before you travel — no meter, no hidden charges, and nothing added afterwards without your agreement. The figure depends on vehicle type, passenger count, luggage, pickup time and season.` },
+        { q: `Can I book a very early or late departure?`, a: `Early departures can be requested and are arranged subject to availability, which suits the early flights common at ${airport.short} when public transport is limited or not yet running. Tell us your flight time and we will confirm before you book.` },
         { q: `What happens if my flight time changes?`, a: `Just tell us the new time and we re-schedule your pickup accordingly — straightforward when arranged in advance.` },
         { q: `Is this a private transfer?`, a: `Yes — it is fully private, door-to-door, for your party only, with no shared rides or extra stops between ${dest.name} and ${airport.name}.` },
         { q: `Can you enter Florence's ZTL to collect me?`, a: `Yes. Our NCC-licensed vehicles are pre-registered for Florence's restricted-traffic (ZTL) zone, so we can reach your door where standard visitors' cars would risk fines.` },
@@ -108,11 +108,11 @@ export default async function FlorenceTransferPage({ params }: { params: Promise
             : isCountry
                 ? `Yes — we drive you all the way to the entrance of ${dest.name} in ${dest.area}, including the country roads that trains and buses do not serve.`
                 : `Yes — we reach ${dest.name} door-to-door, including streets inside Florence's ZTL restricted-traffic zone that rental cars cannot enter without fines.` },
-        { q: `Can I pay online and is the price fixed?`, a: `Yes — the fare is fixed and agreed before travel with no meter, and secure online payment is available.` },
+        { q: `How do I pay?`, a: `Cash to the driver on the day is the standard default. Card payment (Visa and Mastercard) is taken through a secure online payment link, and bank transfer is available for pre-approved advance bookings. The fare is agreed before you travel, with no meter.` },
         { q: `Do you provide child seats?`, a: `Yes, infant, toddler and booster seats are available on request — just add your children's ages when booking.` },
         { q: `How much luggage is included?`, a: `Tell us the number of passengers and bags and we assign the right vehicle, from a sedan up to a minivan or larger, so everything fits comfortably.` },
         { q: `Can I book last minute or on WhatsApp?`, a: `Yes, subject to availability — you can request a quote and confirm by WhatsApp or online. Booking ahead is recommended in peak season to guarantee your vehicle.` },
-        { q: `Is the ${airport.short} to ${dest.name} transfer available 24/7?`, a: `Yes, transfers run around the clock, including very early and late arrivals when public transport ${isPisa ? 'between Pisa and Florence' : 'in Florence'} is limited.` },
+        { q: `Can you collect me for a very early or very late flight?`, a: `Early and late transfers can be requested and are arranged subject to availability — which is when public transport ${isPisa ? 'between Pisa and Florence' : 'in Florence'} is most limited. Send your flight number and landing time and we will confirm whether we can cover it before you commit.` },
     ];
 
     const webPageSchema = {
@@ -133,7 +133,7 @@ export default async function FlorenceTransferPage({ params }: { params: Promise
             <ServiceSchema
                 name={h1}
                 description={dep
-                    ? `Fixed-price private departure transfer from ${dest.name}, ${dest.area}, to ${airport.name}. On-time pickup, luggage assistance and door-to-door service.`
+                    ? `Private departure transfer from ${dest.name}, ${dest.area}, to ${airport.name}. On-time pickup, a price agreed before you travel and door-to-door service.`
                     : `Fixed-price private transfer from ${airport.name} to ${dest.name}, ${dest.area}. Meet & greet, flight monitoring and door-to-door service.`}
                 url={`${SITE}/florence-transfer/${slug}`}
                 image={`${SITE}${HERO_IMG}`}
@@ -145,7 +145,7 @@ export default async function FlorenceTransferPage({ params }: { params: Promise
                 titleTop={dep ? `Private Transfer from ${dest.name} to` : `Private Transfer from ${airport.short} Airport to`}
                 titleBottom={dep ? `${airport.short} Airport` : dest.name}
                 description={dep
-                    ? `Fixed-price, on-time private transfer from ${dest.name} in ${dest.area} to ${airport.name} for your departure. ${leg.distance} · ${leg.duration} · luggage assistance included.`
+                    ? `On-time private transfer from ${dest.name} in ${dest.area} to ${airport.name} for your departure. ${leg.distance} · ${leg.duration} · door-to-door.`
                     : `Fixed-price, door-to-door private transfer from ${airport.name} to ${dest.name} in ${dest.area}. ${leg.distance} · ${leg.duration} · meet & greet and flight monitoring included.`}
                 backgroundImage={HERO_IMG}
                 buttonText="Book Your Transfer"
@@ -180,7 +180,7 @@ export default async function FlorenceTransferPage({ params }: { params: Promise
                         <div className="bg-[#F8F9FA] p-5 rounded-2xl text-center col-span-2 md:col-span-1">
                             <Euro className="w-6 h-6 text-gold mx-auto mb-2" />
                             <p className="text-xs text-gray-500 uppercase font-bold tracking-widest mb-1">Pricing</p>
-                            <p className="text-navy font-extrabold">Fixed price</p>
+                            <p className="text-navy font-extrabold">Agreed in advance</p>
                         </div>
                     </div>
                     <div className="flex flex-wrap gap-4 mb-4">
@@ -198,7 +198,7 @@ export default async function FlorenceTransferPage({ params }: { params: Promise
                                 Departure day should be the easy part of your trip. A private transfer from {dest.name} to {airport.name} means a professional driver arrives at your {placeWord} on time, loads your luggage and takes you directly to the correct departure terminal — no waiting for a taxi, no train connections and no watching a meter in traffic.
                             </p>
                             <p className="text-gray-700 leading-relaxed mb-4">
-                                It is the most reliable way to leave {dest.area}: an <strong>on-time pickup</strong>, a <strong>private vehicle</strong> for your party only, a <strong>comfortable door-to-door ride</strong> and <strong>luggage assistance</strong> at both ends — all for a fixed, all-inclusive price agreed in advance.
+                                It is the most reliable way to leave {dest.area}: an <strong>on-time pickup</strong>, a <strong>private vehicle</strong> for your party only and a <strong>comfortable door-to-door ride</strong> — for an all-inclusive price agreed in writing before you travel.
                             </p>
                         </>
                     ) : (
@@ -207,7 +207,7 @@ export default async function FlorenceTransferPage({ params }: { params: Promise
                                 Arriving at {airport.name} and heading to {dest.name}? A private transfer is the most comfortable way to begin your time in {isCountry ? 'Tuscany' : 'Florence'}. Instead of {isPisa ? 'taking the train to Pisa Centrale and changing for Florence with your luggage' : 'queuing for a taxi or riding the tram with your bags'}, a professional, English-speaking driver meets you in the arrivals hall, helps with your luggage and drives you directly to {isLandmark ? dest.name : `the door of ${dest.name}`} in {dest.area}.
                             </p>
                             <p className="text-gray-700 leading-relaxed mb-4">
-                                {airport.blurb} Every transfer includes <strong>real-time flight monitoring</strong>, <strong>meet &amp; greet</strong>, <strong>luggage assistance</strong> and a fixed, all-inclusive fare — a genuine door-to-door service with no meter and no hidden charges.
+                                {airport.blurb} Every transfer includes <strong>real-time flight monitoring</strong>, <strong>meet &amp; greet</strong> and an all-inclusive fare agreed before you travel — a genuine door-to-door service with no meter and no hidden charges.
                             </p>
                         </>
                     )}
@@ -216,10 +216,10 @@ export default async function FlorenceTransferPage({ params }: { params: Promise
                     <h2 className="text-2xl font-bold text-navy mt-12 mb-4">{dep ? 'Why Book a Departure Transfer?' : 'Why Choose a Private Transfer'}</h2>
                     <p className="text-gray-700 leading-relaxed mb-4">
                         {dep
-                            ? `On departure day, certainty matters. A pre-booked transfer from ${dest.name} gives you a confirmed pickup time, a fixed price with no surprises and a chauffeur who knows the fastest route to ${airport.short} — so you avoid the wait for a taxi, the luggage struggle on public transport and any risk of missing check-in.`
+                            ? `On departure day, certainty matters. A pre-booked transfer from ${dest.name} gives you a confirmed pickup time, a price agreed in advance with no surprises and a chauffeur driving you directly to ${airport.short} — so you avoid the wait for a taxi, the luggage struggle on public transport and any risk of missing check-in.`
                             : isPisa
-                                ? `From Pisa, the alternatives are slow: the train involves a walk or shuttle to Pisa Centrale, a change and a further ride to Florence's Santa Maria Novella, then a taxi or walk to ${dest.name} with your bags. A private transfer removes every step — one fixed price, a driver waiting for your flight and a direct ${leg.distance} ride to ${dest.name}.`
-                                : `Public options from ${airport.short} each have drawbacks: the tram to the centre means managing luggage and a final walk, the taxi rank can queue at peak times, and ride-sharing is limited in Florence. A private transfer removes all of that — one fixed price, a confirmed driver and a direct ride to ${dest.name}.`}
+                                ? `From Pisa, the alternatives are slow: the train involves a walk or shuttle to Pisa Centrale, a change and a further ride to Florence's Santa Maria Novella, then a taxi or walk to ${dest.name} with your bags. A private transfer removes every step — one price agreed in advance, a driver waiting for your flight and a direct ${leg.distance} ride to ${dest.name}.`
+                                : `Public options from ${airport.short} each have drawbacks: the tram to the centre means managing luggage and a final walk, the taxi rank can queue at peak times, and ride-sharing is limited in Florence. A private transfer removes all of that — one price agreed in advance, a confirmed driver and a direct ride to ${dest.name}.`}
                     </p>
 
                     {/* Florence ZTL / access note */}
@@ -239,7 +239,7 @@ export default async function FlorenceTransferPage({ params }: { params: Promise
                             <ol className="space-y-2 text-gray-700 mb-4 list-decimal list-inside">
                                 <li><strong>Confirmed pickup time:</strong> we recommend a pickup that covers the drive plus airport check-in.</li>
                                 <li><strong>Driver at the entrance:</strong> your chauffeur arrives at {dest.name} and meets you there.</li>
-                                <li><strong>Luggage assistance:</strong> the driver loads your bags into a clean, private vehicle.</li>
+                                <li><strong>Space for your bags:</strong> a clean, private vehicle sized to your party and luggage count.</li>
                                 <li><strong>Direct transfer:</strong> a non-stop ride to the correct departure terminal at {airport.name}.</li>
                                 <li><strong>Flight-aware scheduling:</strong> tell us your flight and we time the pickup for a comfortable margin.</li>
                             </ol>
@@ -251,7 +251,7 @@ export default async function FlorenceTransferPage({ params }: { params: Promise
                                 <li><strong>Flight monitoring:</strong> we track your flight, so the driver is timed to your actual landing.</li>
                                 <li><strong>Meet &amp; greet:</strong> your driver waits in the arrivals hall with a name sign.</li>
                                 <li><strong>Free waiting time:</strong> a grace period covers passport control and baggage reclaim.</li>
-                                <li><strong>Luggage assistance:</strong> the driver helps you to the vehicle.</li>
+                                <li><strong>A private vehicle:</strong> yours alone for the journey, with no other stops.</li>
                                 <li><strong>Direct contact:</strong> you receive the driver&apos;s details in advance for peace of mind.</li>
                             </ol>
                         </>
@@ -319,9 +319,9 @@ export default async function FlorenceTransferPage({ params }: { params: Promise
                     </div>
 
                     {/* Pricing */}
-                    <h2 className="text-2xl font-bold text-navy mt-12 mb-4">Fixed Pricing</h2>
+                    <h2 className="text-2xl font-bold text-navy mt-12 mb-4">How the Price Works</h2>
                     <p className="text-gray-700 leading-relaxed mb-4">
-                        Your fare is fixed and confirmed before you travel — no meter and no hidden charges. The final price depends on vehicle type, passenger count, luggage, pickup time and season. Request a free quote online or on WhatsApp for an exact, all-inclusive price for your {bookText} transfer.
+                        Your fare is confirmed in writing before you travel — no meter and no hidden charges, and nothing added afterwards without your agreement. The price depends on vehicle type, passenger count, luggage, pickup time and season. Request a free quote online or on WhatsApp for an exact, all-inclusive price for your {bookText} transfer.
                     </p>
 
                 </div>
