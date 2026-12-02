@@ -63,7 +63,7 @@ export default function Home() {
     },
     {
       q: "Are your drivers licensed to enter restricted traffic zones (ZTL)?",
-      a: "Often, but it depends on the exact address. We check ZTL access when you book; where a car can't enter, the driver stops at the nearest legal point and helps with your luggage."
+      a: "Often, but it depends on the exact address. We check ZTL access when you book; where a car can't enter, the driver stops at the nearest legal point."
     },
     {
       q: "How far in advance should I book my Italian transfer?",

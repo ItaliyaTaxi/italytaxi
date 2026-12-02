@@ -150,7 +150,7 @@ export default function HomeSEOContent() {
                 Rome is Italy&apos;s most visited destination and one of the most challenging cities in the world
                 for independent ground transport. Rome&apos;s ZTL restricts traffic across most of the
                 historic centre; we check access for your exact address when you book, and where a car
-                can&apos;t enter, the driver stops at the nearest legal point and helps with your luggage. We serve both Leonardo da Vinci International Airport (FCO,
+                can&apos;t enter, the driver stops at the nearest legal point. We serve both Leonardo da Vinci International Airport (FCO,
                 32 km from the city) and Rome Ciampino Airport (CIA, 15 km), with transfers into the historic
                 centre, Trastevere, Parioli, Testaccio, and all other districts. See our{' '}
                 <Link href="/rome-airport-transfer" className="text-[#F4C430] font-semibold hover:underline">

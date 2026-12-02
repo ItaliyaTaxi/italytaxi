@@ -9,7 +9,7 @@ export const extraRoutesRome: RouteData[] = [
     "to": "Colosseum",
     "title": "Rome Fiumicino Airport to Colosseum Taxi Transfer",
     "hero_image": "/images/rome airport.webp",
-    "description": "Landing at Rome Fiumicino and heading for the ancient heart of the city? Our private Fiumicino to Colosseum transfer takes you straight from the arrivals hall to the Colosseo area or your nearby hotel. A professional driver greets you with a name sign, helps with luggage and drives you door to door for one fixed, agreed price.",
+    "description": "Landing at Rome Fiumicino and heading for the ancient heart of the city? Our private Fiumicino to Colosseum transfer takes you straight from the arrivals hall to the Colosseo area or your nearby hotel. A professional driver greets you with a name sign and drives you door to door for one fixed, agreed price.",
     "distance": "~32 km",
     "duration": "~45–60 min",
     "highlights": [
@@ -23,7 +23,7 @@ export const extraRoutesRome: RouteData[] = [
     "faqs": [
       {
         "q": "Where exactly can the driver stop near the Colosseum?",
-        "a": "The streets right beside the Colosseum are pedestrian and limited-traffic, so your driver stops at the nearest permitted point, such as the area around Piazza del Colosseo, or at your hotel door where access is allowed. If you tell us your accommodation when booking, we will advise the closest legal drop-off. Your driver will help with your luggage and guide you toward the entrance from there."
+        "a": "The streets right beside the Colosseum are pedestrian and limited-traffic, so your driver stops at the nearest permitted point, such as the area around Piazza del Colosseo, or at your hotel door where access is allowed. If you tell us your accommodation when booking, we will advise the closest legal drop-off. Your driver will guide you toward the entrance from there."
       },
       {
         "q": "Can the transfer drive right up to the Colosseum through the ZTL?",
@@ -75,13 +75,13 @@ export const extraRoutesRome: RouteData[] = [
         "h2": "About the Colosseum & Where We Drop You",
         "p": [
           "The Colosseum, or Colosseo, is the great ancient Roman amphitheatre in the centre of the city, standing beside the Roman Forum and Palatine Hill. It is one of the most visited sites in the world and the natural starting point for exploring ancient Rome. The nearest metro is Colosseo station on Line B, and the surrounding streets are lively with visitors throughout the year. Many hotels sit within a short walk of the ruins.",
-          "Because the immediate area is pedestrian and limited-traffic, your driver drops you at the nearest permitted point, such as the vicinity of Piazza del Colosseo, or at your hotel door where access allows. If you are unsure of the best stopping spot, simply let us know your accommodation and we will advise. Your driver will help unload your luggage and point you in the right direction. From there, the amphitheatre is only a short stroll away."
+          "Because the immediate area is pedestrian and limited-traffic, your driver drops you at the nearest permitted point, such as the vicinity of Piazza del Colosseo, or at your hotel door where access allows. If you are unsure of the best stopping spot, simply let us know your accommodation and we will advise. Your driver will point you in the right direction. From there, the amphitheatre is only a short stroll away."
         ]
       },
       {
         "h2": "Meeting Your Driver, Waiting Time, Vehicles & Price",
         "p": [
-          "Your driver tracks your flight and waits for you in the Fiumicino arrivals hall with a name sign, then helps with your luggage to the car. Waiting is free for 60 minutes after the actual landing time on international flights and 30 minutes on domestic flights. If you need longer, extended waiting is quoted in advance and only charged with your agreement. Your driver's phone number is sent to you within 24 hours before the transfer.",
+          "Your driver tracks your flight and waits for you in the Fiumicino arrivals hall with a name sign, then walks you to the car. Waiting is free for 60 minutes after the actual landing time on international flights and 30 minutes on domestic flights. If you need longer, extended waiting is quoted in advance and only charged with your agreement. Your driver's phone number is sent to you within 24 hours before the transfer.",
           "Sedans suit couples and small families, and Mercedes V-Class minivans take up to 7 passengers with luggage; larger groups travel in more than one vehicle. Tell us how many passengers and bags you have, and request child seats, when you book.",
           "You receive a fixed, all-inclusive quote for your transfer to the Colosseum, usually within 2–3 hours, covering fuel, motorway tolls and airport parking. Journeys starting between 22:00 and 06:00, on Italian public holidays and over Christmas and New Year can carry a surcharge; where one applies, it is shown in your quote before you book, never afterwards. Transfers run 24/7 on pre-booking."
         ]
@@ -95,7 +95,7 @@ export const extraRoutesRome: RouteData[] = [
     "to": "Vatican City",
     "title": "Rome Fiumicino Airport to Vatican City Taxi Transfer",
     "hero_image": "/images/rome airport.webp",
-    "description": "Our private Fiumicino to Vatican transfer takes you directly from Rome's main airport to the heart of Vatican City in comfort. A professional English-speaking driver greets you on arrival, helps with your luggage and drives you door-to-door to your hotel in Prati or Borgo, or as close as possible to St Peter's Square, on one clear fixed price.",
+    "description": "Our private Fiumicino to Vatican transfer takes you directly from Rome's main airport to the heart of Vatican City in comfort. A professional English-speaking driver greets you on arrival and drives you door-to-door to your hotel in Prati or Borgo, or as close as possible to St Peter's Square, on one clear fixed price.",
     "distance": "~30 km",
     "duration": "~45–55 min",
     "highlights": [
@@ -167,7 +167,7 @@ export const extraRoutesRome: RouteData[] = [
       {
         "h2": "Meeting Your Driver, Waiting Time, Vehicles & Price",
         "p": [
-          "Your driver tracks your flight and waits for you in the Fiumicino arrivals hall with a name sign, then helps with your luggage to the car. Waiting is free for 60 minutes after the actual landing time on international flights and 30 minutes on domestic flights. If you need longer, extended waiting is quoted in advance and only charged with your agreement. Your driver's phone number is sent to you within 24 hours before the transfer.",
+          "Your driver tracks your flight and waits for you in the Fiumicino arrivals hall with a name sign, then walks you to the car. Waiting is free for 60 minutes after the actual landing time on international flights and 30 minutes on domestic flights. If you need longer, extended waiting is quoted in advance and only charged with your agreement. Your driver's phone number is sent to you within 24 hours before the transfer.",
           "Sedans suit couples and small families, and Mercedes V-Class minivans take up to 7 passengers with luggage; larger groups travel in more than one vehicle. Tell us how many passengers and bags you have, and request child seats, when you book.",
           "You receive a fixed, all-inclusive quote for your transfer to Vatican City, usually within 2–3 hours, covering fuel, motorway tolls and airport parking. Journeys starting between 22:00 and 06:00, on Italian public holidays and over Christmas and New Year can carry a surcharge; where one applies, it is shown in your quote before you book, never afterwards. Transfers run 24/7 on pre-booking."
         ]
@@ -181,7 +181,7 @@ export const extraRoutesRome: RouteData[] = [
     "to": "Trevi Fountain",
     "title": "Rome Fiumicino Airport to Trevi Fountain Taxi Transfer",
     "hero_image": "/images/rome airport.webp",
-    "description": "Our Fiumicino to Trevi Fountain transfer takes you straight from Rome's main airport into the heart of the historic centre. Enjoy a comfortable, private ride of around 32 kilometres in roughly 45 to 60 minutes, with meet and greet, flight monitoring, English-speaking drivers, help with luggage and one clear fixed price.",
+    "description": "Our Fiumicino to Trevi Fountain transfer takes you straight from Rome's main airport into the heart of the historic centre. Enjoy a comfortable, private ride of around 32 kilometres in roughly 45 to 60 minutes, with meet and greet, flight monitoring, English-speaking drivers and one clear price agreed in advance.",
     "distance": "~32 km",
     "duration": "~45–60 min",
     "highlights": [
@@ -233,7 +233,7 @@ export const extraRoutesRome: RouteData[] = [
         "h2": "Why Choose a Private Transfer Over the Leonardo Express, a Taxi or the Bus",
         "p": [
           "The Leonardo Express train runs from Fiumicino to Roma Termini, but it leaves you at a busy station some distance from the Trevi Fountain, usually followed by another taxi or a long walk with your bags. Shared buses are cheaper but stop at fixed points, keep to their own timetable and can be slow when the airport is crowded. A private transfer removes those extra legs and takes you close to your final destination.",
-          "Choosing us also means avoiding the uncertainty of a metered airport taxi, where the final fare can be hard to predict in heavy traffic. Our price is agreed when you book and does not change if your flight is delayed or the roads are slow. With meet and greet, help with luggage and an English-speaking driver, a private car is the calmest, most direct option for reaching central Rome."
+          "Choosing us also means avoiding the uncertainty of a metered airport taxi, where the final fare can be hard to predict in heavy traffic. Our price is agreed when you book and does not change if your flight is delayed or the roads are slow. With meet and greet and an English-speaking driver, a private car is the calmest, most direct option for reaching central Rome."
         ]
       },
       {
@@ -253,7 +253,7 @@ export const extraRoutesRome: RouteData[] = [
       {
         "h2": "Meeting Your Driver, Waiting Time, Vehicles & Price",
         "p": [
-          "Your driver tracks your flight and waits for you in the Fiumicino arrivals hall with a name sign, then helps with your luggage to the car. Waiting is free for 60 minutes after the actual landing time on international flights and 30 minutes on domestic flights. If you need longer, extended waiting is quoted in advance and only charged with your agreement. Your driver's phone number is sent to you within 24 hours before the transfer.",
+          "Your driver tracks your flight and waits for you in the Fiumicino arrivals hall with a name sign, then walks you to the car. Waiting is free for 60 minutes after the actual landing time on international flights and 30 minutes on domestic flights. If you need longer, extended waiting is quoted in advance and only charged with your agreement. Your driver's phone number is sent to you within 24 hours before the transfer.",
           "Sedans suit couples and small families, and Mercedes V-Class minivans take up to 7 passengers with luggage; larger groups travel in more than one vehicle. Tell us how many passengers and bags you have, and request child seats, when you book.",
           "You receive a fixed, all-inclusive quote for your transfer to the Trevi Fountain, usually within 2–3 hours, covering fuel, motorway tolls and airport parking. Journeys starting between 22:00 and 06:00, on Italian public holidays and over Christmas and New Year can carry a surcharge; where one applies, it is shown in your quote before you book, never afterwards. Transfers run 24/7 on pre-booking."
         ]
@@ -267,7 +267,7 @@ export const extraRoutesRome: RouteData[] = [
     "to": "Spanish Steps",
     "title": "Rome Fiumicino Airport to Spanish Steps Taxi Transfer",
     "hero_image": "/images/rome airport.webp",
-    "description": "Our Fiumicino to Spanish Steps transfer takes you from Rome's main airport straight to Piazza di Spagna in comfort. Covering roughly 32 km in about 45 to 60 minutes, your English-speaking driver meets you inside the terminal, tracks your flight and carries your luggage, so you arrive relaxed at your hotel door near the heart of Rome.",
+    "description": "Our Fiumicino to Spanish Steps transfer takes you from Rome's main airport straight to Piazza di Spagna in comfort. Covering roughly 32 km in about 45 to 60 minutes, your English-speaking driver meets you inside the terminal and tracks your flight, so you arrive relaxed at your hotel door near the heart of Rome.",
     "distance": "~32 km",
     "duration": "~45–60 min",
     "highlights": [
@@ -315,7 +315,7 @@ export const extraRoutesRome: RouteData[] = [
         "h2": "Why Choose a Private Transfer Over the Leonardo Express, Taxi or Bus",
         "p": [
           "The Leonardo Express train links Fiumicino with Termini station, but from there you would still need a metro ride or a walk to reach Piazza di Spagna, which is awkward with luggage. Shuttle buses are cheaper but make several stops and rarely bring you close to the Spanish Steps. A private transfer removes these connections and delivers you as near to your hotel door as access rules allow.",
-          "Street taxis are metered, so the final fare can be hard to predict, especially in heavy traffic. With our service the price is agreed and fixed before you travel, giving you clarity from the moment you book. You also gain meet and greet, flight monitoring and help with your bags, which standard public transport simply cannot offer."
+          "Street taxis are metered, so the final fare can be hard to predict, especially in heavy traffic. With our service the price is agreed and fixed before you travel, giving you clarity from the moment you book. You also gain meet and greet and flight monitoring, which standard public transport simply cannot offer."
         ]
       },
       {
@@ -335,7 +335,7 @@ export const extraRoutesRome: RouteData[] = [
       {
         "h2": "Meeting Your Driver, Waiting Time, Vehicles & Price",
         "p": [
-          "Your driver tracks your flight and waits for you in the Fiumicino arrivals hall with a name sign, then helps with your luggage to the car. Waiting is free for 60 minutes after the actual landing time on international flights and 30 minutes on domestic flights. If you need longer, extended waiting is quoted in advance and only charged with your agreement. Your driver's phone number is sent to you within 24 hours before the transfer.",
+          "Your driver tracks your flight and waits for you in the Fiumicino arrivals hall with a name sign, then walks you to the car. Waiting is free for 60 minutes after the actual landing time on international flights and 30 minutes on domestic flights. If you need longer, extended waiting is quoted in advance and only charged with your agreement. Your driver's phone number is sent to you within 24 hours before the transfer.",
           "Sedans suit couples and small families, and Mercedes V-Class minivans take up to 7 passengers with luggage; larger groups travel in more than one vehicle. Tell us how many passengers and bags you have, and request child seats, when you book.",
           "You receive a fixed, all-inclusive quote for your transfer to the Spanish Steps, usually within 2–3 hours, covering fuel, motorway tolls and airport parking. Journeys starting between 22:00 and 06:00, on Italian public holidays and over Christmas and New Year can carry a surcharge; where one applies, it is shown in your quote before you book, never afterwards. Transfers run 24/7 on pre-booking."
         ]
@@ -411,13 +411,13 @@ export const extraRoutesRome: RouteData[] = [
         "h2": "About the Pantheon and Where We Drop You",
         "p": [
           "The Pantheon is one of the best-preserved monuments of ancient Rome, a former temple that now serves as a church, standing on Piazza della Rotonda. Its vast domed interior and open oculus draw visitors from around the world, and it sits within easy walking distance of Piazza Navona and the Trevi Fountain.",
-          "Because the surrounding streets are pedestrianised and inside the ZTL, we drop you as close as regulations permit, typically at the nearest accessible edge of the zone or your nearby hotel entrance. Your driver will help with your luggage and point you in the right direction so the final few steps are simple."
+          "Because the surrounding streets are pedestrianised and inside the ZTL, we drop you as close as regulations permit, typically at the nearest accessible edge of the zone or your nearby hotel entrance. Your driver will point you in the right direction so the final few steps are simple."
         ]
       },
       {
         "h2": "Meeting Your Driver, Waiting Time, Vehicles & Price",
         "p": [
-          "Your driver tracks your flight and waits for you in the Fiumicino arrivals hall with a name sign, then helps with your luggage to the car. Waiting is free for 60 minutes after the actual landing time on international flights and 30 minutes on domestic flights. If you need longer, extended waiting is quoted in advance and only charged with your agreement. Your driver's phone number is sent to you within 24 hours before the transfer.",
+          "Your driver tracks your flight and waits for you in the Fiumicino arrivals hall with a name sign, then walks you to the car. Waiting is free for 60 minutes after the actual landing time on international flights and 30 minutes on domestic flights. If you need longer, extended waiting is quoted in advance and only charged with your agreement. Your driver's phone number is sent to you within 24 hours before the transfer.",
           "Sedans suit couples and small families, and Mercedes V-Class minivans take up to 7 passengers with luggage; larger groups travel in more than one vehicle. Tell us how many passengers and bags you have, and request child seats, when you book.",
           "You receive a fixed, all-inclusive quote for your transfer to the Pantheon, usually within 2–3 hours, covering fuel, motorway tolls and airport parking. Journeys starting between 22:00 and 06:00, on Italian public holidays and over Christmas and New Year can carry a surcharge; where one applies, it is shown in your quote before you book, never afterwards. Transfers run 24/7 on pre-booking."
         ]
@@ -449,7 +449,7 @@ export const extraRoutesRome: RouteData[] = [
       },
       {
         "q": "Where exactly will the driver drop me off if Piazza Navona is pedestrian?",
-        "a": "Piazza Navona and its surrounding lanes sit inside a limited traffic zone and are pedestrian, so vehicles cannot reach the fountains directly. Your driver drops you at the nearest permitted street or, where access allows, at your hotel door close by, and helps with your luggage."
+        "a": "Piazza Navona and its surrounding lanes sit inside a limited traffic zone and are pedestrian, so vehicles cannot reach the fountains directly. Your driver drops you at the nearest permitted street or, where access allows, at your hotel door close by."
       },
       {
         "q": "What happens if my flight to Fiumicino is delayed?",
@@ -486,7 +486,7 @@ export const extraRoutesRome: RouteData[] = [
         "h2": "The Journey to Piazza Navona and the ZTL Note",
         "p": [
           "Once you are settled in the vehicle, the route generally follows the motorway link from the airport before heading into the city and towards the Tiber and the historic core. Your driver knows the quieter approaches into central Rome and will choose a sensible path based on the traffic at that hour.",
-          "Piazza Navona lies within Rome's limited traffic zone, known as the ZTL, and the square itself and its surrounding lanes are pedestrian. Because vehicles cannot drive right up to the fountains, your licensed driver will drop you at the nearest permitted street or, where access allows, at your hotel door close by, then help you with your bags for the short final stretch on foot."
+          "Piazza Navona lies within Rome's limited traffic zone, known as the ZTL, and the square itself and its surrounding lanes are pedestrian. Because vehicles cannot drive right up to the fountains, your licensed driver will drop you at the nearest permitted street or, where access allows, at your hotel door close by, with any short final stretch on foot."
         ]
       },
       {
@@ -499,7 +499,7 @@ export const extraRoutesRome: RouteData[] = [
       {
         "h2": "Meeting Your Driver, Waiting Time, Vehicles & Price",
         "p": [
-          "Your driver tracks your flight and waits for you in the Fiumicino arrivals hall with a name sign, then helps with your luggage to the car. Waiting is free for 60 minutes after the actual landing time on international flights and 30 minutes on domestic flights. If you need longer, extended waiting is quoted in advance and only charged with your agreement. Your driver's phone number is sent to you within 24 hours before the transfer.",
+          "Your driver tracks your flight and waits for you in the Fiumicino arrivals hall with a name sign, then walks you to the car. Waiting is free for 60 minutes after the actual landing time on international flights and 30 minutes on domestic flights. If you need longer, extended waiting is quoted in advance and only charged with your agreement. Your driver's phone number is sent to you within 24 hours before the transfer.",
           "Sedans suit couples and small families, and Mercedes V-Class minivans take up to 7 passengers with luggage; larger groups travel in more than one vehicle. Tell us how many passengers and bags you have, and request child seats, when you book.",
           "You receive a fixed, all-inclusive quote for your transfer to Piazza Navona, usually within 2–3 hours, covering fuel, motorway tolls and airport parking. Journeys starting between 22:00 and 06:00, on Italian public holidays and over Christmas and New Year can carry a surcharge; where one applies, it is shown in your quote before you book, never afterwards. Transfers run 24/7 on pre-booking."
         ]
@@ -513,7 +513,7 @@ export const extraRoutesRome: RouteData[] = [
     "to": "Roma Termini Station",
     "title": "Rome Fiumicino Airport to Roma Termini Station Taxi Transfer",
     "hero_image": "/images/rome airport.webp",
-    "description": "Our Fiumicino to Roma Termini transfer takes you straight from your FCO arrival gate to Rome's main railway station in around 45 to 60 minutes. A professional English-speaking driver meets you inside the terminal, helps with luggage and drives you door-to-door for one clear, fixed price with no meter surprises.",
+    "description": "Our Fiumicino to Roma Termini transfer takes you straight from your FCO arrival gate to Rome's main railway station in around 45 to 60 minutes. A professional English-speaking driver meets you inside the terminal and drives you door-to-door for one clear, fixed price with no meter surprises.",
     "distance": "~32 km",
     "duration": "~45–60 min",
     "highlights": [
@@ -539,7 +539,7 @@ export const extraRoutesRome: RouteData[] = [
       },
       {
         "q": "Where does the driver drop me off at Termini?",
-        "a": "Drop-off is normally at the station forecourt or entrance, or at a nearby hotel if that is your final destination. Because the area around Termini can be busy, your driver will stop at the most practical and accessible point and help you with your luggage before you continue on foot."
+        "a": "Drop-off is normally at the station forecourt or entrance, or at a nearby hotel if that is your final destination. Because the area around Termini can be busy, your driver will stop at the most practical and accessible point before you continue on foot."
       },
       {
         "q": "What happens if my flight to Fiumicino is delayed?",
@@ -589,7 +589,7 @@ export const extraRoutesRome: RouteData[] = [
       {
         "h2": "Meeting Your Driver, Waiting Time, Vehicles & Price",
         "p": [
-          "Your driver tracks your flight and waits for you in the Fiumicino arrivals hall with a name sign, then helps with your luggage to the car. Waiting is free for 60 minutes after the actual landing time on international flights and 30 minutes on domestic flights. If you need longer, extended waiting is quoted in advance and only charged with your agreement. Your driver's phone number is sent to you within 24 hours before the transfer.",
+          "Your driver tracks your flight and waits for you in the Fiumicino arrivals hall with a name sign, then walks you to the car. Waiting is free for 60 minutes after the actual landing time on international flights and 30 minutes on domestic flights. If you need longer, extended waiting is quoted in advance and only charged with your agreement. Your driver's phone number is sent to you within 24 hours before the transfer.",
           "Sedans suit couples and small families, and Mercedes V-Class minivans take up to 7 passengers with luggage; larger groups travel in more than one vehicle. Tell us how many passengers and bags you have, and request child seats, when you book.",
           "You receive a fixed, all-inclusive quote for your transfer to Roma Termini Station, usually within 2–3 hours, covering fuel, motorway tolls and airport parking. Journeys starting between 22:00 and 06:00, on Italian public holidays and over Christmas and New Year can carry a surcharge; where one applies, it is shown in your quote before you book, never afterwards. Transfers run 24/7 on pre-booking."
         ]
@@ -603,7 +603,7 @@ export const extraRoutesRome: RouteData[] = [
     "to": "Trastevere",
     "title": "Rome Fiumicino Airport to Trastevere Taxi Transfer",
     "hero_image": "/images/rome airport.webp",
-    "description": "Our Fiumicino to Trastevere transfer takes you from Rome's main airport straight to the city's most characterful quarter. A licensed English-speaking driver greets you in arrivals, helps with your luggage and drives you door-to-door for a fixed price. The journey covers around 30 km and typically takes 45 to 55 minutes.",
+    "description": "Our Fiumicino to Trastevere transfer takes you from Rome's main airport straight to the city's most characterful quarter. A licensed English-speaking driver greets you in arrivals and drives you door-to-door for a fixed price. The journey covers around 30 km and typically takes 45 to 55 minutes.",
     "distance": "~30 km",
     "duration": "~45–55 min",
     "highlights": [
@@ -621,7 +621,7 @@ export const extraRoutesRome: RouteData[] = [
       },
       {
         "q": "Can the driver reach my accommodation if it is on a narrow street with luggage?",
-        "a": "Where vehicle access is permitted, your driver takes you to the door and helps with your bags. Many Trastevere lanes are narrow, pedestrian or within a ZTL zone, so if driving to the door is not allowed they will stop at the nearest permitted point, as close as possible, and assist with your luggage from there."
+        "a": "Where vehicle access is permitted, your driver takes you to the door. Many Trastevere lanes are narrow, pedestrian or within a ZTL zone, so if driving to the door is not allowed they will stop at the nearest permitted point, as close as possible."
       },
       {
         "q": "What happens if my flight to Fiumicino is delayed?",
@@ -665,13 +665,13 @@ export const extraRoutesRome: RouteData[] = [
         "h2": "About Trastevere & Where We Drop You",
         "p": [
           "Trastevere is Rome's bohemian, characterful quarter, famous for its cobbled lanes, the church of Santa Maria in Trastevere and a lively scene of trattorias, wine bars and evening crowds. Much of the neighbourhood is a maze of narrow, partly pedestrian streets, and parts fall within a ZTL restricted-traffic zone where vehicle access is limited.",
-          "Where access allows, your driver will take you right to your accommodation door. When a street is pedestrianised or inside a restricted area, they will drop you at the nearest permitted point, as close as possible to your address, and help you with your bags. Sharing your exact accommodation details when booking helps us plan the smoothest possible drop-off."
+          "Where access allows, your driver will take you right to your accommodation door. When a street is pedestrianised or inside a restricted area, they will drop you at the nearest permitted point, as close as possible to your address. Sharing your exact accommodation details when booking helps us plan the smoothest possible drop-off."
         ]
       },
       {
         "h2": "Meeting Your Driver, Waiting Time, Vehicles & Price",
         "p": [
-          "Your driver tracks your flight and waits for you in the Fiumicino arrivals hall with a name sign, then helps with your luggage to the car. Waiting is free for 60 minutes after the actual landing time on international flights and 30 minutes on domestic flights. If you need longer, extended waiting is quoted in advance and only charged with your agreement. Your driver's phone number is sent to you within 24 hours before the transfer.",
+          "Your driver tracks your flight and waits for you in the Fiumicino arrivals hall with a name sign, then walks you to the car. Waiting is free for 60 minutes after the actual landing time on international flights and 30 minutes on domestic flights. If you need longer, extended waiting is quoted in advance and only charged with your agreement. Your driver's phone number is sent to you within 24 hours before the transfer.",
           "Sedans suit couples and small families, and Mercedes V-Class minivans take up to 7 passengers with luggage; larger groups travel in more than one vehicle. Tell us how many passengers and bags you have, and request child seats, when you book.",
           "You receive a fixed, all-inclusive quote for your transfer to Trastevere, usually within 2–3 hours, covering fuel, motorway tolls and airport parking. Journeys starting between 22:00 and 06:00, on Italian public holidays and over Christmas and New Year can carry a surcharge; where one applies, it is shown in your quote before you book, never afterwards. Transfers run 24/7 on pre-booking."
         ]
@@ -685,7 +685,7 @@ export const extraRoutesRome: RouteData[] = [
     "to": "Campo de' Fiori",
     "title": "Rome Fiumicino Airport to Campo de' Fiori Taxi Transfer",
     "hero_image": "/images/rome airport.webp",
-    "description": "Our Fiumicino to Campo de' Fiori transfer is a private, door-to-door arrival service from Rome's main airport to the heart of the historic centre. Covering roughly 32 km in about 45 to 60 minutes, your English-speaking driver meets you in arrivals, helps with luggage and drives you straight to your hotel.",
+    "description": "Our Fiumicino to Campo de' Fiori transfer is a private, door-to-door arrival service from Rome's main airport to the heart of the historic centre. Covering roughly 32 km in about 45 to 60 minutes, your English-speaking driver meets you in arrivals and drives you straight to your hotel.",
     "distance": "~32 km",
     "duration": "~45–60 min",
     "highlights": [
@@ -753,7 +753,7 @@ export const extraRoutesRome: RouteData[] = [
       {
         "h2": "Meeting Your Driver, Waiting Time, Vehicles & Price",
         "p": [
-          "Your driver tracks your flight and waits for you in the Fiumicino arrivals hall with a name sign, then helps with your luggage to the car. Waiting is free for 60 minutes after the actual landing time on international flights and 30 minutes on domestic flights. If you need longer, extended waiting is quoted in advance and only charged with your agreement. Your driver's phone number is sent to you within 24 hours before the transfer.",
+          "Your driver tracks your flight and waits for you in the Fiumicino arrivals hall with a name sign, then walks you to the car. Waiting is free for 60 minutes after the actual landing time on international flights and 30 minutes on domestic flights. If you need longer, extended waiting is quoted in advance and only charged with your agreement. Your driver's phone number is sent to you within 24 hours before the transfer.",
           "Sedans suit couples and small families, and Mercedes V-Class minivans take up to 7 passengers with luggage; larger groups travel in more than one vehicle. Tell us how many passengers and bags you have, and request child seats, when you book.",
           "You receive a fixed, all-inclusive quote for your transfer to Campo de' Fiori, usually within 2–3 hours, covering fuel, motorway tolls and airport parking. Journeys starting between 22:00 and 06:00, on Italian public holidays and over Christmas and New Year can carry a surcharge; where one applies, it is shown in your quote before you book, never afterwards. Transfers run 24/7 on pre-booking."
         ]
@@ -839,7 +839,7 @@ export const extraRoutesRome: RouteData[] = [
       {
         "h2": "Meeting Your Driver, Waiting Time, Vehicles & Price",
         "p": [
-          "Your driver tracks your flight and waits for you in the Fiumicino arrivals hall with a name sign, then helps with your luggage to the car. Waiting is free for 60 minutes after the actual landing time on international flights and 30 minutes on domestic flights. If you need longer, extended waiting is quoted in advance and only charged with your agreement. Your driver's phone number is sent to you within 24 hours before the transfer.",
+          "Your driver tracks your flight and waits for you in the Fiumicino arrivals hall with a name sign, then walks you to the car. Waiting is free for 60 minutes after the actual landing time on international flights and 30 minutes on domestic flights. If you need longer, extended waiting is quoted in advance and only charged with your agreement. Your driver's phone number is sent to you within 24 hours before the transfer.",
           "Sedans suit couples and small families, and Mercedes V-Class minivans take up to 7 passengers with luggage; larger groups travel in more than one vehicle. Tell us how many passengers and bags you have, and request child seats, when you book.",
           "You receive a fixed, all-inclusive quote for your transfer to Castel Sant'Angelo, usually within 2–3 hours, covering fuel, motorway tolls and airport parking. Journeys starting between 22:00 and 06:00, on Italian public holidays and over Christmas and New Year can carry a surcharge; where one applies, it is shown in your quote before you book, never afterwards. Transfers run 24/7 on pre-booking."
         ]

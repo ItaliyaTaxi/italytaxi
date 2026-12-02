@@ -388,7 +388,7 @@ export const flDestinations: FLDestination[] = [
     {
         slugPart: 'piazza-del-duomo', name: 'Piazza del Duomo', kind: 'landmark',
         area: 'Florence historic centre', type: 'Landmark drop-off',
-        description: 'Piazza del Duomo is the religious and visual heart of Florence, framed by the cathedral of Santa Maria del Fiore, Giotto\'s bell tower and the octagonal Baptistery with its bronze doors. The square sits within the pedestrian ZTL, so drivers drop you at the nearest permitted point and help with your bags for the short final walk.',
+        description: 'Piazza del Duomo is the religious and visual heart of Florence, framed by the cathedral of Santa Maria del Fiore, Giotto\'s bell tower and the octagonal Baptistery with its bronze doors. The square sits within the pedestrian ZTL, so drivers drop you at the nearest permitted point, with the short final walk on foot.',
         dining: 'The cathedral square at the centre of the city, surrounded by historic cafés and the start of the main shopping streets.',
         suitedFor: 'travellers whose hotel or tour begins at the cathedral square',
         nearby: [{ place: 'Brunelleschi\'s Dome', note: 'on the square' }, { place: 'Baptistery', note: 'on the square' }, { place: 'Piazza della Repubblica', note: '4 min walk' }],

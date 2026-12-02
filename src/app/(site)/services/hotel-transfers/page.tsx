@@ -31,7 +31,7 @@ const FEATURED_HOTEL_SLUGS = [
 
 export const metadata: Metadata = {
   title: "Hotel Transfers in Italy",
-  description: "Private door-to-door hotel transfer service across Italy. Airport to hotel, station to resort, hotel to hotel. All addresses covered, fixed prices, luggage assistance.",
+  description: "Private door-to-door hotel transfer service across Italy. Airport to hotel, station to resort, hotel to hotel. All addresses covered, with the price agreed in advance.",
   alternates: {
     canonical: "/services/hotel-transfers",
     languages: itHreflangFor('/services/hotel-transfers'),
@@ -48,8 +48,8 @@ const faqs = [
     a: "Absolutely. We specialise in door-to-door service to any address — including private apartments, Airbnb rentals, luxury villas, agriturismo properties, and private estates across Italy. Just provide the full address when booking."
   },
   {
-    q: "Can your driver help carry heavy luggage?",
-    a: "Yes, luggage assistance is a standard part of our hotel transfer service. Drivers will help you from the hotel lobby to the vehicle and from the vehicle into your accommodation on arrival."
+    q: "Will there be room for heavy luggage?",
+    a: "The vehicle is sized to your party and your cases, so tell us how many bags you have when you book. The service is door to door: pickup at the hotel entrance and drop-off at your destination address."
   },
   {
     q: "Are the prices fixed for hotel pickups regardless of traffic?",
@@ -114,7 +114,7 @@ export default function HotelTransfersPage() {
       <PageHero
         titleTop="Private Hotel"
         titleBottom="Transfers Across Italy"
-        description="Door-to-door private taxi service to any hotel, Airbnb, villa, or resort in Italy. Fixed prices, luggage assistance, and meet-and-greet at every pickup."
+        description="Door-to-door private taxi service to any hotel, Airbnb, villa, or resort in Italy. Prices agreed in advance, and meet-and-greet at every pickup."
         backgroundImage="/images/hero.png"
         buttonText="Book Hotel Transfer"
         breadcrumbs={[
@@ -136,12 +136,12 @@ export default function HotelTransfersPage() {
           "For properties with restricted vehicle access — such as historic city centres with ZTL zones — our drivers are experienced in the best drop-off points and can guide you on the short walking route to your accommodation entrance.",
           "We also cover hotel-to-hotel transfers within the same city or between cities, making us the perfect ground transportation partner for multi-destination Italy itineraries. Simply book each leg of your journey and leave the logistics to us.",
           "Families with children will appreciate that we provide child seats, infant carriers, and booster seats free of charge on request. Multiple luggage items, pushchairs, and airport trolleys aren't an issue — we assign the right vehicle size for your party.",
-          "Every hotel pickup includes our full meet-and-greet service. Your driver will wait in the lobby, assist with luggage, and ensure you are fully comfortable in the vehicle before departing. This is not a rushed curb pickup — it is a premium, personalised service."
+          "Every hotel pickup includes our full meet-and-greet service. Your driver will wait in the lobby and make sure you are settled in the vehicle before departing. This is not a rushed curb pickup — it is a premium, personalised service."
         ]}
         benefits={[
           "Meet-and-greet service in every hotel lobby or foyer",
           "Door-to-door coverage including Airbnb, villas, and resorts",
-          "Full luggage assistance — from lobby to vehicle and back",
+          "A vehicle sized to your party and your cases",
           "Fixed all-inclusive pricing — no surprises at checkout",
           "Child seats, booster seats, and infant carriers provided free",
           "ZTL zone knowledge — drop-off always as close as possible",

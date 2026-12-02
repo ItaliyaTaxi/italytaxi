@@ -41,7 +41,7 @@ export default function BolognaTransferContent({ combo }: { combo: BolognaHotelT
     const bookText = dep ? `${hotel.name} to ${airport.short} Airport` : `${airport.short} Airport to ${hotel.name}`;
 
     const introArrival = [
-        `Landing at ${airport.name} and heading to the ${hotel.name}? A private transfer is the smoothest way to start your stay in Bologna. Instead of ${airport.publicAlt}, a professional English-speaking driver meets you in arrivals, helps with your luggage and takes you directly to the hotel door in ${hotel.district}.`,
+        `Landing at ${airport.name} and heading to the ${hotel.name}? A private transfer is the smoothest way to start your stay in Bologna. Instead of ${airport.publicAlt}, a professional English-speaking driver meets you in arrivals and takes you directly to the hotel door in ${hotel.district}.`,
         `Arriving at ${airport.name} bound for the ${hotel.name} in ${hotel.district}? Skip ${airport.publicAlt}. Our driver greets you by name in the compact arrivals hall and drives you straight to the hotel in one comfortable, fixed-price journey.`,
         `A private car from ${airport.name} to the ${hotel.name} takes the stress out of arriving in Bologna. Rather than ${airport.publicAlt}, you are met on arrival, your bags are handled for you, and you travel door-to-door to ${hotel.district}.`,
     ];
@@ -59,7 +59,7 @@ export default function BolognaTransferContent({ combo }: { combo: BolognaHotelT
 
     const faqs = dep ? [
         { q: `How early should I leave the ${hotel.name} for ${airport.short} Airport?`, a: `${airport.recommendedArrival} The transfer itself takes about ${leg.duration} (${leg.distance}), so your driver recommends a hotel pickup time that comfortably covers the drive and check-in.` },
-        { q: `Where does the driver pick me up at the ${hotel.name}?`, a: `Your driver arrives at the reception/entrance of the ${hotel.name} in ${hotel.district} at the agreed time, helps with your luggage and drives you directly to ${airport.name}.` },
+        { q: `Where does the driver pick me up at the ${hotel.name}?`, a: `Your driver arrives at the reception/entrance of the ${hotel.name} in ${hotel.district} at the agreed time and drives you directly to ${airport.name}.` },
         { q: `Is the price fixed?`, a: `Yes — the fare is agreed in advance with no meter and no hidden charges. The final price depends on vehicle type, passenger count, luggage and pickup time.` },
         { q: `Can you collect me very early or late at night?`, a: `Yes, departure transfers run 24/7 — useful for the early and late flights common at BLQ, when ${airport.publicAlt} may be limited or not running.` },
         { q: `What if my flight time changes?`, a: `Just let us know the new time and we re-schedule your hotel pickup accordingly — straightforward when arranged in advance.` },
@@ -98,7 +98,7 @@ export default function BolognaTransferContent({ combo }: { combo: BolognaHotelT
             <ServiceSchema
                 name={h1}
                 description={dep
-                    ? `Fixed-price private departure transfer from the ${hotel.name}, ${hotel.district}, to ${airport.name}. On-time hotel pickup, luggage assistance and door-to-door service.`
+                    ? `Private departure transfer from the ${hotel.name}, ${hotel.district}, to ${airport.name}. On-time hotel pickup and door-to-door service.`
                     : `Fixed-price private transfer from ${airport.name} to the ${hotel.name}, ${hotel.district}, Bologna. Meet & greet, flight monitoring and door-to-door service.`}
                 url={`${SITE}/bologna-transfer/${combo.slug}`}
                 image={`${SITE}${HERO_IMG}`}
@@ -110,7 +110,7 @@ export default function BolognaTransferContent({ combo }: { combo: BolognaHotelT
                 titleTop={dep ? `Private Transfer from ${hotel.name} to` : `Private Transfer from ${airport.short} Airport to`}
                 titleBottom={dep ? `${airport.short} Airport` : hotel.name}
                 description={dep
-                    ? `Fixed-price, on-time private transfer from the ${hotel.name} in ${hotel.district} to ${airport.name}. ${leg.distance} · ${leg.duration} · luggage assistance included.`
+                    ? `On-time private transfer from the ${hotel.name} in ${hotel.district} to ${airport.name}. ${leg.distance} · ${leg.duration} · door-to-door included.`
                     : `Fixed-price, door-to-door private transfer from ${airport.name} to the ${hotel.name} in ${hotel.district}. ${leg.distance} · ${leg.duration} · meet & greet included.`}
                 backgroundImage={HERO_IMG}
                 buttonText="Book Your Transfer"
@@ -157,7 +157,7 @@ export default function BolognaTransferContent({ combo }: { combo: BolognaHotelT
                             <h2 className="text-2xl font-bold text-navy mt-4 mb-4">Journey Overview</h2>
                             <p className="text-gray-700 leading-relaxed mb-4">{intro}</p>
                             <p className="text-gray-700 leading-relaxed mb-4">
-                                Every transfer includes {dep ? 'an on-time hotel pickup' : 'real-time flight monitoring, meet & greet'}, luggage assistance, a professional English-speaking driver and a fixed, all-inclusive fare — a genuine door-to-door service with no meter and no hidden charges.
+                                Every transfer includes {dep ? 'an on-time hotel pickup' : 'real-time flight monitoring, meet & greet'}, a professional English-speaking driver and a fixed, all-inclusive fare — a genuine door-to-door service with no meter and no hidden charges.
                             </p>
 
                             {/* Why choose us */}
@@ -165,7 +165,7 @@ export default function BolognaTransferContent({ combo }: { combo: BolognaHotelT
                             <p className="text-gray-700 leading-relaxed mb-4">
                                 {pick(whyOpener, seed)} {dep
                                     ? `On departure day, a fixed-price car from the ${hotel.name} gives you a confirmed pickup time and a driver who knows the fastest route to BLQ, so you avoid dragging luggage through ${airport.publicAlt}.`
-                                    : `A private transfer replaces ${airport.publicAlt} with one direct ride: a confirmed driver waiting for your flight, help with your bags, and a fixed price agreed before you travel.`}
+                                    : `A private transfer replaces ${airport.publicAlt} with one direct ride: a confirmed driver waiting for your flight, and an agreed price agreed before you travel.`}
                             </p>
                             {/* Meet & greet / pickup process */}
                             {dep ? (
@@ -173,7 +173,7 @@ export default function BolognaTransferContent({ combo }: { combo: BolognaHotelT
                                     <h2 className="text-2xl font-bold text-navy mt-10 mb-4">Pickup at the {hotel.name}</h2>
                                     <ol className="space-y-2 text-gray-700 mb-4 list-decimal list-inside">
                                         <li><strong>Confirmed pickup time</strong> that covers the drive plus airport check-in.</li>
-                                        <li><strong>Driver at reception</strong> of the {hotel.name} in {hotel.district}, ready to help with luggage.</li>
+                                        <li><strong>Driver at reception</strong> of the {hotel.name} in {hotel.district}, with room for your cases.</li>
                                         <li><strong>Direct, non-stop ride</strong> to {airport.name}.</li>
                                         <li><strong>Flight-aware scheduling</strong> — tell us your flight and we time the pickup for a comfortable margin.</li>
                                     </ol>

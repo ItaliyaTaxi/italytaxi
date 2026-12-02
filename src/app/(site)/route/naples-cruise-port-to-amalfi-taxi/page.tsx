@@ -295,7 +295,7 @@ export default function NaplesCruisePortToAmalfiPage() {
                             'A private vehicle for your group',
                             'Pickup at the agreed cruise-port meeting point',
                             'A direct transfer to your Amalfi destination',
-                            'Luggage assistance',
+                            'Room for your luggage',
                             'A return transfer, if requested',
                             'A quotation based on your exact itinerary',
                             'Optional additional stops, when arranged in advance',

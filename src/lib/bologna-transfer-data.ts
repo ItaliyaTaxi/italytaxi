@@ -304,7 +304,7 @@ export interface RavennaPort {
 
 export const ravennaCruisePort: RavennaPort = {
     slug: 'ravenna-cruise-port', name: 'Ravenna Cruise Port', area: 'Porto di Ravenna, Candiano Canal',
-    description: 'Ravenna\'s cruise terminal lies along the Candiano Canal at the Porto di Ravenna, a working port a few kilometres from the historic centre and its UNESCO-listed Byzantine mosaics. Road transfers reach the terminal directly, so cruise passengers can be dropped close to their ship with luggage assistance, without the walk or shuttle connections some Italian ports require.',
+    description: 'Ravenna\'s cruise terminal lies along the Candiano Canal at the Porto di Ravenna, a working port a few kilometres from the historic centre and its UNESCO-listed Byzantine mosaics. Road transfers reach the terminal directly, so cruise passengers can be dropped close to their ship, without the walk or shuttle connections some Italian ports require.',
     dining: 'A working Adriatic port a short drive from Ravenna\'s mosaic-filled historic centre.',
     suitedFor: 'cruise passengers joining or leaving a ship at Ravenna',
     nearby: [{ place: 'Ravenna historic centre', note: '~10 min drive' }, { place: 'Basilica di San Vitale', note: '~12 min drive' }, { place: 'Marina di Ravenna beach', note: '~15 min drive' }],
@@ -337,7 +337,7 @@ export const bolognaCityCentreOrigin: Omit<BolognaCruiseOrigin, 'kind'> = {
 
 export const bolognaHotelsGenericOrigin: Omit<BolognaCruiseOrigin, 'kind'> = {
     slug: 'bologna-hotels', name: 'Bologna Hotels', area: 'Any hotel across Bologna',
-    description: 'Wherever you are staying in Bologna — the historic centre, the station district or the Fiera business area — a private transfer collects you directly from your hotel\'s door for the drive to Ravenna\'s cruise port. One fixed price covers pickup, luggage assistance and a direct road transfer to your ship, whichever part of the city your hotel is in.',
+    description: 'Wherever you are staying in Bologna — the historic centre, the station district or the Fiera business area — a private transfer collects you directly from your hotel\'s door for the drive to Ravenna\'s cruise port. One agreed price covers pickup and a direct road transfer to your ship, whichever part of the city your hotel is in.',
     dining: 'Covers pickup from any hotel in Bologna, from the historic centre to the Fiera business district.',
     suitedFor: 'cruise passengers whose hotel is not listed individually, wherever it is in Bologna',
     leg: RAVENNA_DEFAULT,

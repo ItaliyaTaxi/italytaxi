@@ -3,11 +3,11 @@ import BeachTransferPage, { BeachTransferData } from '@/components/BeachTransfer
 
 export const metadata: Metadata = {
   title: "Capri Island Taxi | Private Transfer to Capri Ferry Terminal",
-  description: "Book a private taxi to Capri Island from Naples, Sorrento, or Positano. Professional driver to the ferry terminal with fixed pricing and luggage assistance. NCC-licensed service.",
+  description: "Book a private taxi to Capri Island from Naples, Sorrento, or Positano. Professional driver to the ferry terminal, with the price agreed in advance. NCC-licensed service.",
   alternates: { canonical: "/beach-transfer/capri-island-taxi" },
   openGraph: {
     title: "Capri Island Taxi | Private Transfer to Capri Ferry",
-    description: "Private taxi to Capri Island ferries from Naples, Sorrento, or Positano. Fixed price, luggage assistance, English-speaking drivers.",
+    description: "Private taxi to Capri Island ferries from Naples, Sorrento, or Positano. Price agreed in advance, English-speaking drivers.",
     url: "https://www.italytaxiservice.com/beach-transfer/capri-island-taxi",
     images: [{ url: '/images/hero.webp', width: 1200, height: 630 }],
   },

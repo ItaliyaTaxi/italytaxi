@@ -11,7 +11,7 @@ import { itHreflangFor } from '@/lib/i18n/page-registry';
 
 export const metadata: Metadata = {
   title: "Cruise Port Transfers in Italy",
-  description: "Private taxi transfers from all Italian cruise ports. Civitavecchia to Rome, Livorno to Florence, Naples port, Venice port and more. Fixed prices, pier pickup, luggage assistance.",
+  description: "Private taxi transfers from all Italian cruise ports. Civitavecchia to Rome, Livorno to Florence, Naples port, Venice port and more. Pier pickup, with the price agreed in advance.",
   alternates: {
     canonical: "/services/cruise-port-transfers",
     languages: itHreflangFor('/services/cruise-port-transfers'),
@@ -25,7 +25,7 @@ const faqs = [
   },
   {
     q: "Will the driver meet me directly at the pier?",
-    a: "Yes. Our drivers hold the necessary port access permits to pick you up right at your cruise ship's gangway or the designated port exit. They will hold a sign with your name and assist with luggage from the moment you disembark."
+    a: "Yes. Our drivers hold the necessary port access permits to pick you up right at your cruise ship's gangway or the designated port exit. They will hold a sign with your name."
   },
   {
     q: "How much time should I allow for the Civitavecchia to Rome transfer?",
@@ -105,7 +105,7 @@ export default function CruisePortTransfersPage() {
           "Shore excursions with a return planned well before all-aboard time",
           "Fixed prices confirmed at booking — no meters, no surprises",
           "All major Italian cruise ports covered",
-          "Luggage assistance from ship to vehicle",
+          "Room for cruise luggage in the vehicle",
           "Multi-vehicle coordination for larger groups",
           "Port-to-airport connections for start and end of cruise",
           "Available for both disembarkation and embarkation days",

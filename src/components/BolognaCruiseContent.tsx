@@ -46,7 +46,7 @@ export default function BolognaCruiseContent({ combo }: { combo: BolognaCruiseCo
         `A private transfer from ${origin.name} to ${port.name} takes the stress out of embarkation day. Instead of arranging trains or shared shuttles, your driver takes you door-to-door, timed for your ship's boarding window.`,
     ];
     const introArrival = [
-        `Disembarking at ${port.name} and heading to ${origin.name}? A private transfer collects you at the terminal, helps with your luggage and drives you directly onward — no queuing for a shared coach or figuring out local transport after your cruise.`,
+        `Disembarking at ${port.name} and heading to ${origin.name}? A private transfer collects you at the terminal and drives you directly onward — no queuing for a shared coach or figuring out local transport after your cruise.`,
         `Finishing your cruise at Ravenna? A private car from ${port.name} to ${origin.name} is a direct, comfortable way to continue your trip, with a driver waiting for you at the terminal and a fixed price agreed in advance.`,
         `A private transfer from ${port.name} to ${origin.name} means a smooth end to your cruise: your driver meets you at the terminal, loads your bags, and drives you straight to ${origin.name}.`,
     ];
@@ -55,10 +55,10 @@ export default function BolognaCruiseContent({ combo }: { combo: BolognaCruiseCo
     const faqs = dep ? [
         { q: `How early should I leave ${origin.name} for the cruise port?`, a: `We recommend allowing plenty of time before your ship's boarding window closes — typically 2–3 hours before departure. The transfer itself takes about ${leg.duration} (${leg.distance}), so your driver will suggest a pickup time that comfortably covers the drive.` },
         { q: `Where does the driver collect me${isHotel ? ` at ${origin.name}` : ''}?`, a: isHotel
-            ? `Your driver arrives at the reception/entrance of ${origin.name} in ${origin.area} at the agreed time and helps with your luggage.`
+            ? `Your driver arrives at the reception/entrance of ${origin.name} in ${origin.area} at the agreed time.`
             : isAirport
                 ? `Your driver meets you in the arrivals hall at ${origin.area} with a name sign, ready to drive straight on to Ravenna.`
-                : `Your driver collects you from your hotel's address anywhere in Bologna at the agreed time and helps with your luggage.` },
+                : `Your driver collects you from your hotel's address anywhere in Bologna at the agreed time.` },
         { q: `Is the price fixed?`, a: `Yes — the fare is agreed in advance with no meter and no hidden charges. The final price depends on vehicle type, passenger count, luggage and pickup time.` },
         { q: `Which terminal at Ravenna will I be dropped at?`, a: `${port.area}. The port has multiple berths, so please confirm your cruise line and terminal when booking and we will drop you at the correct pier.` },
         { q: `What if my cruise line changes the boarding time?`, a: `Just let us know the new time and we re-schedule your pickup accordingly — straightforward when arranged in advance.` },
@@ -100,8 +100,8 @@ export default function BolognaCruiseContent({ combo }: { combo: BolognaCruiseCo
             <ServiceSchema
                 name={h1}
                 description={dep
-                    ? `Fixed-price private transfer from ${origin.name} to ${port.name}. On-time pickup, luggage assistance and door-to-door service, timed to your embarkation window.`
-                    : `Fixed-price private transfer from ${port.name} to ${origin.name}. Meet & greet at the terminal, luggage assistance and door-to-door service.`}
+                    ? `Private transfer from ${origin.name} to ${port.name}. On-time pickup and door-to-door service, timed to your embarkation window.`
+                    : `Private transfer from ${port.name} to ${origin.name}. Meet & greet at the terminal and door-to-door service.`}
                 url={`${SITE}/bologna-transfer/${combo.slug}`}
                 image={`${SITE}${HERO_IMG}`}
             />
@@ -112,7 +112,7 @@ export default function BolognaCruiseContent({ combo }: { combo: BolognaCruiseCo
                 titleTop={dep ? `Private Transfer from ${origin.name} to` : `Private Transfer from Ravenna Cruise Port to`}
                 titleBottom={dep ? `Ravenna Cruise Port` : origin.name}
                 description={dep
-                    ? `Fixed-price, on-time private transfer from ${origin.name} to ${port.name}. ${leg.distance} · ${leg.duration} · luggage assistance included.`
+                    ? `On-time private transfer from ${origin.name} to ${port.name}. ${leg.distance} · ${leg.duration} · door-to-door.`
                     : `Fixed-price, door-to-door private transfer from ${port.name} to ${origin.name}. ${leg.distance} · ${leg.duration} · meet & greet included.`}
                 backgroundImage={HERO_IMG}
                 buttonText="Book Your Transfer"
@@ -158,7 +158,7 @@ export default function BolognaCruiseContent({ combo }: { combo: BolognaCruiseCo
                             <h2 className="text-2xl font-bold text-navy mt-4 mb-4">Journey Overview</h2>
                             <p className="text-gray-700 leading-relaxed mb-4">{intro}</p>
                             <p className="text-gray-700 leading-relaxed mb-4">
-                                The route runs via the A14 Adriatica motorway between Bologna and Ravenna, a straightforward road transfer with no train changes or shared-shuttle waiting. Every journey includes {dep ? 'an on-time pickup' : 'meet & greet at the terminal'}, luggage assistance, a professional English-speaking driver and a fixed, all-inclusive fare.
+                                The route runs via the A14 Adriatica motorway between Bologna and Ravenna, a straightforward road transfer with no train changes or shared-shuttle waiting. Every journey includes {dep ? 'an on-time pickup' : 'meet & greet at the terminal'}, a professional English-speaking driver and an all-inclusive fare.
                             </p>
                             <p className="text-gray-700 leading-relaxed mb-4">
                                 Beyond Bologna&apos;s outer ring road, the route joins the A14 Adriatica motorway branch running east through the flat Emilia-Romagna countryside to the Adriatic coast. Most of the {leg.duration.replace('~', '')} journey is spent on the motorway, with the final few minutes threading through Ravenna towards the port.
@@ -176,7 +176,7 @@ export default function BolognaCruiseContent({ combo }: { combo: BolognaCruiseCo
                             <p className="text-gray-700 leading-relaxed mb-4">
                                 {dep
                                     ? `Cruise embarkation has a hard deadline — miss the boarding window and the ship leaves without you. A pre-booked car from ${origin.name} removes that risk with a confirmed pickup time, a driver who knows the fastest route to Ravenna, and a fixed price agreed before you travel.`
-                                    : `After a cruise, the last thing you want is to manage luggage on public transport. A private transfer from ${port.name} means a driver waiting at the terminal, help with your bags, and one direct ride to ${origin.name} — no coach transfers or train connections.`}
+                                    : `After a cruise, the last thing you want is to manage luggage on public transport. A private transfer from ${port.name} means a driver waiting at the terminal and one direct ride to ${origin.name} — no coach transfers or train connections.`}
                             </p>
                             {/* Pickup process */}
                             {dep ? (
@@ -184,7 +184,7 @@ export default function BolognaCruiseContent({ combo }: { combo: BolognaCruiseCo
                                     <h2 className="text-2xl font-bold text-navy mt-8 mb-4">Pickup at {origin.name}</h2>
                                     <ol className="space-y-2 text-gray-700 mb-4 list-decimal list-inside">
                                         <li><strong>Confirmed pickup time</strong> that comfortably covers the drive plus port check-in before boarding closes.</li>
-                                        <li><strong>Driver at {isAirport ? 'arrivals' : isHotel ? 'the entrance' : 'your address'}</strong> in {origin.area}, ready to help with luggage.</li>
+                                        <li><strong>Driver at {isAirport ? 'arrivals' : isHotel ? 'the entrance' : 'your address'}</strong> in {origin.area}, with room for your cases.</li>
                                         <li><strong>Direct, non-stop ride</strong> via the A14 to {port.name}.</li>
                                         <li><strong>Embarkation-aware timing</strong> — tell us your ship and boarding window and we plan the pickup accordingly.</li>
                                     </ol>

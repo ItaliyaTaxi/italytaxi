@@ -1039,7 +1039,7 @@ export const distancePages: DistancePage[] = [
             { q: 'How far is Positano from Naples Airport?', a: "About 61 km by road, a drive of roughly 1 hour 12 minutes under normal conditions, via the A3 motorway and the SS163 coast road." },
             { q: 'Why does the drive to Positano take longer at weekends?', a: "The SS163 coast road is narrow with limited overtaking room, and Saturday changeover traffic (as one week's visitors leave and the next arrive) is a known cause of delays, adding 20–30 minutes or more." },
             { q: 'Is there a train to Positano?', a: "No — the rail line doesn't reach the Amalfi Coast. The usual public-transport route is the Circumvesuviana to Sorrento, then a SITA bus or seasonal ferry." },
-            { q: 'Can a car reach my hotel in Positano directly?', a: "Not always — Positano's steep, narrow streets mean many hotels are reached via steps rather than a driveway. Drivers get you as close as possible and help with luggage from there." },
+            { q: 'Can a car reach my hotel in Positano directly?', a: "Not always — Positano's steep, narrow streets mean many hotels are reached via steps rather than a driveway. Drivers get you as close as the road allows." },
             { q: 'Is a private transfer the best option for this route?', a: "For travellers with luggage or without a flexible schedule, yes — it avoids the bus/ferry connection required by public transport and drives the whole route directly." },
         ],
     },

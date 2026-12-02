@@ -131,7 +131,7 @@ export const venetoDestinations: VenetoDestination[] = [
     },
     {
         slug: 'venice-cruise-port', name: 'Venice Cruise Port', kind: 'cruise', area: 'Stazione Marittima',
-        description: 'Venice\'s cruise port at the Stazione Marittima sits at the western edge of the historic centre, near Tronchetto and Piazzale Roma. Road transfers reach the terminal area directly, so cruise passengers can be dropped close to their ship with luggage assistance.',
+        description: 'Venice\'s cruise port at the Stazione Marittima sits at the western edge of the historic centre, near Tronchetto and Piazzale Roma. Road transfers reach the terminal area directly, so cruise passengers can be dropped close to their ship.',
         dining: 'Venice\'s cruise terminals at the Marittima, beside the western end of the islands.',
         suitedFor: 'cruise passengers joining or leaving a ship at Venice',
         nearby: [{ place: 'Tronchetto', note: 'adjacent' }, { place: 'Piazzale Roma', note: '10 min' }, { place: 'Santa Lucia station', note: '10 min' }],

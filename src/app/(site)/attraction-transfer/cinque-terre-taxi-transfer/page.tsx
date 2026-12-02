@@ -21,7 +21,7 @@ export default function CinqueTerrePage() {
     "Expert drivers familiar with coastal roads",
     "Fixed transparent pricing",
     "Modern, air-conditioned fleet",
-    "Luggage assistance included",
+    "Room for your luggage",
     "Flexible stops for panoramic photos"
   ];
 

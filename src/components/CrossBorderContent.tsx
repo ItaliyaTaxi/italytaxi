@@ -63,7 +63,7 @@ export default function CrossBorderContent({ combo }: { combo: CrossBorderCombo 
         <main className="font-inter bg-white text-navy">
             <ServiceSchema
                 name={`${h1}`}
-                description={`Fixed-price private cross-border transfer from ${origin} to ${dest} (Italy–${country.name}). Professional English-speaking chauffeur, door-to-door service, ${route.distance} in about ${route.duration}, meet & greet and luggage assistance.`}
+                description={`Fixed-price private cross-border transfer from ${origin} to ${dest} (Italy–${country.name}). Professional English-speaking chauffeur, door-to-door service, ${route.distance} in about ${route.duration}, meet & greet and door-to-door service.`}
                 url={`${SITE}/${slug}`}
                 image={`${SITE}${HERO_IMG}`}
             />
@@ -80,7 +80,7 @@ export default function CrossBorderContent({ combo }: { combo: CrossBorderCombo 
             <PageHero
                 titleTop={`Private Transfer from ${origin} to`}
                 titleBottom={dest}
-                description={`Fixed-price, door-to-door private chauffeur transfer from ${origin} to ${dest}. ${route.distance} · ${route.duration} · English-speaking driver · meet & greet · luggage assistance.`}
+                description={`Fixed-price, door-to-door private chauffeur transfer from ${origin} to ${dest}. ${route.distance} · ${route.duration} · English-speaking driver · meet & greet · door-to-door.`}
                 backgroundImage={HERO_IMG}
                 buttonText="Get a Fixed-Price Quote"
                 buttonLink="/book-now"
@@ -160,7 +160,7 @@ export default function CrossBorderContent({ combo }: { combo: CrossBorderCombo 
                             {/* What's included */}
                             <h2 className="text-2xl font-bold text-navy mt-8 mb-4">What's Included</h2>
                             <ul className="grid sm:grid-cols-2 gap-2 text-gray-700 mb-4">
-                                {[originIsAirport ? 'Meet & greet at the airport' : 'Meet & greet at pickup', originIsAirport ? 'Real-time flight monitoring' : 'Door-to-door service', 'Professional chauffeur', 'Free waiting time', 'Complimentary bottled water', 'Child seats available', 'Fixed pricing — no hidden charges', 'Luggage assistance', 'All tolls & vignettes included'].map((b, i) => (
+                                {[originIsAirport ? 'Meet & greet at the airport' : 'Meet & greet at pickup', originIsAirport ? 'Real-time flight monitoring' : 'Door-to-door service', 'Professional chauffeur', 'Free waiting time', 'Complimentary bottled water', 'Child seats available', 'Price agreed in advance — no hidden charges', 'Room for your luggage', 'All tolls & vignettes included'].map((b, i) => (
                                     <li key={i} className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-gold mt-1 shrink-0" />{b}</li>
                                 ))}
                             </ul>

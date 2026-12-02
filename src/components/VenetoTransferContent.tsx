@@ -41,7 +41,7 @@ export default function VenetoTransferContent({ combo }: { combo: VenetoTransfer
     const dropWord = water ? 'the vehicle terminus at Piazzale Roma or Tronchetto (for onward water transport to)' : 'the door of';
 
     const introArrival = [
-        `Arriving at ${airport.name} and heading to ${dest.name}? A private transfer is the most comfortable way to get there. Instead of ${airport.publicAlt}, a professional English-speaking driver meets you in arrivals, helps with your luggage and drives you directly toward ${dest.name} in ${dest.area}.`,
+        `Arriving at ${airport.name} and heading to ${dest.name}? A private transfer is the most comfortable way to get there. Instead of ${airport.publicAlt}, a professional English-speaking driver meets you in arrivals and drives you directly toward ${dest.name} in ${dest.area}.`,
         `A private car from ${airport.name} to ${dest.name} takes the guesswork out of your arrival. Rather than ${airport.publicAlt}, you are met on arrival and taken on a fixed-price, door-to-door journey toward ${dest.area}.`,
         `Landing at ${airport.name} bound for ${dest.name}? Skip ${airport.publicAlt}. Our driver greets you by name and drives you straight toward ${dest.name}, luggage handled, at a price agreed before you travel.`,
     ];
@@ -64,16 +64,16 @@ export default function VenetoTransferContent({ combo }: { combo: VenetoTransfer
         { q: `How early should I leave ${dest.name} for ${airport.short} Airport?`, a: `${airport.recommendedArrival} The transfer itself takes about ${leg.duration} (${leg.distance}), so your driver recommends a pickup time that comfortably covers the journey and check-in.` },
         { q: `Where does the driver collect me${water ? ' in Venice' : ''}?`, a: water
             ? `For a car transfer we meet at Piazzale Roma or Tronchetto (the vehicle termini). If you are inside the islands, a private water taxi can bring you and your luggage to the terminus to meet the car.`
-            : `Your driver arrives at your address in ${dest.name} at the agreed time, helps with your luggage and drives you directly to ${airport.name}.` },
+            : `Your driver arrives at your address in ${dest.name} at the agreed time and drives you directly to ${airport.name}.` },
         { q: `Is the price fixed?`, a: `Yes — the fare is agreed in advance with no meter and no hidden charges. The final price depends on vehicle type, passenger count, luggage and pickup time.` },
         { q: `Can you collect me very early or late?`, a: `Yes, departure transfers run 24/7 — useful for early and late flights when ${airport.publicAlt} may be limited or not running.` },
         { q: `What if my flight time changes?`, a: `Just let us know the new time and we re-schedule your pickup accordingly — straightforward when arranged in advance.` },
-        { q: `Will the driver help with luggage?`, a: `Yes, the driver assists with your bags at both ends, so departure day is hands-free.` },
+        { q: `Will there be room for our luggage?`, a: `Yes. Tell us the number of passengers and cases when you book and a vehicle is assigned with real space for both.` },
         { q: `Can you carry a family or group?`, a: `Yes — choose a minivan, Mercedes V-Class or minibus, and request child seats when booking. Tell us passenger and bag numbers so the right vehicle is assigned.` },
         { q: `Which airport is closest to ${dest.name}?`, a: `${dest.name} is about ${leg.distance} from ${airport.name} (${leg.duration}). We also serve it from Milan${airport.code === 'VRN' ? '' : ''}${otherAirports.length ? ' and ' + otherAirports.map((a) => a.short).join(' and ') + ' airports' : ''}.` },
     ] : [
         { q: `How long is the transfer from ${airport.name} to ${dest.name}?`, a: `The private transfer takes approximately ${leg.duration} (about ${leg.distance}), depending on traffic. Your driver takes the fastest route.` },
-        { q: `Where will the driver meet me at ${airport.short} Airport?`, a: `Your driver waits at ${airport.meetingPoint}, helps with your luggage and walks you to the vehicle. ${airport.terminals}` },
+        { q: `Where will the driver meet me at ${airport.short} Airport?`, a: `Your driver waits at ${airport.meetingPoint} and walks you to the vehicle. ${airport.terminals}` },
         { q: `Will the driver wait if my flight is delayed?`, a: `Yes. We monitor your flight in real time, so if it lands early or late the pickup is adjusted automatically, with free waiting time after landing.` },
         { q: water ? `Can you drive me right into Venice?` : `Can you take me to the door in ${dest.name}?`, a: water
             ? `Venice is car-free, so the car reaches Piazzale Roma or Tronchetto. From there a water taxi or the vaporetto completes the trip to your hotel — we can arrange the water connection.`
@@ -101,7 +101,7 @@ export default function VenetoTransferContent({ combo }: { combo: VenetoTransfer
             <ServiceSchema
                 name={h1}
                 description={dep
-                    ? `Fixed-price private departure transfer from ${dest.name}, ${dest.area}, to ${airport.name}. On-time pickup, luggage assistance and door-to-door service.`
+                    ? `Private departure transfer from ${dest.name}, ${dest.area}, to ${airport.name}. On-time pickup and door-to-door service.`
                     : `Fixed-price private transfer from ${airport.name} to ${dest.name}, ${dest.area}. Meet & greet, flight monitoring and door-to-door service.`}
                 url={`${SITE}/${combo.slug}`}
                 image={`${SITE}${HERO_IMG}`}
@@ -113,7 +113,7 @@ export default function VenetoTransferContent({ combo }: { combo: VenetoTransfer
                 titleTop={dep ? `Private Transfer from ${dest.name} to` : `Private Transfer from ${airport.short} Airport to`}
                 titleBottom={dep ? `${airport.short} Airport` : dest.name}
                 description={dep
-                    ? `Fixed-price, on-time private transfer from ${dest.name} in ${dest.area} to ${airport.name}. ${leg.distance} · ${leg.duration} · luggage assistance included.`
+                    ? `On-time private transfer from ${dest.name} in ${dest.area} to ${airport.name}. ${leg.distance} · ${leg.duration} · door-to-door.`
                     : `Fixed-price, door-to-door private transfer from ${airport.name} to ${dest.name} in ${dest.area}. ${leg.distance} · ${leg.duration} · meet & greet included.`}
                 backgroundImage={HERO_IMG}
                 buttonText="Book Your Transfer"
@@ -173,7 +173,7 @@ export default function VenetoTransferContent({ combo }: { combo: VenetoTransfer
                             <p className="text-gray-700 leading-relaxed mb-4">
                                 {dep
                                     ? `A pre-booked car from ${dest.name} gives you a confirmed pickup time and a fixed price, so you avoid dragging luggage through ${airport.publicAlt} on the way to ${airport.short}.`
-                                    : `A private transfer replaces ${airport.publicAlt} with one direct ride: a driver waiting for your flight, help with your bags and a fixed price agreed before you travel.`}
+                                    : `A private transfer replaces ${airport.publicAlt} with one direct ride: a driver waiting for your flight and a price agreed before you travel.`}
                             </p>
                             <div className="overflow-x-auto my-6">
                                 <table className="w-full border-collapse">
@@ -195,7 +195,7 @@ export default function VenetoTransferContent({ combo }: { combo: VenetoTransfer
                                     <h2 className="text-2xl font-bold text-navy mt-8 mb-4">Pickup in {dest.name}</h2>
                                     <ol className="space-y-2 text-gray-700 mb-4 list-decimal list-inside">
                                         <li><strong>Confirmed pickup time</strong> that covers the journey plus airport check-in.</li>
-                                        <li><strong>Driver at your address</strong> {water ? 'or at Piazzale Roma/Tronchetto for Venice' : `in ${dest.area}`}, ready to help with luggage.</li>
+                                        <li><strong>Driver at your address</strong> {water ? 'or at Piazzale Roma/Tronchetto for Venice' : `in ${dest.area}`}, with room for your cases.</li>
                                         <li><strong>Direct ride</strong> to your terminal at {airport.name}.</li>
                                         <li><strong>Flight-aware timing</strong> — tell us your flight and we build in a comfortable margin.</li>
                                     </ol>

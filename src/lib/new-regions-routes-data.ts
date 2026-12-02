@@ -95,7 +95,7 @@ export const clusterRoutes: ClusterRoute[] = [
                     h2: 'Route Details',
                     p: [
                         'The journey from Naples Airport to Ravello covers about 75 km and takes roughly 1 hour 45 minutes, following the A3 motorway toward Salerno before joining the SS163 Amalfi coastal road and climbing the final stretch up to Ravello\'s hilltop position, some 350 metres above sea level.',
-                        'Your driver meets you in the arrivals hall holding a name sign, with your flight tracked automatically so delays don\'t affect your pickup. Drop-off is at the nearest road-accessible point to your Ravello hotel — some properties require a short walk from the vehicle, which your driver will help you navigate with your luggage.',
+                        'Your driver meets you in the arrivals hall holding a name sign, with your flight tracked automatically so delays don\'t affect your pickup. Drop-off is at the nearest road-accessible point to your Ravello hotel — some properties require a short walk from the vehicle, on foot from the drop-off point.',
                     ],
                 },
                 {
@@ -109,7 +109,7 @@ export const clusterRoutes: ClusterRoute[] = [
             faqs: [
                 { q: 'How long does the transfer from Naples Airport to Ravello take?', a: 'Around 1 hour 45 minutes, depending on traffic on the SS163 coastal road, which can be slower in July and August.' },
                 { q: 'Is there a direct bus from Naples Airport to Ravello?', a: 'No — reaching Ravello by public transport means a train to Salerno, a bus to Amalfi, and a further local bus uphill. A private transfer is a single direct journey.' },
-                { q: 'Can my driver help with luggage on Ravello\'s hill roads?', a: 'Yes — many Ravello hotels sit above the main road, and your driver will help carry luggage to the nearest accessible entrance.' },
+                { q: 'How close can the driver get on Ravello\'s hill roads?', a: 'Yes — many Ravello hotels sit above the main road, so the drop-off is the nearest accessible point and the last stretch is on foot.' },
                 { q: 'Can I stop in Positano or Amalfi on the way?', a: 'Yes, a scenic stop can be arranged along the SS163 — let us know when booking so your driver can plan the timing.' },
             ],
             relatedLinks: [
@@ -261,7 +261,7 @@ export const clusterRoutes: ClusterRoute[] = [
             metaTitle: 'Naples Airport to Capri Private Transfer & Ferry',
             metaDescription: 'Naples Airport to Capri transfer, coordinated door-to-port with your ferry crossing. Fixed-price taxi to Molo Beverello, professional driver, meet & greet.',
             description: 'Capri is an island, so "Naples Airport to Capri" is really two legs: a private taxi from the airport to Naples\' ferry port, then a hydrofoil or ferry across to Capri. We handle the first leg and coordinate the timing so you make your crossing comfortably, without the added stress of navigating Naples traffic to the port yourself.',
-            highlights: ['Airport to port transfer in a private vehicle', 'Timed to your ferry departure', 'Meet & greet with flight tracking', 'Luggage assistance at both ends', 'Ferry booking guidance on request'],
+            highlights: ['Airport to port transfer in a private vehicle', 'Timed to your ferry departure', 'Meet & greet with flight tracking', 'Room for your luggage at both ends', 'Ferry booking guidance on request'],
             sections: [
                 {
                     h2: 'Route Details',
@@ -350,7 +350,7 @@ export const clusterRoutes: ClusterRoute[] = [
                     h2: 'Route Details',
                     p: [
                         'The distance is around 20 km via the SS145 and SS163, but the road\'s hairpin bends and seasonal traffic mean the drive typically takes 40 to 50 minutes rather than what the distance alone would suggest — longer in July and August, particularly around midday.',
-                        'Pickup is at your Sorrento hotel or a central point in town, with drop-off at your Positano hotel or the nearest accessible spot — many Positano properties are reached via steps from the main road, and your driver will help with luggage to that point.',
+                        'Pickup is at your Sorrento hotel or a central point in town, with drop-off at your Positano hotel or the nearest accessible spot — many Positano properties are reached via steps from the main road, so the drop-off is the nearest point a vehicle can reach.',
                     ],
                 },
                 {
@@ -594,14 +594,14 @@ export const clusterRoutes: ClusterRoute[] = [
             title: 'Naples Airport to Le Sirenuse Transfer',
             metaTitle: 'Naples Airport to Le Sirenuse Positano Transfer',
             metaDescription: 'Private transfer from Naples Airport to Le Sirenuse, Positano. Fixed price, meet & greet, direct door-to-door service to one of the Amalfi Coast\'s best-known hotels.',
-            description: 'Le Sirenuse sits on the hillside above Positano\'s beach, one of the Amalfi Coast\'s most recognised addresses. Our private transfer takes you directly from Naples Airport arrivals to the hotel entrance, with luggage assistance for the final steps most vehicles can\'t avoid on Positano\'s pedestrian lanes.',
-            highlights: ['Direct to Le Sirenuse, no transfers', 'Fixed price agreed before travel', 'Meet & greet with flight tracking', 'Luggage help on Positano\'s stepped lanes', 'Free 60-minute waiting time after landing'],
+            description: 'Le Sirenuse sits on the hillside above Positano\'s beach, one of the Amalfi Coast\'s most recognised addresses. Our private transfer takes you directly from Naples Airport arrivals to the nearest point a vehicle can reach, with the final steps on foot as most vehicles can\'t avoid on Positano\'s pedestrian lanes.',
+            highlights: ['Direct to Le Sirenuse, no transfers', 'Fixed price agreed before travel', 'Meet & greet with flight tracking', 'Door-to-door as far as vehicles reach on Positano\'s stepped lanes', 'Free 60-minute waiting time after landing'],
             sections: [
                 {
                     h2: 'Route Details',
                     p: [
                         'The transfer covers around 60 km via the A3 motorway and the SS163 coastal road, and typically takes 1 hour 30 to 45 minutes depending on traffic — Positano\'s access road can back up in peak summer afternoons.',
-                        'Vehicles cannot reach Le Sirenuse\'s entrance directly due to Positano\'s pedestrian streets — your driver drops you at the nearest accessible point, a short walk from the hotel, and helps carry luggage that final stretch.',
+                        'Vehicles cannot reach Le Sirenuse\'s entrance directly due to Positano\'s pedestrian streets — your driver drops you at the nearest accessible point, a short walk from the hotel, with that final stretch on foot.',
                     ],
                 },
                 {
@@ -613,7 +613,7 @@ export const clusterRoutes: ClusterRoute[] = [
                 bookingSectionEn('Naples Airport', 'Le Sirenuse, Positano'),
             ],
             faqs: [
-                { q: 'Can the car reach the hotel entrance directly?', a: 'Vehicles reach the nearest accessible point to Le Sirenuse — Positano\'s central lanes are pedestrian, so the final short stretch is on foot, with luggage assistance from your driver.' },
+                { q: 'Can the car reach the hotel entrance directly?', a: 'Vehicles reach the nearest accessible point to Le Sirenuse — Positano\'s central lanes are pedestrian, so the final short stretch is on foot.' },
                 { q: 'How long is the transfer from Naples Airport?', a: 'Around 1 hour 30 to 45 minutes, depending on traffic on the SS163, especially in July and August.' },
                 { q: 'Is the price fixed regardless of flight delays?', a: 'Yes — your flight is tracked automatically and the agreed price doesn\'t change for landing-time adjustments.' },
                 { q: 'Can I book a return transfer to the airport for departure?', a: 'Yes, simply book both legs, or contact us once your return flight is confirmed.' },
@@ -1503,7 +1503,7 @@ export const clusterRoutes: ClusterRoute[] = [
                 {
                     h2: 'Route Details',
                     p: [
-                        'The transfer covers about 30 km and typically takes 30 to 35 minutes, though the coastal roads around Porto Cervo can slow considerably in August. Your driver takes you directly to your hotel or villa, with luggage assistance throughout.',
+                        'The transfer covers about 30 km and typically takes 30 to 35 minutes, though the coastal roads around Porto Cervo can slow considerably in August. Your driver takes you directly to your hotel or villa.',
                     ],
                 },
                 {

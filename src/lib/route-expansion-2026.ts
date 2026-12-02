@@ -58,7 +58,7 @@ export const routeExpansion2026: RouteData[] = [
             { q: 'Where exactly at Napoli Centrale does the driver wait?', a: 'At the main station exit on Piazza Garibaldi, holding a sign with your name — the easiest and most visible meeting point at a station with multiple exits.' },
             { q: 'Is this faster than the Circumvesuviana train?', a: 'Yes, usually — the Circumvesuviana takes 60-70 minutes with over 30 stops and standing-room crowding in season, while a private transfer takes around 1 hour 10 minutes door to door via the A3 motorway with no stops.' },
             { q: 'What if my high-speed train from Rome or Florence is delayed?', a: "We track your train, so a delayed Frecciarossa or Italo doesn't affect your pickup — your driver adjusts automatically." },
-            { q: 'Can the driver help with heavy luggage at the station?', a: "Yes — your driver assists with luggage from the exit to the vehicle, and again at your Sorrento hotel." },
+            { q: 'Will there be room for heavy luggage at the station?', a: "Yes — a vehicle is assigned with real space for your cases. The drop-off is as close to the exit to the vehicle, and again at your Sorrento hotel." },
             { q: 'Can I combine this with a Pompeii stop on the way?', a: "Yes, a short stop at Pompeii can be arranged along the A3 route — let us know when booking so the timing can be planned." },
         ],
         vehicleOptions: true,
@@ -107,7 +107,7 @@ export const routeExpansion2026: RouteData[] = [
         faqs: [
             { q: 'How long does the transfer from Napoli Centrale to Positano take?', a: 'Around 1 hour 25 minutes via the A3 motorway and SS163 coastal road, traffic depending — busier in July and August.' },
             { q: 'Is this quicker than the train-plus-bus route?', a: "Usually — the Circumvesuviana-to-SITA-bus combination often takes close to 2 hours with two changes and luggage handling at each. A private transfer is one direct ride." },
-            { q: "Can the driver reach my hotel directly?", a: "Most Positano hotels are reachable, though some cliffside properties are only accessible on foot from the nearest road point — your driver will help with luggage to the entrance." },
+            { q: "Can the driver reach my hotel directly?", a: "Most Positano hotels are reachable, though some cliffside properties are only accessible on foot from the nearest road point — the drop-off is as close to the entrance as vehicles are permitted." },
             { q: 'Does the driver track my train for delays?', a: "Yes, so a late-running Frecciarossa or Italo doesn't affect your pickup time." },
             { q: 'Can I stop in Sorrento along the way?', a: 'Yes, a short stop can be arranged on the A3/SS163 route — mention it when booking.' },
         ],
@@ -395,7 +395,7 @@ export const routeExpansion2026: RouteData[] = [
             'Meet & greet in the TSF arrivals hall',
             'Direct to Piazzale Roma — no Treviso-town bus connection',
             'Real-time flight tracking for low-cost carrier schedules',
-            'Luggage assistance at both ends',
+            'Room for your luggage at both ends',
             'Fixed all-inclusive price agreed before you travel',
         ],
         sections: [
@@ -409,7 +409,7 @@ export const routeExpansion2026: RouteData[] = [
             {
                 h2: 'What Happens at Piazzale Roma',
                 p: [
-                    "Piazzale Roma is Venice's last point reachable by road — from there, the historic centre is on foot or by water taxi/vaporetto. Your driver helps unload luggage at the drop-off point; if your accommodation is deeper into the city, a water taxi or the vaporetto public boat continues the final leg.",
+                    "Piazzale Roma is Venice's last point reachable by road — from there, the historic centre is on foot or by water taxi/vaporetto. The drop-off point is as close as vehicles are permitted; if your accommodation is deeper into the city, a water taxi or the vaporetto public boat continues the final leg.",
                 ],
             },
             bookingSection('Treviso Airport', 'Venice'),
@@ -418,7 +418,7 @@ export const routeExpansion2026: RouteData[] = [
             { q: 'Is there a train from Treviso Airport to Venice?', a: 'No — there is no direct rail link. Public transport requires a bus connection via Treviso town; a private transfer goes directly to Piazzale Roma in one ride.' },
             { q: 'How long does the transfer take?', a: 'Typically 45 to 55 minutes, depending on traffic on the approach to Venice.' },
             { q: 'Where does the transfer drop me off?', a: 'At Piazzale Roma — the last point reachable by road, since Venice\'s historic centre is car-free beyond this square.' },
-            { q: 'What happens after Piazzale Roma?', a: 'Your driver assists with luggage at the drop-off; onward travel into the historic centre continues by foot or water taxi/vaporetto, depending on your accommodation.' },
+            { q: 'What happens after Piazzale Roma?', a: 'The drop-off is as close as vehicles are permitted; onward travel into the historic centre continues by foot or water taxi/vaporetto, depending on your accommodation.' },
             { q: 'Does the driver track delayed flights?', a: 'Yes, your flight is monitored automatically, useful given how often low-cost schedules shift.' },
         ],
         vehicleOptions: true,
@@ -559,7 +559,7 @@ export const routeExpansion2026: RouteData[] = [
                 h2: 'Route Details',
                 p: [
                     "The drive covers roughly 260 km via the A1 motorway south, then the SS163 coastal road for the final stretch into Positano. Because Ciampino already sits south of central Rome, this route avoids the city-centre traffic that adds time to a Fiumicino-origin transfer.",
-                    "Positano's cliffside layout means some accommodation sits above the main road — your driver will help with luggage on any steps or short walks to the entrance.",
+                    "Positano's cliffside layout means some accommodation sits above the main road — the drop-off is the nearest point a vehicle can reach, with any steps or short walk on foot from there.",
                 ],
             },
             {
@@ -573,7 +573,7 @@ export const routeExpansion2026: RouteData[] = [
         faqs: [
             { q: 'How long does the transfer from Ciampino to Positano take?', a: 'Around 3 hours 45 minutes via the A1 and SS163 coastal road, longer in peak summer traffic.' },
             { q: 'Is this different from a Fiumicino-origin transfer?', a: 'The destination and route are similar, but pickup starts at Ciampino, avoiding the central Rome traffic a Fiumicino transfer would cross at the start.' },
-            { q: 'Can the driver help with luggage at my hotel?', a: "Yes — many Positano properties sit above the main road, and your driver assists with luggage to the nearest accessible entrance." },
+            { q: 'How close can the driver get to my hotel?', a: "Yes — many Positano properties sit above the main road, so the drop-off is the nearest accessible point and the final stretch is on foot." },
             { q: 'Does the driver track Ryanair or Wizz Air delays?', a: 'Yes, your flight is monitored automatically.' },
         ],
         vehicleOptions: true,
@@ -861,7 +861,7 @@ export const routeExpansion2026: RouteData[] = [
             {
                 h2: 'Two Towns in One',
                 p: [
-                    "Ragusa Ibla's steep, stepped streets mean a vehicle can only get so close to its heart — your driver will advise the best accessible drop-off point for your specific accommodation and help with luggage from there.",
+                    "Ragusa Ibla's steep, stepped streets mean a vehicle can only get so close to its heart — your driver will advise the best accessible drop-off point for your specific accommodation.",
                 ],
             },
             bookingSection('Catania Airport', 'Ragusa'),

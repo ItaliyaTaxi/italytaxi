@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
                 ? `${m.hotel.name} to ${m.airport.short} Airport Transfer`
                 : `${m.airport.short} Airport to ${m.hotel.name} Transfer`;
             const description = dep
-                ? `Private departure transfer from the ${m.hotel.name} (${m.hotel.district}) to ${m.airport.name}. Fixed price, on-time pickup, ${m.leg.duration} (${m.leg.distance}), luggage assistance.`
+                ? `Private departure transfer from the ${m.hotel.name} (${m.hotel.district}) to ${m.airport.name}. Price agreed before you travel, on-time pickup, ${m.leg.duration} (${m.leg.distance}).`
                 : `Private transfer from ${m.airport.name} to the ${m.hotel.name} (${m.hotel.district}). Fixed price, ${m.leg.duration} (${m.leg.distance}), meet & greet and flight monitoring.`;
             const shortTitle = dep ? `${m.hotel.name} to ${m.airport.short} Transfer` : `${m.airport.short} to ${m.hotel.name} Transfer`;
             return {
@@ -105,7 +105,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         ? `${t.hotel.name} to ${t.airport.short} Airport Transfer`
         : `${t.airport.short} Airport to ${t.hotel.name} Transfer`;
     const description = dep
-        ? `Private departure transfer from ${t.hotel.name} (${t.hotel.area}) to ${t.airport.name}. Fixed price, on-time hotel pickup, ${t.airport.duration} journey, luggage assistance.`
+        ? `Private departure transfer from ${t.hotel.name} (${t.hotel.area}) to ${t.airport.name}. Price agreed before you travel, on-time hotel pickup, ${t.airport.duration} journey.`
         : `Private transfer from ${t.airport.name} to ${t.hotel.name} (${t.hotel.area}). Fixed price, ${t.airport.duration} journey, meet & greet and flight tracking.`;
     const url = `${SITE}/${slug}`;
     return {
@@ -157,7 +157,7 @@ export default async function AirportHotelTransferPage({ params }: { params: Pro
 
     const faqs = dep ? [
         { q: `How early should I leave ${hotel.name} for ${airport.short} Airport?`, a: `${airport.recommendedArrival} The transfer itself takes about ${airport.duration} (${airport.distance}), so your driver will recommend a hotel pickup time that comfortably covers both the drive and check-in.` },
-        { q: `Where does the driver pick me up at ${hotel.name}?`, a: `Your driver arrives at the reception/lobby of ${hotel.name} in ${hotel.area} at the agreed time, helps with your luggage, and drives you directly to your departure terminal at ${airport.name}.` },
+        { q: `Where does the driver pick me up at ${hotel.name}?`, a: `Your driver arrives at the reception/lobby of ${hotel.name} in ${hotel.area} at the agreed time and drives you directly to your departure terminal at ${airport.name}.` },
         { q: `Will the driver help with my luggage?`, a: `Yes — the driver assists with loading and unloading your bags at both the hotel and the airport terminal, so you travel hands-free on departure day.` },
         { q: `Which terminal will I be dropped at?`, a: `You'll be dropped at the correct departure terminal for your airline. ${airport.terminals} Tell us your flight when booking and the driver will take you to the right one.` },
         { q: `Can I book a transfer late at night or very early?`, a: `Yes, departure transfers operate 24/7 — ideal for the early-morning and late-night flights common at ${airport.short}, when public transport is limited or not running.` },
@@ -169,13 +169,13 @@ export default async function AirportHotelTransferPage({ params }: { params: Pro
     ] : [
         { q: `How long is the transfer from ${airport.name} to ${hotel.name}?`, a: `The private transfer takes approximately ${airport.duration} (about ${airport.distance}), depending on traffic. Your driver always takes the fastest route.` },
         { q: `Will the driver wait if my flight is delayed?`, a: `Yes. We monitor your flight in real time, so if it lands early or late the pickup is adjusted automatically, with free waiting time after landing for passport control and baggage.` },
-        { q: `Where will the driver meet me at ${airport.short} Airport?`, a: `Your driver waits in the arrivals hall with a name sign (meet & greet), helps with your luggage and walks you to the vehicle. ${airport.terminals}` },
+        { q: `Where will the driver meet me at ${airport.short} Airport?`, a: `Your driver waits in the arrivals hall with a name sign (meet & greet) and walks you to the vehicle. ${airport.terminals}` },
         { q: `Is this a private transfer or a shared shuttle?`, a: `It is a fully private, door-to-door transfer for you and your party only — no other passengers and no extra stops between ${airport.short} and ${hotel.name}.` },
         { q: `Can I book this transfer last minute?`, a: `Yes, subject to availability, though booking in advance is recommended in peak season to guarantee your vehicle and meeting point.` },
         { q: `Can I pay online and is the price fixed?`, a: `Yes — the fare is fixed and agreed before travel with no meter, and secure online payment is available.` },
         { q: `Do you provide child seats?`, a: `Yes, infant, toddler and booster seats are available on request — just add your children's ages when booking.` },
         { q: `How much luggage is included?`, a: `Tell us the number of passengers and bags and we'll assign the right vehicle, from a sedan up to a minivan or larger, so everything fits comfortably.` },
-        { q: `Can the driver reach ${hotel.name} in ${hotel.area}?`, a: `We check ZTL access for ${hotel.name}'s address when we confirm your booking. Where a car can't enter, the driver stops at the nearest point a car can legally reach and helps with your luggage.` },
+        { q: `Can the driver reach ${hotel.name} in ${hotel.area}?`, a: `We check ZTL access for ${hotel.name}'s address when we confirm your booking. Where a car can't enter, the driver stops at the nearest point a car can legally reach.` },
         { q: `Is the ${airport.short} to ${hotel.name} transfer available 24/7?`, a: `Yes, transfers run around the clock, including very early and late arrivals when trains and public transport at ${airport.short} are limited.` },
     ];
 
@@ -195,7 +195,7 @@ export default async function AirportHotelTransferPage({ params }: { params: Pro
             <ServiceSchema
                 name={h1}
                 description={dep
-                    ? `Fixed-price private departure transfer from ${hotel.name}, ${hotel.area}, to ${airport.name}. On-time hotel pickup, luggage assistance and door-to-door service.`
+                    ? `Private departure transfer from ${hotel.name}, ${hotel.area}, to ${airport.name}. On-time hotel pickup and door-to-door service.`
                     : `Fixed-price private airport transfer from ${airport.name} to ${hotel.name}, ${hotel.area}, Rome. Meet & greet, flight tracking and door-to-door service.`}
                 url={`${SITE}/${slug}`}
                 image={`${SITE}/images/rome airport.webp`}
@@ -207,7 +207,7 @@ export default async function AirportHotelTransferPage({ params }: { params: Pro
                 titleTop={dep ? `Private Transfer from ${hotel.name} to` : `Private Transfer from ${airport.short} Airport to`}
                 titleBottom={dep ? `${airport.short} Airport` : hotel.name}
                 description={dep
-                    ? `Fixed-price, on-time private transfer from ${hotel.name} in ${hotel.area} to ${airport.name} for your departure. ${airport.distance} · ${airport.duration} · luggage assistance included.`
+                    ? `On-time private transfer from ${hotel.name} in ${hotel.area} to ${airport.name} for your departure. ${airport.distance} · ${airport.duration} · door-to-door.`
                     : `Fixed-price, door-to-door private transfer from ${airport.name} to ${hotel.name} in ${hotel.area}. ${airport.distance} · ${airport.duration} · meet & greet included.`}
                 backgroundImage="/images/rome airport.webp"
                 buttonText="Book Your Transfer"
@@ -258,16 +258,16 @@ export default async function AirportHotelTransferPage({ params }: { params: Pro
                                 Departure day should be the easy part of your trip. Booking a private transfer from {hotel.name} to {airport.name} means a professional driver arrives at your hotel on time, loads your luggage, and takes you directly to the correct departure terminal — no taxi queue, no train connections, and no watching the meter in traffic.
                             </p>
                             <p className="text-gray-700 leading-relaxed mb-4">
-                                It is the most reliable way to leave {hotel.area}: an <strong>on-time pickup</strong> from the lobby, a <strong>private vehicle</strong> just for your party, a <strong>comfortable door-to-door ride</strong>, and <strong>luggage assistance</strong> at both ends — all for a fixed, all-inclusive price agreed in advance.
+                                It is the most reliable way to leave {hotel.area}: an <strong>on-time pickup</strong> from the lobby, a <strong>private vehicle</strong> just for your party, and a <strong>comfortable door-to-door ride</strong> — for an all-inclusive price agreed in writing before you travel.
                             </p>
                         </>
                     ) : (
                         <>
                             <p className="text-gray-700 leading-relaxed mb-4">
-                                Arriving at {airport.name} and heading to {hotel.name}? A private transfer is the most comfortable way to begin your stay in Rome. Rather than queuing for a taxi or changing between trains with your luggage, a professional, English-speaking driver meets you in the arrivals hall, helps with your bags, and takes you directly to the hotel&apos;s door in {hotel.area}.
+                                Arriving at {airport.name} and heading to {hotel.name}? A private transfer is the most comfortable way to begin your stay in Rome. Rather than queuing for a taxi or changing between trains with your luggage, a professional, English-speaking driver meets you in the arrivals hall and takes you directly to the hotel&apos;s door in {hotel.area}.
                             </p>
                             <p className="text-gray-700 leading-relaxed mb-4">
-                                {airport.blurb} Every transfer includes <strong>flight monitoring</strong>, <strong>meet &amp; greet</strong>, <strong>luggage assistance</strong> and a fixed, all-inclusive fare — a genuine door-to-door service with no meter and no hidden charges.
+                                {airport.blurb} Every transfer includes <strong>flight monitoring</strong>, <strong>meet &amp; greet</strong> and an all-inclusive fare agreed before you travel — a genuine door-to-door service with no meter and no hidden charges.
                             </p>
                         </>
                     )}
@@ -287,7 +287,7 @@ export default async function AirportHotelTransferPage({ params }: { params: Pro
                             <ol className="space-y-2 text-gray-700 mb-4 list-decimal list-inside">
                                 <li><strong>Confirmed pickup time:</strong> we recommend a hotel pickup that covers the drive plus airport check-in (see below).</li>
                                 <li><strong>Driver at reception:</strong> your chauffeur arrives at the {hotel.name} lobby/entrance and meets you there.</li>
-                                <li><strong>Luggage assistance:</strong> the driver helps load your bags into a clean, private vehicle.</li>
+                                <li><strong>Space for your bags:</strong> a clean, private vehicle sized to your party and luggage count.</li>
                                 <li><strong>Direct transfer:</strong> a non-stop ride to the correct departure terminal at {airport.name}.</li>
                                 <li><strong>Flight-aware scheduling:</strong> tell us your flight and we time the pickup so you arrive with comfortable margin.</li>
                             </ol>
@@ -299,7 +299,7 @@ export default async function AirportHotelTransferPage({ params }: { params: Pro
                                 <li><strong>Flight monitoring:</strong> we track your flight, so the driver is timed to your actual landing.</li>
                                 <li><strong>Meet &amp; greet:</strong> your driver waits in the arrivals hall with a name sign.</li>
                                 <li><strong>Free waiting time:</strong> a grace period covers passport control and baggage.</li>
-                                <li><strong>Luggage assistance:</strong> the driver helps you to the vehicle.</li>
+                                <li><strong>A private vehicle:</strong> yours alone for the journey, with no other stops.</li>
                                 <li><strong>Direct contact:</strong> you receive the driver&apos;s details in advance for peace of mind.</li>
                             </ol>
                         </>
@@ -368,7 +368,7 @@ export default async function AirportHotelTransferPage({ params }: { params: Pro
                     {/* Pricing */}
                     <h2 className="text-2xl font-bold text-navy mt-12 mb-4">Pricing</h2>
                     <p className="text-gray-700 leading-relaxed mb-4">
-                        Your fare is fixed and confirmed before you travel. The final fare depends on vehicle type, passenger count, luggage requirements, pickup time and travel season — request a free quote for an exact, all-inclusive price with no hidden charges.
+                        Your fare is confirmed in writing before you travel, with nothing added afterwards without your agreement. It depends on vehicle type, passenger count, luggage, pickup time and travel season — request a free quote for an exact, all-inclusive price with no hidden charges.
                     </p>
                 </div>
             </section>

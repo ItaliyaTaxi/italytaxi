@@ -43,12 +43,12 @@ export default function MilanTransferContent({ combo }: { combo: MilanTransferCo
 
     // ── Content-block variations (selected by seed) ─────────────────────────
     const introArrival = [
-        `Landing at ${airport.name} and heading to the ${hotel.name}? A private transfer is the smoothest way to start your stay in Milan. Instead of ${airport.publicAlt}, a professional English-speaking driver meets you in arrivals, can help with your bags and takes you directly to the hotel door in ${hotel.district}.`,
+        `Landing at ${airport.name} and heading to the ${hotel.name}? A private transfer is the smoothest way to start your stay in Milan. Instead of ${airport.publicAlt}, a professional English-speaking driver meets you in arrivals and takes you directly to the hotel door in ${hotel.district}.`,
         `Arriving at ${airport.name} bound for the ${hotel.name} in ${hotel.district}? Skip ${airport.publicAlt}. Our driver greets you by name in the arrivals hall and drives you straight to the hotel in one comfortable, fixed-price journey.`,
         `A private car from ${airport.name} to the ${hotel.name} takes the stress out of arriving in Milan. Rather than ${airport.publicAlt}, you are met on arrival, your bags are handled for you, and you travel door-to-door to ${hotel.district}.`,
     ];
     const introDeparture = [
-        `On departure day, a private transfer from the ${hotel.name} to ${airport.name} keeps things simple. Your driver arrives at the hotel in ${hotel.district} at the agreed time, helps with your bags and takes you directly to the correct terminal — no ${airport.publicAlt}.`,
+        `On departure day, a private transfer from the ${hotel.name} to ${airport.name} keeps things simple. Your driver arrives at the hotel in ${hotel.district} at the agreed time and takes you directly to the correct terminal — no ${airport.publicAlt}.`,
         `Leaving the ${hotel.name} for ${airport.name}? A pre-booked car means a punctual pickup from the lobby in ${hotel.district} and a direct, fixed-price ride to your terminal, instead of ${airport.publicAlt}.`,
         `A private departure transfer from the ${hotel.name} to ${airport.name} is the reliable way to catch your flight. The driver meets you at the hotel in ${hotel.district} and drives you straight to the airport.`,
     ];
@@ -61,7 +61,7 @@ export default function MilanTransferContent({ combo }: { combo: MilanTransferCo
 
     const faqs = dep ? [
         { q: `How early should I leave the ${hotel.name} for ${airport.short} Airport?`, a: `${airport.recommendedArrival} The transfer itself takes about ${leg.duration} (${leg.distance}), so your driver recommends a hotel pickup time that comfortably covers the drive and check-in.` },
-        { q: `Where does the driver pick me up at the ${hotel.name}?`, a: `Your driver arrives at the reception/entrance of the ${hotel.name} in ${hotel.district} at the agreed time, can help with your bags and drives you directly to your departure terminal at ${airport.name}.` },
+        { q: `Where does the driver pick me up at the ${hotel.name}?`, a: `Your driver arrives at the reception/entrance of the ${hotel.name} in ${hotel.district} at the agreed time and drives you directly to your departure terminal at ${airport.name}.` },
         { q: `Is the price fixed?`, a: `Yes — the fare is agreed in advance with no meter and no hidden charges. The final price depends on vehicle type, passenger count, luggage and pickup time.` },
         { q: `Can you collect me very early or late at night?`, a: `Yes. Early-morning and late-night departures are arranged as pre-booked transfers — useful for the early and late flights common at ${airport.short}, when ${airport.publicAlt} may be limited or not running.` },
         { q: `What if my flight time changes?`, a: `Just let us know the new time and we re-schedule your hotel pickup accordingly — straightforward when arranged in advance.` },
@@ -70,7 +70,7 @@ export default function MilanTransferContent({ combo }: { combo: MilanTransferCo
         { q: `Which terminal will I be dropped at?`, a: `You'll be taken to the correct departure terminal for your airline. ${airport.terminals} Tell us your flight when booking.` },
     ] : [
         { q: `How long is the transfer from ${airport.name} to the ${hotel.name}?`, a: `The private transfer takes approximately ${leg.duration} (about ${leg.distance}), depending on traffic. Your driver takes the most direct and appropriate route for the conditions.` },
-        { q: `Where will the driver meet me at ${airport.short} Airport?`, a: `Your driver waits at ${airport.meetingPoint}, can help with your bags and walks you to the vehicle. ${airport.terminals}` },
+        { q: `Where will the driver meet me at ${airport.short} Airport?`, a: `Your driver waits at ${airport.meetingPoint} and walks you to the vehicle. ${airport.terminals}` },
         { q: `Will the driver wait if my flight is delayed?`, a: `Yes. We monitor your flight in real time, so if it lands early or late the pickup is adjusted automatically, with free waiting time after landing.` },
         { q: `Is this a private transfer or a shared shuttle?`, a: `It is a fully private, door-to-door transfer for your party only — no other passengers and no extra stops between ${airport.short} and the ${hotel.name}.` },
         { q: `Can you drop me at the hotel door in central Milan?`, a: `Yes, we drop at the ${hotel.name} address in ${hotel.district}. Milan operates restricted-traffic and low-emission zones in and around the centre; any applicable road charges are included in your quoted fare.` },
@@ -166,7 +166,7 @@ export default function MilanTransferContent({ combo }: { combo: MilanTransferCo
                             <p className="text-gray-700 leading-relaxed mb-4">
                                 {pick(whyOpener, seed)} {dep
                                     ? `On departure day, a fixed-price car from the ${hotel.name} gives you a confirmed pickup time and a driver who takes the most direct and appropriate route to ${airport.short}, so you avoid moving bags through ${airport.publicAlt}.`
-                                    : `A private transfer replaces ${airport.publicAlt} with one direct ride: a confirmed driver waiting for your flight, help with your bags, and a fixed price agreed before you travel.`}
+                                    : `A private transfer replaces ${airport.publicAlt} with one direct ride: a confirmed driver waiting for your flight, and a price agreed before you travel.`}
                             </p>
 
                             {/* Route information + pickup */}
@@ -175,7 +175,7 @@ export default function MilanTransferContent({ combo }: { combo: MilanTransferCo
                                     <h2 className="text-2xl font-bold text-navy mt-10 mb-4">Pickup at the {hotel.name}</h2>
                                     <ol className="space-y-2 text-gray-700 mb-4 list-decimal list-inside">
                                         <li><strong>Confirmed pickup time</strong> that covers the drive plus airport check-in.</li>
-                                        <li><strong>Driver at reception</strong> of the {hotel.name} in {hotel.district}, ready to help with your bags.</li>
+                                        <li><strong>Driver at reception</strong> of the {hotel.name} in {hotel.district}, with room for your cases.</li>
                                         <li><strong>Direct, non-stop ride</strong> to the correct departure terminal at {airport.name}.</li>
                                         <li><strong>Flight-aware scheduling</strong> — tell us your flight and we time the pickup for a comfortable margin.</li>
                                     </ol>

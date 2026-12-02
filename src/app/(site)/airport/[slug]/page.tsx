@@ -88,7 +88,7 @@ const airportRichData: Record<string, AirportRichData> = {
             },
             {
                 q: 'Can you drive me from Malpensa to my hotel in central Milan?',
-                a: 'Yes, door to door wherever a car can legally stop. Much of central Milan is inside the Area C charge zone and parts of the Duomo and fashion quarter are pedestrian, so send your full hotel address and we plan the route to the nearest accessible point; the driver helps with luggage from there.',
+                a: 'Yes, door to door wherever a car can legally stop. Much of central Milan is inside the Area C charge zone and parts of the Duomo and fashion quarter are pedestrian, so send your full hotel address and we plan the route to the nearest accessible point.',
             },
             {
                 q: 'How long does it take from Malpensa to Lake Como?',
@@ -250,7 +250,7 @@ const airportRichData: Record<string, AirportRichData> = {
     'catania-fontanarossa': {
         seoTitle: 'Catania Fontanarossa Airport Taxi Transfer | Reserve Online', // 59 chars
         terminalPickup:
-            'Catania Fontanarossa (CTA) is Sicily\'s primary airport and sits immediately south of the city, which is why the run into central Catania takes only about 10 minutes. Scheduled arrivals are handled at Terminal A; after baggage reclaim, come through into the arrivals hall and your driver will be waiting with a name sign near the exit. CTA — rather than Palermo — is the practical gateway for eastern Sicily, and all of its main destinations are served directly from the terminal: Taormina on the coast to the north, Mount Etna inland, Syracuse to the south, and the baroque towns of the Val di Noto beyond. If Taormina is your destination, allow about an hour: the drive runs north on the coastal motorway and then climbs to the clifftop town, where the historic centre is pedestrianised, so your driver stops at the nearest permitted access point and helps with your luggage from there.',
+            'Catania Fontanarossa (CTA) is Sicily\'s primary airport and sits immediately south of the city, which is why the run into central Catania takes only about 10 minutes. Scheduled arrivals are handled at Terminal A; after baggage reclaim, come through into the arrivals hall and your driver will be waiting with a name sign near the exit. CTA — rather than Palermo — is the practical gateway for eastern Sicily, and all of its main destinations are served directly from the terminal: Taormina on the coast to the north, Mount Etna inland, Syracuse to the south, and the baroque towns of the Val di Noto beyond. If Taormina is your destination, allow about an hour: the drive runs north on the coastal motorway and then climbs to the clifftop town, where the historic centre is pedestrianised, so your driver stops at the nearest permitted access point.',
         travelTimes: [
             { destination: 'Catania City Centre', duration: '~10 min' },
             { destination: 'Taormina', duration: '~1 hour', note: '~60 km via the coastal motorway' },

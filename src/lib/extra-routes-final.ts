@@ -209,7 +209,7 @@ export const extraRoutesFinal: RouteData[] = [
         "h2": "Fixed Pricing, Meet & Greet & Booking",
         "p": [
           "Your fare is a fixed price agreed at the time of booking, so you know the cost before you travel and there are no meters running during stops or waiting time. Details of what is included are confirmed when you reserve.",
-          "The service includes a meet and greet at your Rome hotel or address, where the driver greets you by name and helps with your bags. Bookings can be made around the clock, with support available 24/7.",
+          "The service includes a meet and greet at your Rome hotel or address, where the driver greets you by name. Bookings can be made around the clock, with support available 24/7.",
           "To arrange your Rome to Assisi transfer, share your travel date, group size and any desired stops, and we will confirm the vehicle and price. Door-to-door round-trip service with waiting is available on request."
         ]
       }
@@ -230,7 +230,7 @@ export const extraRoutesFinal: RouteData[] = [
       "Meet and greet at your Rome hotel or address",
       "Professional English-speaking drivers who know the coastal road",
       "Modern sedans, minivans, Mercedes V-Class and minibuses",
-      "Door-to-door service with luggage assistance",
+      "Door-to-door service from your address to the door",
       "Available 24/7 with advance booking"
     ],
     "faqs": [
@@ -248,7 +248,7 @@ export const extraRoutesFinal: RouteData[] = [
       },
       {
         "q": "Will I need to walk with my luggage in Positano?",
-        "a": "Usually yes, at least part of the way, as many hotels are reached on foot down staircases and lanes. Your driver helps with luggage at the vehicle, and porters or hotel staff can often assist for the final stretch."
+        "a": "Usually yes, at least part of the way, as many hotels are reached on foot down staircases and lanes. Porters or hotel staff can often assist for the final stretch."
       },
       {
         "q": "Can we stop at Pompeii or Sorrento along the way?",
@@ -260,7 +260,7 @@ export const extraRoutesFinal: RouteData[] = [
       },
       {
         "q": "Do you offer meet and greet and English-speaking drivers?",
-        "a": "Yes. Your driver meets you at your Rome hotel or address, assists with luggage and provides door-to-door service. Our drivers speak English, and the service is available 24/7 with advance booking."
+        "a": "Yes. Your driver meets you at your Rome hotel or address, provides door-to-door service. Our drivers speak English, and the service is available 24/7 with advance booking."
       }
     ],
     "seoTitleAbsolute": "Rome to Positano Private Transfer | Italy Taxi Service",
@@ -272,7 +272,7 @@ export const extraRoutesFinal: RouteData[] = [
         "p": [
           "A private transfer from Rome to Positano covers roughly 270 kilometres and typically takes around three and a half to four hours, though the final stretch along the coast can vary with summer traffic. It is a genuinely long journey south, so travelling in a comfortable private vehicle makes a real difference.",
           "Positano is the iconic Amalfi Coast village in Campania, famous for its pastel houses cascading down the cliffs toward the sea. Reaching it involves the A1 motorway followed by the narrow, scenic coastal road, and having a driver who handles both means you arrive relaxed rather than worn out.",
-          "We arrange the whole trip as a single door-to-door service. Your driver collects you from your Rome accommodation, loads your luggage and takes you directly toward Positano, with the price and route agreed in advance so there are no surprises along the way."
+          "We arrange the whole trip as a single door-to-door service. Your driver collects you from your Rome accommodation and takes you directly toward Positano, with the price and route agreed in advance so there are no surprises along the way."
         ]
       },
       {
@@ -296,7 +296,7 @@ export const extraRoutesFinal: RouteData[] = [
         "p": [
           "Positano is famously steep and largely pedestrian, built into the hillside with staircases and narrow lanes rather than through roads. Vehicle access is restricted, so your driver will drop you at the nearest permitted point at the top or edge of the village.",
           "From that drop-off point, reaching your hotel usually involves walking down through the lanes, sometimes with the help of local porters or hotel staff for luggage. Your driver can advise on the closest approach for your specific accommodation.",
-          "We recommend packing with this in mind, as wheeled cases are not always easy on the steps. Your driver will help with luggage at the vehicle and point you in the right direction so the last part of the journey goes as smoothly as possible."
+          "We recommend packing with this in mind, as wheeled cases are not always easy on the steps. Your driver will point you in the right direction so the last part of the journey goes as smoothly as possible."
         ]
       },
       {
@@ -319,7 +319,7 @@ export const extraRoutesFinal: RouteData[] = [
         "h2": "Fixed Pricing, Meet and Greet and Booking",
         "p": [
           "Every Rome to Positano transfer is offered at a fixed, agreed price. You know the cost before you travel, and it does not change with traffic or the pace of the coastal road, so there are no meter surprises at the end.",
-          "Your driver provides a meet and greet at your Rome hotel or chosen address, helps with your luggage and takes you door to door as far as vehicle access allows in Positano. Our drivers speak English, which makes communication easy throughout.",
+          "Your driver provides a meet and greet at your Rome hotel or chosen address, takes you door to door as far as vehicle access allows in Positano. Our drivers speak English, which makes communication easy throughout.",
           "Booking is straightforward and our service operates 24 hours a day, seven days a week with advance arrangement. Share your travel dates, group size and any stops you would like, and we will confirm the details for a smooth trip to the coast."
         ]
       }
@@ -341,7 +341,7 @@ export const extraRoutesFinal: RouteData[] = [
       "English-speaking, professional drivers who handle the narrow SS163 coast road",
       "Door-to-door service ending as close to Amalfi's seafront as vehicles are allowed",
       "Modern vehicles from sedans to minivans, Mercedes V-Class and minibuses",
-      "Available 24/7 with luggage help and the option of scenic stops en route"
+      "Scenic stops en route can be arranged on request"
     ],
     "faqs": [
       {
@@ -354,7 +354,7 @@ export const extraRoutesFinal: RouteData[] = [
       },
       {
         "q": "Where exactly will the driver drop me off in Amalfi?",
-        "a": "The town centre is compact and largely pedestrian, so your driver takes you as close to the seafront and Piazza Duomo as local access rules allow, then helps with luggage for the short final walk near the Cathedral of Sant'Andrea."
+        "a": "The town centre is compact and largely pedestrian, so your driver takes you as close to the seafront and Piazza Duomo as local access rules allow. The last few steps to the Cathedral of Sant'Andrea are on foot."
       },
       {
         "q": "Can we stop at Pompeii, Ravello or Salerno on the way?",
@@ -405,7 +405,7 @@ export const extraRoutesFinal: RouteData[] = [
         "h2": "Arriving in Amalfi: Town Centre and the Cathedral",
         "p": [
           "As you reach Amalfi the road drops down towards the seafront, where the town gathers around Piazza Duomo and the busy harbour. The heart of Amalfi is compact and largely pedestrian, so vehicles cannot drive right up to every doorstep.",
-          "Your driver will bring you as close to the centre as local traffic rules and coastal drop-off points allow, then help with your luggage for the short final walk. From the main piazza it is only a few steps to the Cathedral of Sant'Andrea and its striking staircase.",
+          "Your driver will bring you as close to the centre as local traffic rules and coastal drop-off points allow, and the short final walk is on foot. From the main piazza it is only a few steps to the Cathedral of Sant'Andrea and its striking staircase.",
           "This means you arrive already oriented, standing near the Cathedral, the seafront and the lanes that climb into the old town. Rather than searching for a bus stop or ferry pier, you are dropped in the middle of everything Amalfi is known for."
         ]
       },
@@ -429,7 +429,7 @@ export const extraRoutesFinal: RouteData[] = [
         "h2": "Fixed Pricing, Meet and Greet, and Booking",
         "p": [
           "Every transfer is offered at a fixed price agreed when you book, so you know the full cost before departure and there are no meter surprises when you reach the coast. Any optional stops are priced clearly in advance as well.",
-          "Service runs 24 hours a day, seven days a week, which suits early starts and late arrivals alike. Your driver provides a meet and greet at your Rome hotel or address, helps load your luggage and stays in contact so pick-up is smooth.",
+          "Service runs 24 hours a day, seven days a week, which suits early starts and late arrivals alike. Your driver provides a meet and greet at your Rome hotel or address, and stays in contact so pick-up is smooth.",
           "Booking is straightforward: share your pick-up point, your Amalfi address and your travelling party, and we confirm the details in advance. From there you simply enjoy a comfortable, door-to-door ride down to one of Italy's most celebrated coastal towns."
         ]
       }
@@ -610,7 +610,7 @@ export const extraRoutesFinal: RouteData[] = [
         "h2": "Why a Private Transfer After Your Cruise",
         "p": [
           "The alternative to a private car usually involves several steps. Many passengers take a shuttle from the ship to the port gate, walk or transfer to Civitavecchia railway station, board a regional train towards Rome and then change again to reach the airport. Each of those steps takes time and adds uncertainty, especially when you are working to a flight schedule.",
-          "Handling luggage across that chain is often the hardest part. Cruise cases tend to be large and heavy, and lifting them on and off trains, up steps and through busy stations is tiring after a long trip. A private transfer avoids all of it, as the driver helps load your bags at the port and unloads them at the terminal.",
+          "Handling luggage across that chain is often the hardest part. Cruise cases tend to be large and heavy, and lifting them on and off trains, up steps and through busy stations is tiring after a long trip. A private transfer avoids all of it: one vehicle, from the port to the terminal.",
           "A private car also gives you a predictable end to your holiday. You know who is meeting you, where the vehicle is waiting and roughly how long the drive will take, rather than hoping connections line up. For families, older travellers or anyone carrying a lot of luggage, that certainty is worth a great deal."
         ]
       },
@@ -730,7 +730,7 @@ export const extraRoutesFinal: RouteData[] = [
         "p": [
           "We collect you right at your hotel entrance in Rome, whether you are staying near the historic centre, close to Termini, or in an outlying district. Your driver arrives at the agreed time and, where requested, waits in the lobby or by the door holding a name sign so you can spot them easily.",
           "Rome's historic core is covered by ZTL limited-traffic zones that restrict where vehicles can go. Our drivers know these rules well and will arrange the most practical, legal pickup point near your accommodation, letting you know in advance if the vehicle needs to wait a short distance from the entrance.",
-          "Before departure the driver confirms your ship, cruise line and sailing details so there is no confusion about where you are heading. Once your luggage is loaded and everyone is settled, you set off directly for Civitavecchia."
+          "Before departure the driver confirms your ship, cruise line and sailing details so there is no confusion about where you are heading. Once everyone is settled, you set off directly for Civitavecchia."
         ]
       },
       {
@@ -887,7 +887,7 @@ export const extraRoutesFinal: RouteData[] = [
     "to": "Livorno Cruise Port",
     "title": "Florence Airport to Livorno Cruise Port Taxi Transfer",
     "hero_image": "/images/hero.webp",
-    "description": "Flying into Florence and joining a ship at Livorno? Our private transfer meets you inside the terminal, tracks your flight and drives directly to the correct Livorno cruise berth. It covers the roughly 110 km coastal route in about 1 hour 30 minutes, with fixed pricing and help with your luggage.",
+    "description": "Flying into Florence and joining a ship at Livorno? Our private transfer meets you inside the terminal, tracks your flight and drives directly to the correct Livorno cruise berth. It covers the roughly 110 km coastal route in about 1 hour 30 minutes, with the price agreed in advance.",
     "distance": "~110 km",
     "duration": "~1 h 30 min",
     "highlights": [
@@ -905,7 +905,7 @@ export const extraRoutesFinal: RouteData[] = [
       },
       {
         "q": "Will the driver meet me inside the airport?",
-        "a": "Yes. Your driver waits in the arrivals area with a name sign, so you do not have to search for the car. Once you meet, the driver helps with your luggage and walks you to the vehicle."
+        "a": "Yes. Your driver waits in the arrivals area with a name sign, so you do not have to search for the car. Once you meet, the driver walks you to the vehicle."
       },
       {
         "q": "What happens if my flight is delayed?",
@@ -997,7 +997,7 @@ export const extraRoutesFinal: RouteData[] = [
     "to": "Florence Airport",
     "title": "Livorno Cruise Port to Florence Airport Taxi Transfer",
     "hero_image": "/images/hero.webp",
-    "description": "Step off your ship in Livorno and travel straight to Florence Airport in a private car. Your driver meets you at the cruise terminal, helps with luggage and covers the roughly 110 km to FLR in about 90 minutes, so you reach check-in relaxed and on time for your flight home.",
+    "description": "Step off your ship in Livorno and travel straight to Florence Airport in a private car. Your driver meets you at the cruise terminal and covers the roughly 110 km to FLR in about 90 minutes, so you reach check-in relaxed and on time for your flight home.",
     "distance": "~110 km",
     "duration": "~1 h 30 min",
     "highlights": [
@@ -1005,7 +1005,7 @@ export const extraRoutesFinal: RouteData[] = [
       "Direct door-to-terminal ride to Florence Airport (FLR), around 90 minutes",
       "Fixed price agreed at booking, with no surge or hidden extras",
       "English-speaking drivers who know the port and airport layout",
-      "Help loading and unloading cruise luggage at both ends",
+      "Room for cruise luggage at both ends",
       "Available 24/7 to match early-morning and late flight departures"
     ],
     "faqs": [
@@ -1031,7 +1031,7 @@ export const extraRoutesFinal: RouteData[] = [
       },
       {
         "q": "What vehicles are available and can you handle a lot of luggage?",
-        "a": "We offer sedans, minivans, the Mercedes V-Class and minibuses to suit your group size and luggage. Cruise travellers often carry extra bags, so tell us how many cases you have and your driver will help load and unload at both ends."
+        "a": "We offer sedans, minivans, the Mercedes V-Class and minibuses to suit your group size and luggage. Cruise travellers often carry extra bags, so tell us how many cases you have and a vehicle with real space is assigned."
       },
       {
         "q": "Can I book a transfer for a very early or late flight?",
@@ -1069,7 +1069,7 @@ export const extraRoutesFinal: RouteData[] = [
       {
         "h2": "The Journey to Florence Airport",
         "p": [
-          "Once your luggage is loaded, the route heads inland from the coast toward Florence. The drive covers roughly 110 km and usually takes around an hour and a half, though the exact time depends on the time of day and conditions on the road.",
+          "From there the route heads inland from the coast toward Florence. The drive covers roughly 110 km and usually takes around an hour and a half, though the exact time depends on the time of day and conditions on the road.",
           "The journey mostly follows main roads across Tuscany, passing through the countryside between the coast and Florence. It is a comfortable, straightforward stretch, and many travellers use it simply to rest after the last morning aboard the ship.",
           "Your driver takes you to the correct terminal area at Florence Airport and helps unload your bags close to the entrance. Because it is a single private ride, there are no intermediate stops or changes unless you request one in advance."
         ]
@@ -1087,7 +1087,7 @@ export const extraRoutesFinal: RouteData[] = [
         "p": [
           "The service offers a range of vehicles to match your party and the amount of cruise luggage you are carrying. A sedan suits couples or solo travellers, while a minivan gives more room for small families and their bags.",
           "For larger groups or those with extra suitcases, a Mercedes V-Class provides generous space and comfort, and a minibus can carry bigger parties together in one vehicle. Choosing the right size at booking means everyone and everything fits without a squeeze.",
-          "Cruise travellers often carry more luggage than usual, so tell us how many cases you have when you book. Your driver helps load and unload at both the port and the airport, which is a genuine relief when you are moving a lot of bags."
+          "Cruise travellers often carry more luggage than usual, so tell us how many cases you have when you book. The vehicle is assigned with real space for them, which matters when you are moving a lot of bags."
         ]
       },
       {
@@ -1107,7 +1107,7 @@ export const extraRoutesFinal: RouteData[] = [
     "to": "Livorno Cruise Port",
     "title": "Florence to Livorno Cruise Port Taxi Transfer",
     "hero_image": "/images/hero.webp",
-    "description": "Sail with confidence from Florence to Livorno cruise port. Our private transfer collects you at your hotel door, loads your luggage, and drives roughly 100 km west to the correct terminal, so you reach your ship comfortably before its boarding cut-off without juggling trains and port shuttles.",
+    "description": "Sail with confidence from Florence to Livorno cruise port. Our private transfer collects you at your hotel door and drives roughly 100 km west to the correct terminal, so you reach your ship comfortably before its boarding cut-off without juggling trains and port shuttles.",
     "distance": "~100 km",
     "duration": "~1 h 20 – 1 h 30 min",
     "highlights": [
@@ -1137,11 +1137,11 @@ export const extraRoutesFinal: RouteData[] = [
       },
       {
         "q": "Is a private transfer better than the train to Livorno?",
-        "a": "For embarkation day, most travellers find it easier. The train involves reaching a Florence station, riding to Livorno, then arranging a port connection, all with luggage. A private transfer replaces those steps with one door-to-terminal ride and driver help with your bags."
+        "a": "For embarkation day, most travellers find it easier. The train involves reaching a Florence station, riding to Livorno, then arranging a port connection, all with luggage. A private transfer replaces those steps with one door-to-terminal ride."
       },
       {
         "q": "What vehicles are available and can you fit cruise luggage?",
-        "a": "We offer sedans, minivans, Mercedes V-Class vehicles, and minibuses. Cruise cases are often bulky, so tell us your passenger and luggage numbers at booking and we assign a vehicle with real space for them. The driver helps load and unload at both ends."
+        "a": "We offer sedans, minivans, Mercedes V-Class vehicles, and minibuses. Cruise cases are often bulky, so tell us your passenger and luggage numbers at booking and we assign a vehicle with real space for them. Space is assigned for them at both ends."
       },
       {
         "q": "Is the price fixed and can I book at any time?",
@@ -1163,7 +1163,7 @@ export const extraRoutesFinal: RouteData[] = [
         "h2": "Why a Private Transfer to Your Ship",
         "p": [
           "The train alternative sounds simple but rarely is on embarkation day. You would carry your luggage to a Florence station, ride to Livorno Centrale, then find a port shuttle or taxi to cover the final stretch to the cruise terminals. Each connection adds waiting time and the risk of a missed link, all while managing heavy suitcases.",
-          "A private transfer replaces that chain with one continuous ride from door to ship. There are no platforms to locate, no bags to haul up steps, and no second leg to arrange once you reach the coast. Your driver helps load and unload the luggage, which matters when a family or group is travelling with multiple cases for a long voyage."
+          "A private transfer replaces that chain with one continuous ride from door to ship. There are no platforms to locate, no bags to haul up steps, and no second leg to arrange once you reach the coast. There is real space for the cases, which matters when a family or group is travelling with multiple bags for a long voyage."
         ]
       },
       {
@@ -1331,7 +1331,7 @@ export const extraRoutesFinal: RouteData[] = [
       "Meet and greet with a name sign inside the terminal, no need to search for your driver",
       "Flight monitoring so your driver adjusts to delays and early landings at no extra charge",
       "Fixed price agreed at booking, with no surge pricing and no meter surprises",
-      "English-speaking, professional drivers who help with luggage from kerb to platform side",
+      "English-speaking, professional drivers and a direct kerb-to-station drop",
       "Available 24 hours a day, ideal for early or late onward high-speed trains and coaches"
     ],
     "faqs": [
@@ -1411,7 +1411,7 @@ export const extraRoutesFinal: RouteData[] = [
         "h2": "Vehicles, Luggage and Groups",
         "p": [
           "We offer a range of vehicles to suit different party sizes and luggage loads. A comfortable sedan works well for one or two passengers with standard bags, while a minivan gives more room for small families or extra suitcases. For larger groups or those with plenty of luggage, options such as a Mercedes V-Class or a minibus provide generous space and comfort.",
-          "Every transfer is private, meaning the vehicle is yours alone with no other passengers to collect along the way. Your driver will help load and unload your bags, which is especially welcome when you are moving from the airport toward a busy station.",
+          "Every transfer is private, meaning the vehicle is yours alone with no other passengers to collect along the way. There is real space for your bags, which is especially welcome when you are moving from the airport toward a busy station.",
           "If you are travelling with special items, child seats or an unusually large amount of luggage, it is best to mention this when you book. That way we can assign a vehicle with enough capacity and make sure everything fits comfortably for the ride to Tiburtina."
         ]
       },
@@ -1420,7 +1420,7 @@ export const extraRoutesFinal: RouteData[] = [
         "p": [
           "The price for your Fiumicino to Roma Tiburtina transfer is fixed and confirmed at the time of booking. There is no meter, no surge pricing during busy periods and no unexpected extras added on arrival. You know the cost upfront, which makes budgeting your trip straightforward and stress free.",
           "Our service operates 24 hours a day, every day of the year, so whether your flight lands at dawn or late at night, a driver can be there to meet you. This around-the-clock availability is particularly useful when your onward train or coach departs at an early or unusual hour.",
-          "Booking in advance secures your vehicle and your driver, along with meet and greet, flight monitoring and luggage assistance as standard. From confirmation to drop-off at the station, the aim is a reliable, comfortable and simple transfer into your onward journey."
+          "Booking in advance secures your vehicle and your driver, along with meet and greet and flight monitoring as standard. From confirmation to drop-off at the station, the aim is a reliable, comfortable and simple transfer into your onward journey."
         ]
       }
     ],
@@ -1439,7 +1439,7 @@ export const extraRoutesFinal: RouteData[] = [
       "Direct door-to-terminal ride from Roma Termini to Rome Fiumicino Airport",
       "Driver meets you at the station forecourt with a name sign",
       "Fixed price agreed at booking, with no surprise charges",
-      "English-speaking drivers who help with your luggage",
+      "English-speaking, NCC-licensed drivers",
       "Available 24/7 for early departures and late arrivals",
       "Vehicles for solo travellers, families and larger groups"
     ],
@@ -1522,7 +1522,7 @@ export const extraRoutesFinal: RouteData[] = [
         "p": [
           "The fleet is chosen to suit different party sizes and luggage loads. A comfortable sedan works well for one or two passengers with standard bags, while a minivan or Mercedes V-Class gives families and small groups more room to spread out with their cases.",
           "For larger parties travelling together, a minibus keeps everyone in one vehicle rather than splitting across separate cars. Telling us how many people and how many suitcases you have lets us assign a vehicle with genuine space for the whole party.",
-          "Luggage help is part of the service throughout. Your driver assists with loading and unloading at both ends, which is especially welcome when you have just wheeled everything off a high-speed train and want to hand it over."
+          "The vehicle is sized to your cases as well as your party, which is especially welcome when you have just wheeled everything off a high-speed train."
         ]
       },
       {
@@ -1547,7 +1547,7 @@ export const extraRoutesFinal: RouteData[] = [
     "duration": "~50–65 min",
     "highlights": [
       "Direct door-to-terminal service with no train change via Termini",
-      "English-speaking drivers who help with your luggage",
+      "English-speaking, NCC-licensed drivers",
       "Fixed price agreed at booking, with no surprises",
       "Meet-and-greet at Roma Tiburtina Station",
       "Vehicles for solo travellers, families and larger groups",
@@ -1607,7 +1607,7 @@ export const extraRoutesFinal: RouteData[] = [
         "h2": "Meeting You at Tiburtina",
         "p": [
           "When you book, we agree a clear pickup point at Roma Tiburtina so your driver is easy to find. Tiburtina is a large station, so having a set meeting spot makes the handover simple even at busy times.",
-          "Your driver will typically be waiting with a name sign and can assist with your bags from the moment you arrive. If you are coming off an Italo service or a long-distance coach, you can head straight to the agreed point without hunting for a taxi rank.",
+          "Your driver will typically be waiting with a name sign from the moment you arrive. If you are coming off an Italo service or a long-distance coach, you can head straight to the agreed point without hunting for a taxi rank.",
           "If your train is running late or your plans shift, keeping us informed helps the driver adjust. Our aim is a calm, straightforward meet-up so the airport leg starts without fuss."
         ]
       },
@@ -1632,7 +1632,7 @@ export const extraRoutesFinal: RouteData[] = [
         "p": [
           "We offer a range of vehicles to match your party size and luggage. A standard sedan suits solo travellers and couples, while a minivan works well for small families with several cases.",
           "For larger groups or those with extra bags, a Mercedes V-Class or a minibus provides more seating and boot space. Letting us know your numbers and luggage when booking ensures the right vehicle is assigned.",
-          "Your driver is happy to help load and unload suitcases at both the station and the terminal. If you are travelling with bulky items, sports gear or a child seat requirement, mention it in advance so we can plan accordingly."
+          "The vehicle is sized to your cases as well as your party. If you are travelling with bulky items, sports gear or a child seat requirement, mention it in advance so we can plan accordingly."
         ]
       },
       {
@@ -1659,7 +1659,7 @@ export const extraRoutesFinal: RouteData[] = [
       "Meet-and-greet inside or just outside Santa Maria Novella station",
       "Short door-to-door ride to Florence Airport, roughly 15 to 25 minutes",
       "Fixed price confirmed at booking, with no meter and no surprises",
-      "English-speaking drivers who help with your bags",
+      "English-speaking, NCC-licensed drivers",
       "Vehicles for every group, from sedans to minibuses",
       "Available 24 hours a day, seven days a week"
     ],
@@ -1686,7 +1686,7 @@ export const extraRoutesFinal: RouteData[] = [
       },
       {
         "q": "What vehicles are available and can you carry a lot of luggage?",
-        "a": "We offer sedans for couples and solo travellers, minivans for small groups, a Mercedes V-Class for larger parties or extra luggage, and minibuses for bigger groups. Tell us your group size and bags when booking so the right vehicle is waiting, and your driver will help load them."
+        "a": "We offer sedans for couples and solo travellers, minivans for small groups, a Mercedes V-Class for larger parties or extra luggage, and minibuses for bigger groups. Tell us your group size and bags when booking so the right vehicle is waiting."
       },
       {
         "q": "Can I book at any time and is the price fixed?",
@@ -1736,7 +1736,7 @@ export const extraRoutesFinal: RouteData[] = [
         "h2": "Vehicles, Luggage & Groups",
         "p": [
           "The right vehicle depends on how many of you are travelling and how much luggage you have. A comfortable sedan suits couples or solo travellers with standard cases, while a minivan gives small families and groups more room to spread out. For larger parties or trips with a lot of luggage, a Mercedes V-Class offers generous space and comfort, and a minibus can carry bigger groups together in one vehicle rather than splitting across cars.",
-          "Luggage is a normal part of every airport transfer, so your driver is used to handling suitcases and will help load and unload them. If you are carrying something bulky, such as sports equipment or extra bags, let us know in advance so we can assign a vehicle with enough space. If you are travelling with young children and need child seats, mention that when you book. Telling us your group size and luggage up front means the vehicle waiting for you is the correct one, with room to travel in comfort."
+          "Luggage is a normal part of every airport transfer, so the vehicle is sized to your cases. If you are carrying something bulky, such as sports equipment or extra bags, let us know in advance so we can assign a vehicle with enough space. If you are travelling with young children and need child seats, mention that when you book. Telling us your group size and luggage up front means the vehicle waiting for you is the correct one, with room to travel in comfort."
         ]
       },
       {
@@ -1755,7 +1755,7 @@ export const extraRoutesFinal: RouteData[] = [
     "to": "Campo di Marte Station",
     "title": "Florence Airport to Campo di Marte Station Taxi Transfer",
     "hero_image": "/images/florence airport.webp",
-    "description": "A private transfer links Florence Airport (Peretola) directly with Firenze Campo di Marte, the city's secondary railway station about 7 km east of the terminal. Expect roughly a 20 to 30 minute drive, subject to traffic. Your English-speaking driver meets you inside, helps with luggage and takes you door to platform.",
+    "description": "A private transfer links Florence Airport (Peretola) directly with Firenze Campo di Marte, the city's secondary railway station about 7 km east of the terminal. Expect roughly a 20 to 30 minute drive, subject to traffic. Your English-speaking driver meets you inside and takes you door to platform.",
     "distance": "~7 km",
     "duration": "~20–30 min",
     "highlights": [
@@ -1764,7 +1764,7 @@ export const extraRoutesFinal: RouteData[] = [
       "Flight monitoring so your driver adjusts to early or delayed landings",
       "Fixed price agreed at booking, with no meter and no surge pricing",
       "English-speaking, licensed local drivers who know the eastern Florence routes",
-      "Available 24 hours a day, seven days a week, with luggage assistance included"
+      "Early and late journeys can be requested, subject to availability"
     ],
     "faqs": [
       {
@@ -1777,7 +1777,7 @@ export const extraRoutesFinal: RouteData[] = [
       },
       {
         "q": "Where will the driver meet me at the airport?",
-        "a": "Your driver waits in the arrivals area holding a sign with your name. This meet and greet arrangement means you do not need to search for a taxi rank, and the driver can help with your bags as soon as you have met in the terminal."
+        "a": "Your driver waits in the arrivals area holding a sign with your name. This meet and greet arrangement means you do not need to search for a taxi rank, and the driver meets you in the terminal."
       },
       {
         "q": "What happens if my flight is delayed?",
@@ -1793,7 +1793,7 @@ export const extraRoutesFinal: RouteData[] = [
       },
       {
         "q": "Can I book at any time of day?",
-        "a": "The service operates 24 hours a day, seven days a week, and bookings can be made around the clock. This covers early morning departures and late-night arrivals, with English-speaking drivers and luggage assistance included as standard."
+        "a": "The service operates 24 hours a day, seven days a week, and bookings can be made around the clock. This covers early morning departures and late-night arrivals, with English-speaking, NCC-licensed drivers as standard."
       }
     ],
     "metaTitle": "Florence Airport to Campo di Marte Taxi | Private Transfer",
@@ -1823,7 +1823,7 @@ export const extraRoutesFinal: RouteData[] = [
         "p": [
           "When you book, your flight number is recorded so the team can follow your arrival. If your plane lands early or is delayed, the pickup is adjusted accordingly, which means your driver should be ready when you actually reach the terminal rather than at a fixed clock time.",
           "Your driver waits in the arrivals area holding a sign with your name, making it straightforward to find one another even after a long journey. There is no need to search for a rank or join a queue outside.",
-          "Once you have met, the driver assists with your luggage and walks you to the vehicle in the designated pickup zone. Any short waiting time linked to normal arrival procedures is generally accounted for in the plan.",
+          "Once you have met, the driver walks you to the vehicle in the designated pickup zone. Any short waiting time linked to normal arrival procedures is generally accounted for in the plan.",
           "This meet and greet approach is designed to reduce stress at an unfamiliar airport and to give you a clear point of contact from the instant you clear the arrivals hall."
         ]
       },
@@ -1850,7 +1850,7 @@ export const extraRoutesFinal: RouteData[] = [
         "p": [
           "The fleet covers a range of party sizes, from a comfortable sedan for solo travellers and couples to a minivan for small families or groups. Larger options such as a Mercedes V-Class or a minibus are available when there are more passengers or extra luggage.",
           "When you book, sharing the number of travellers and the size and quantity of your bags helps ensure a suitable vehicle is assigned. This is particularly useful if you are carrying oversized items or travelling with a lot of gear.",
-          "Drivers assist with loading and unloading your luggage at both the airport and the station, so you should not have to wrestle heavy cases on your own.",
+          "The vehicle is sized to your cases as well as your party, so you should not have to wrestle heavy cases on your own.",
           "Matching the vehicle to your group in advance keeps the journey comfortable and avoids any surprises about space on arrival."
         ]
       },

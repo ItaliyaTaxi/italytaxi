@@ -143,7 +143,7 @@ export const airports: AirportData[] = [
         code: "FLR",
         city: "Florence",
         hero_image: "/images/florence airport.jpg",
-        description: "Florence Peretola (FLR) is a compact airport 5km from the historic city centre, making it one of the most convenient airport-to-city transfers in Italy. Our taxi service gets you to the Duomo, Uffizi, or any Florentine hotel in 15–20 minutes — faster than the shuttle bus and with door-to-door luggage assistance. We also cover onward connections to Siena, Chianti wine country, Pisa, and the Tuscan countryside.",
+        description: "Florence Peretola (FLR) is a compact airport 5km from the historic city centre, making it one of the most convenient airport-to-city transfers in Italy. Our taxi service gets you to the Duomo, Uffizi, or any Florentine hotel in 15–20 minutes — faster than the shuttle bus, and it is door to door. We also cover onward connections to Siena, Chianti wine country, Pisa, and the Tuscan countryside.",
         features: [
             "15-minute private transfer to Florence city centre",
             "Connections to Siena, Chianti, and Pisa",
@@ -312,7 +312,7 @@ export const airports: AirportData[] = [
         code: "BGY",
         city: "Milan / Bergamo",
         hero_image: "/images/milan airport.jpg",
-        description: "Milan Bergamo Airport (BGY), officially Orio al Serio, is northern Italy's largest low-cost hub, about 50 km northeast of Milan beside the historic city of Bergamo. With no direct rail link into central Milan, a private transfer is the most comfortable, door-to-door way to reach Milan, Bergamo's Città Alta, the lakes or the ski resorts — at a fixed price with luggage help and flight monitoring.",
+        description: "Milan Bergamo Airport (BGY), officially Orio al Serio, is northern Italy's largest low-cost hub, about 50 km northeast of Milan beside the historic city of Bergamo. With no direct rail link into central Milan, a private transfer is the most comfortable, door-to-door way to reach Milan, Bergamo's Città Alta, the lakes or the ski resorts — at a price agreed in advance, with flight monitoring.",
         features: [
             "BGY to central Milan in about 55–65 minutes",
             "Door-to-door alternative to the Milan coach",
@@ -327,7 +327,7 @@ export const airports: AirportData[] = [
         code: "TSF",
         city: "Treviso / Venice",
         hero_image: "/images/venice airport.webp",
-        description: "Treviso Airport (TSF, Antonio Canova) is Venice's second airport and a busy low-cost hub, about 3 km from Treviso city and roughly 40 km from Venice. Used by carriers such as Ryanair and Wizz Air, it has no direct rail link, so a private transfer is the most comfortable, door-to-door way to reach Venice, Treviso, the Veneto cities or the Dolomites — at a fixed price with luggage help and flight monitoring.",
+        description: "Treviso Airport (TSF, Antonio Canova) is Venice's second airport and a busy low-cost hub, about 3 km from Treviso city and roughly 40 km from Venice. Used by carriers such as Ryanair and Wizz Air, it has no direct rail link, so a private transfer is the most comfortable, door-to-door way to reach Venice, Treviso, the Veneto cities or the Dolomites — at a price agreed in advance, with flight monitoring.",
         features: [
             "TSF to Treviso city in about 15 minutes",
             "Door-to-door transfers to Venice (Piazzale Roma) in ~45–55 minutes",
@@ -474,7 +474,7 @@ export const cities: CityData[] = [
                 'For a full day on the lake with a car and driver at your disposal, a private day works differently from a transfer — see our Lake Como tour for how that is arranged.',
             ]},
             { h2: 'Hotel Access and Restricted Zones', p: [
-                'Como town has a historic centre with limited vehicle access, and several of the lake’s best-known hotels sit on narrow waterfront roads. Your driver takes you as close to the entrance as local rules permit and helps with luggage from there.',
+                'Como town has a historic centre with limited vehicle access, and several of the lake’s best-known hotels sit on narrow waterfront roads. Your driver takes you as close to the entrance as local rules permit.',
                 'Bellagio is the most common surprise further north: its centre is built on stepped lanes running up from the waterfront, so an address a short distance away on a map can be a flight of steps on foot. Varenna is similar.',
                 'Giving us the hotel name rather than just the town lets the driver plan the correct approach in advance, and identify the nearest permitted drop-off where access is restricted.',
             ]},
@@ -489,7 +489,7 @@ export const cities: CityData[] = [
             { q: 'Which Milan airport is best for Lake Como?', a: 'Malpensa. It lies north-west of Milan so the transfer does not have to cross the city. Linate and Bergamo are both served but sit on the far side of Milan from the lake.' },
             { q: 'Is Como town the same as the lake towns in the photos?', a: 'Usually not. Como is the city at the southern tip. Bellagio, Varenna and Tremezzo — the towns most visitors picture — are considerably further north, between 80 and 90 km from Milan rather than 50.' },
             { q: 'How long does it take to reach Bellagio or Varenna?', a: 'Longer than Como, because the lakeside roads north are narrow and slow. Milan to Bellagio is about 80 km and roughly an hour and a half; Milan to Varenna about 90 km and an hour and forty minutes.' },
-            { q: 'Can the driver reach my hotel door?', a: 'In most cases yes, though Como has a historic centre with limited vehicle access and some lakeside hotels sit on narrow roads. Where vehicles are not permitted, your driver stops at the nearest legal point and helps with luggage.' },
+            { q: 'Can the driver reach my hotel door?', a: 'In most cases yes, though Como has a historic centre with limited vehicle access and some lakeside hotels sit on narrow roads. Where vehicles are not permitted, your driver stops at the nearest legal point.' },
             { q: 'Are the ferries worth using?', a: 'For the central stretch of the lake, usually yes. The car ferry between Bellagio, Varenna, Menaggio and Cadenabbia crosses in minutes against a long drive around the shoreline.' },
             { q: 'Is the price fixed before I travel?', a: 'Yes. Each journey is quoted as a fixed all-inclusive fare covering motorway tolls, fuel and parking, confirmed before you travel. Night and public-holiday surcharges permitted under our terms are shown in the quote before you book.' },
         ],
@@ -815,7 +815,7 @@ export const routes: RouteData[] = [
                 'If your flight lands late or you have an early departure, say so when booking. The lakeside roads are materially quieter outside peak hours, and the same journey can differ by half an hour depending on when it runs.',
             ]},
             { h2: 'Hotel Access, ZTL Zones and Where the Car Can Stop', p: [
-                'Several of the lake\'s best-known hotels sit on narrow waterfront roads or inside restricted-traffic zones, and some of the historic centres — Como\'s among them — have limited vehicle access. Your driver takes you as close to the entrance as the local rules permit and helps with luggage from there.',
+                'Several of the lake\'s best-known hotels sit on narrow waterfront roads or inside restricted-traffic zones, and some of the historic centres — Como\'s among them — have limited vehicle access. Your driver takes you as close to the entrance as the local rules permit.',
                 'Bellagio is the most common surprise: its centre is built on stepped lanes running up from the waterfront, so a hotel address a short distance away on the map can be a flight of steps on foot. Varenna is similar, with the station and the village separated by a lakeside path.',
                 'Give us the hotel name rather than just the town. It lets the driver plan the correct approach and, where access is restricted, identify the nearest legitimate drop-off point in advance rather than on arrival.',
             ]},
@@ -846,7 +846,7 @@ export const routes: RouteData[] = [
             { q: 'Can I book a return taxi from Lake Como to Milan?', a: 'Yes, we offer both single and return transfer bookings. Simply select a return trip when booking and specify your preferred pickup time.' },
             { q: 'How long does it take to reach Bellagio or Varenna?', a: 'Longer than Como town, because the lakeside roads north are narrow and slow. Milan to Bellagio is about 80 km and roughly 1 hour 30 minutes, and Milan to Varenna about 90 km and roughly 1 hour 40 minutes, against about 45 minutes to Como.' },
             { q: 'Which Milan airport is best for Lake Como?', a: 'Malpensa. It is the most convenient airport for the lake because it sits north-west of Milan, so the transfer never crosses the city: about 50 minutes to Como town. Linate and Bergamo are also served but take longer in traffic. Send your flight number and hotel and we track the flight and quote the exact journey.' },
-            { q: 'Can the driver reach my hotel door?', a: 'In most cases yes, but parts of the lake have restricted-traffic zones and stepped lanes — Bellagio and Varenna in particular. Where vehicles are not permitted, your driver stops at the nearest legal point and helps with your luggage. Give us the hotel name when booking so the approach is planned in advance.' },
+            { q: 'Can the driver reach my hotel door?', a: 'In most cases yes, but parts of the lake have restricted-traffic zones and stepped lanes — Bellagio and Varenna in particular. Where vehicles are not permitted, your driver stops at the nearest legal point. Give us the hotel name when booking so the approach is planned in advance.' },
             { q: 'Do you cover wedding and group transport on Lake Como?', a: 'Yes. Each leg is quoted and confirmed in advance. For a group, send the whole schedule in a single enquiry rather than booking legs separately, so timings stay consistent and suitable vehicles are assigned across the programme.' },
             { q: 'Is a surcharge ever added to this transfer?', a: 'Journeys starting between 22:00 and 06:00 and on Italian public holidays can carry a surcharge. Where one applies it is calculated into the quote you receive before you book, so the figure you confirm is the figure you pay. Tolls, fuel and parking are already included.' },
             { q: 'Is there a train to Bellagio?', a: 'No. Bellagio has no railway station. By public transport you take a train to Como or Varenna and continue by ferry or bus, which usually means at least one change with luggage. A private transfer takes you from Milan or Malpensa to your Bellagio hotel in one journey, to the nearest point a car can reach.' },
@@ -955,7 +955,7 @@ export const routes: RouteData[] = [
             ]},
             { h2: 'Arriving with Luggage on the Amalfi Coast', p: [
                 'The coastal towns were built long before cars, and their centres reflect that. Positano is effectively a staircase down to the sea, Amalfi\'s core is pedestrianised, and Ravello sits above the coast road with restricted vehicle access. In practice this means your driver brings you to the nearest point a car is permitted, which may be a short walk or a flight of steps from your hotel door.',
-                'It is not a limitation of the service — no vehicle can reach some of these addresses — but it is worth knowing before you arrive with heavy cases. Your driver will help with luggage to the permitted drop-off point, and many hotels in Positano and Ravello run a porter service from there if you let them know your arrival time.',
+                'It is not a limitation of the service — no vehicle can reach some of these addresses — but it is worth knowing before you arrive with heavy cases. The drop-off is the nearest permitted point, and many hotels in Positano and Ravello run a porter service from there if you let them know your arrival time.',
                 'If anyone in your group has limited mobility, tell us when you book. Some hotels have far easier vehicle access than others, and we can advise on the best drop-off point for your specific address.',
             ]},
             { h2: 'Seasonal Considerations Worth Planning Around', p: [
@@ -975,7 +975,7 @@ export const routes: RouteData[] = [
             { q: 'Is it safe to hire a taxi along the Amalfi Coast roads?', a: 'Yes. Our drivers are experts on the narrow, winding Amalfi Coast roads and hold all required local driving licenses for this unique terrain.' },
             { q: 'Which airport do I fly into for the Amalfi Coast?', a: 'Naples International Airport (Capodichino, IATA: NAP) is the main airport for the Amalfi Coast, about 65km/1.5 hours by road from Positano, Amalfi and Ravello. Salerno\'s small regional airport has very limited flights, so almost all visitors arrive via Naples.' },
             { q: 'Is it quicker to fly into Rome instead?', a: 'No. Rome is considerably further — our Rome to Amalfi and Rome to Positano transfers cover around 270 km and take three and a half to four hours, against about 1.5 hours from Naples. Fly into Naples if your itinerary allows it.' },
-            { q: 'Can the driver take me right to my hotel door?', a: 'In most cases yes, but several towns have pedestrianised or stepped centres — Positano and Ravello in particular. Where vehicles are not permitted, your driver stops at the nearest legal access point and helps with your luggage from there.' },
+            { q: 'Can the driver take me right to my hotel door?', a: 'In most cases yes, but several towns have pedestrianised or stepped centres — Positano and Ravello in particular. Where vehicles are not permitted, your driver stops at the nearest legal access point.' },
             { q: 'How far in advance should I book an Amalfi Coast transfer?', a: 'As early as you can for July and August travel, when demand on the coast is at its peak. Outside those months there is more flexibility, but booking ahead still means a driver who knows the coastal road is confirmed.' },
         ],
         relatedLinks: [
@@ -1152,7 +1152,7 @@ export const routes: RouteData[] = [
             ]},
             { h2: 'Sorrento Drop-off and Hotel Access', p: [
                 'Sorrento is more car-friendly than the Amalfi Coast towns further along the peninsula, but the centre still has restricted-access streets, and several of the best-known hotels sit on the cliff terraces above the marina with narrow approach roads.',
-                'Your driver will take you as close to the entrance as vehicles are permitted and help with your luggage from there. For most Sorrento addresses that means the hotel door; for a handful of properties in the old town it means a short walk along a pedestrian street.',
+                'Your driver will take you as close to the entrance as vehicles are permitted. For most Sorrento addresses that means the hotel door; for a handful of properties in the old town it means a short walk along a pedestrian street.',
                 'Giving us the hotel name rather than just "Sorrento" when you book lets the driver plan the right approach, which matters most on summer evenings when the centre is busiest.',
             ]},
             { h2: 'Ferry Connections from Sorrento', p: [
@@ -1199,11 +1199,11 @@ export const routes: RouteData[] = [
         title: 'Naples Airport to Positano Taxi Transfer', hero_image: '/images/almafi.webp',
         description: 'Private transfer from Naples Airport to Positano along the famous Amalfi Coast road. Let an experienced local driver handle the hairpin bends while you enjoy the views, with door-to-door drop-off at your Positano accommodation.',
         distance: '~60 km', duration: '~1 hour 30 min', price: '€140',
-        highlights: ['Experienced Amalfi coast-road driver', 'Door-to-door to your Positano hotel', 'Photo stops on request', 'Luggage assistance on the steps', 'Fixed all-inclusive price'],
+        highlights: ['Experienced Amalfi coast-road driver', 'Door-to-door to your Positano hotel', 'Photo stops on request', 'Door-to-door as far as vehicles are permitted', 'Price agreed in advance'],
         faqs: [
             { q: 'How long is the drive from Naples Airport to Positano?', a: 'About 1 hour 30 minutes (around 60 km), longer in peak summer traffic on the narrow coast road. A private driver makes the winding route stress-free.' },
             { q: 'Why not drive myself to Positano?', a: 'The SS163 coast road is narrow, busy and demanding, with very limited parking in Positano. A private driver removes the stress and the parking problem entirely.' },
-            { q: 'Can the driver help with luggage in Positano?', a: 'Yes. Positano is built on steep steps, so the driver will help you get as close as possible and assist with your bags.' },
+            { q: 'How close can the driver get in Positano?', a: 'Positano is built on steep steps, so the driver gets you as close as vehicles are permitted and the last stretch is on foot. Tell us the property name when you book so the approach is planned in advance.' },
         ],
         relatedLinks: [
             { href: '/distance/naples-airport-to-positano-distance', label: 'Naples Airport to Positano Distance Guide' },
@@ -1245,7 +1245,7 @@ export const routes: RouteData[] = [
         title: 'Milan Malpensa to Como Taxi Transfer', hero_image: '/images/Lake Como.webp',
         description: 'Private transfer from Milan Malpensa Airport directly to Lake Como. Malpensa is closer to the lake than to Milan, so skip the city and head straight to Como, Bellagio or Varenna with a professional driver.',
         distance: '~50 km', duration: '~50 min', price: '€120',
-        highlights: ['Straight to the lake — skip Milan', 'Drop-off at Como, Bellagio or Varenna', 'Flight tracking included', 'Luggage assistance', 'Fixed all-inclusive price'],
+        highlights: ['Straight to the lake — skip Milan', 'Drop-off at Como, Bellagio or Varenna', 'Flight tracking included', 'Private vehicle for your party', 'Price agreed in advance'],
         faqs: [
             { q: 'How far is Lake Como from Malpensa Airport?', a: 'Como is about 50 km from Malpensa, roughly a 50-minute drive — often quicker than reaching central Milan.' },
             { q: 'Can you take me to Bellagio or Varenna?', a: 'Yes, we drop off at any town on Lake Como, including the centre-lake villages of Bellagio, Varenna and Menaggio.' },
@@ -1316,7 +1316,7 @@ export const routes: RouteData[] = [
                 'CTA rather than Palermo is the right arrival airport for Taormina — Palermo is on the opposite side of the island and adds hours to the journey.',
             ]},
             { h2: 'Taormina\'s Pedestrian Zone and Where the Driver Can Stop', p: [
-                'Taormina\'s historic centre, the stretch of Corso Umberto between Porta Messina and Porta Catania, is pedestrianised. No vehicle can drive to a hotel door on that street, so the drop-off is at the nearest permitted access point and your driver helps with luggage from there.',
+                'Taormina\'s historic centre, the stretch of Corso Umberto between Porta Messina and Porta Catania, is pedestrianised. No vehicle can drive to a hotel door on that street, so the drop-off is at the nearest permitted access point and the drop-off is as close as vehicles are permitted.',
                 'Which access point depends on where you are staying. Hotels towards the northern end of the centre are reached via Porta Messina, while those at the southern end are closer to Porta Catania and the car park below it. The walk is usually short, but Taormina is built on a slope and some of it is stepped.',
                 'Give us the hotel name when you book rather than just "Taormina". It lets the driver approach from the correct side of the town, which is the difference between a two-minute walk and a ten-minute one with cases.',
             ]},
@@ -1343,7 +1343,7 @@ export const routes: RouteData[] = [
         ],
         faqs: [
             { q: 'How long is the transfer from Catania Airport to Taormina?', a: 'About 1 hour (around 60 km) along the coastal motorway, with the dramatic approach up to the clifftop town.' },
-            { q: 'Can the driver get close to my Taormina hotel?', a: 'Taormina\'s historic centre is pedestrianised, so the driver drops you as close as legally possible and helps with luggage.' },
+            { q: 'Can the driver get close to my Taormina hotel?', a: 'Taormina\'s historic centre is pedestrianised, so the driver drops you as close as legally possible.' },
             { q: 'Can I add a Mount Etna visit?', a: 'Yes, Etna is a popular combined excursion — ask us about a Taormina-and-Etna day tour.' },
             { q: 'My hotel is at Mazzarò beach, not in Taormina town. Does that change the transfer?', a: 'Yes, and it is important to tell us. The clifftop town and the Mazzarò seafront below it are reached by different roads. Staying at Mazzarò, Spisone or Letojanni means your driver takes the coast road instead of climbing to the town.' },
             { q: 'Should I fly into Catania or Palermo for Taormina?', a: 'Catania. It is about 60 km and an hour from Taormina, while Palermo is on the opposite side of Sicily and adds several hours to the journey.' },
@@ -1388,7 +1388,7 @@ export const routes: RouteData[] = [
             ]},
             { h2: 'Hotel Access and Lakeside Drop-off', p: [
                 'Most Garda hotels are reachable directly by car, which makes this an easier arrival than some Italian lakes. The exceptions are worth flagging: Sirmione’s historic centre sits on a narrow peninsula behind a castle gate with restricted vehicle access, and Malcesine’s old town is similarly tight.',
-                'Where the hotel entrance cannot be reached, your driver stops at the nearest permitted point and helps with luggage from there. Giving us the hotel name rather than just the town lets the approach be planned in advance.',
+                'Where the hotel entrance cannot be reached, your driver stops at the nearest permitted point. Giving us the hotel name rather than just the town lets the approach be planned in advance.',
                 'If anyone in your group has limited mobility, say so when booking — access varies considerably between a modern lakeside resort and a property inside a historic centre.',
             ]},
             { h2: 'Seasonal Traffic on the Lake Roads', p: [
@@ -1410,7 +1410,7 @@ export const routes: RouteData[] = [
             { q: 'Is the transfer suitable for families?', a: 'Yes, with child seats on request and space for luggage, it is ideal for families heading to the lake.' },
             { q: 'How long does it take to reach the northern lake?', a: 'Considerably longer than the southern basin. On our published figures Malcesine is about 60 km and an hour and ten minutes from Verona Airport, and Riva del Garda about 85 km and an hour and twenty, against roughly 30 minutes to Peschiera.' },
             { q: 'Is Verona really the closest airport to Lake Garda?', a: 'Yes, for most of the lake. Verona Villafranca is about 25–35 km from the southern Garda towns. Venice Marco Polo and Bergamo also serve the lake but are substantially further from the southern basin.' },
-            { q: 'Can the driver reach my hotel door?', a: 'Usually yes — most Garda hotels are directly car-accessible. The exceptions are historic centres with restricted vehicle access, Sirmione\'s peninsula in particular, where the driver stops at the nearest permitted point and helps with luggage.' },
+            { q: 'Can the driver reach my hotel door?', a: 'Usually yes — most Garda hotels are directly car-accessible. The exceptions are historic centres with restricted vehicle access, Sirmione\'s peninsula in particular, where the driver stops at the nearest permitted point.' },
             { q: 'What happens if my flight is delayed?', a: 'Your flight is tracked from departure at your origin airport, so the pickup adjusts automatically. The first 60 minutes of waiting after landing are included at no charge, and any longer wait is agreed with you in advance. A journey starting between 22:00 and 06:00 may carry a surcharge; where one applies it is shown in your quote before you book.' },
             { q: 'Should I allow extra time for the return transfer?', a: 'In summer, yes. The lakeside roads are busy in July and August, and our standing guidance for Verona departures is to allow extra time for Lake Garda traffic. Build in a buffer rather than the minimum journey time.' },
         ],
@@ -1716,7 +1716,7 @@ export const routes: RouteData[] = [
         hero_image: '/images/rome airport.webp',
         distance: '~40 km', duration: '~50–70 min',
         description: 'Private door-to-door transfer between Rome\'s two airports, Fiumicino (FCO) and Ciampino (CIA). There is no direct train between them, so a fixed-price car with a professional driver is the fastest, least stressful way to connect — ideal for split-airport itineraries with luggage.',
-        highlights: ['Direct FCO to CIA airport transfer', 'Perfect for split-airport connections', 'Real-time flight monitoring', 'Meet & greet with luggage help', 'Fixed price — no meter', '24/7 availability'],
+        highlights: ['Direct FCO to CIA airport transfer', 'Perfect for split-airport connections', 'Real-time flight monitoring', 'Meet & greet at arrivals', 'Fixed price — no meter', '24/7 availability'],
         vehicleOptions: true,
         sections: [
             { h2: 'Overview', p: [
@@ -1736,7 +1736,7 @@ export const routes: RouteData[] = [
                 'Weekday peaks (around 7–10am and 4–7pm) are the busiest and the GRA can slow noticeably. Your driver selects the fastest live route, and because the fare is fixed, traffic never increases what you pay.',
             ]},
             { h2: 'Meet & Greet and Flight Monitoring', p: [
-                'Your driver waits in the arrivals hall of your first airport with a name sign, helps with your luggage and walks you to the vehicle. Free waiting time is included after landing to cover passport control and baggage reclaim.',
+                'Your driver waits in the arrivals hall of your first airport with a name sign and walks you to the vehicle. Free waiting time is included after landing to cover passport control and baggage reclaim.',
                 'We track your inbound flight in real time, so if it lands early or late the pickup is adjusted automatically. This matters most on split-airport days, when a delayed arrival can eat into an already tight connection window.',
             ]},
             { h2: 'Vehicles, Luggage and Groups', p: [
@@ -1769,7 +1769,7 @@ export const routes: RouteData[] = [
         hero_image: '/images/rome airport.webp',
         distance: '~40 km', duration: '~50–70 min',
         description: 'Private door-to-door transfer from Rome Ciampino (CIA) to Rome Fiumicino (FCO). With no direct train between the airports, a fixed-price car is the quickest and most reliable way to make an onward connection — especially when arriving on a low-cost flight and continuing long-haul from Fiumicino.',
-        highlights: ['Direct CIA to FCO airport transfer', 'Ideal after a low-cost arrival at Ciampino', 'Real-time flight monitoring', 'Meet & greet with luggage help', 'Fixed price — no meter', '24/7 availability'],
+        highlights: ['Direct CIA to FCO airport transfer', 'Ideal after a low-cost arrival at Ciampino', 'Real-time flight monitoring', 'Meet & greet at arrivals', 'Fixed price — no meter', '24/7 availability'],
         vehicleOptions: true,
         sections: [
             { h2: 'Overview', p: [
@@ -1789,7 +1789,7 @@ export const routes: RouteData[] = [
                 'Your driver monitors live traffic and takes the quickest available route. With a fixed fare, any delays on the ring road never affect the price you agreed.',
             ]},
             { h2: 'Meet & Greet and Flight Monitoring', p: [
-                'Your driver meets you inside the Ciampino arrivals area with a name sign, assists with luggage and leads you to the car. Free waiting time is included so a slow bag delivery is never a problem.',
+                'Your driver meets you inside the Ciampino arrivals area with a name sign and leads you to the car. Free waiting time is included so a slow bag delivery is never a problem.',
                 'We track your inbound flight and adjust the pickup automatically if it is early or delayed — valuable when you have a fixed check-in deadline waiting at Fiumicino.',
             ]},
             { h2: 'Vehicles and Groups', p: [
@@ -1822,12 +1822,12 @@ export const routes: RouteData[] = [
         hero_image: '/images/florence airport.webp',
         distance: '~85 km', duration: '~1 h 10–1 h 30',
         description: 'Private door-to-door transfer from Florence Airport (FLR, Peretola) to Pisa International Airport (PSA, Galileo Galilei). A fixed-price car with a professional driver is the simplest way to connect Tuscany\'s two airports — direct on the expressway, with no train changes or luggage juggling.',
-        highlights: ['Direct FLR to PSA airport transfer', 'Connects Tuscany\'s two airports', 'Real-time flight monitoring', 'Meet & greet with luggage help', 'Fixed price — no meter', '24/7 availability'],
+        highlights: ['Direct FLR to PSA airport transfer', 'Connects Tuscany\'s two airports', 'Real-time flight monitoring', 'Meet & greet at arrivals', 'Fixed price — no meter', '24/7 availability'],
         vehicleOptions: true,
         sections: [
             { h2: 'Overview', p: [
                 'Florence Airport (Amerigo Vespucci, FLR) and Pisa International Airport (Galileo Galilei, PSA) are the two gateways to Tuscany, about 85 km apart. Florence\'s airport is small and close to the city, while Pisa is larger with far more low-cost and full-service routes — so travellers regularly need to move between them.',
-                'A private transfer connects the two directly along the expressway, with a professional driver, luggage assistance and a fixed price. It avoids the multi-step public alternative, which involves a tram or bus into Florence, a train to Pisa Centrale and a further connection to the airport.',
+                'A private transfer connects the two directly along the expressway, with a professional driver and a price agreed in advance. It avoids the multi-step public alternative, which involves a tram or bus into Florence, a train to Pisa Centrale and a further connection to the airport.',
             ]},
             { h2: 'Who Needs a Florence–Pisa Airport Transfer', p: [
                 'This route suits travellers whose inbound and onward flights use different Tuscan airports — for instance, arriving into Florence and flying out of Pisa on a low-cost carrier, or repositioning between the two for the widest choice of destinations. It is also used by tour groups and business travellers coordinating multi-city itineraries.',
@@ -1842,7 +1842,7 @@ export const routes: RouteData[] = [
                 'Send us both flight numbers when booking so we can monitor your arrival and advise on timing.',
             ]},
             { h2: 'Meet & Greet and Flight Monitoring', p: [
-                'Your driver meets you in the arrivals hall with a name sign, helps with your luggage and takes you straight to the vehicle. Free waiting time after landing covers passport control and baggage reclaim.',
+                'Your driver meets you in the arrivals hall with a name sign and takes you straight to the vehicle. Free waiting time after landing covers passport control and baggage reclaim.',
                 'We track your inbound flight in real time and adjust the pickup for early or delayed arrivals — reassuring on a day when a connecting flight is waiting at the other airport.',
             ]},
             { h2: 'Vehicles, Luggage and Groups', p: [
@@ -1872,12 +1872,12 @@ export const routes: RouteData[] = [
         hero_image: '/images/florence airport.webp',
         distance: '~85 km', duration: '~1 h 10–1 h 30',
         description: 'Private door-to-door transfer from Pisa International Airport (PSA) to Florence Airport (FLR, Peretola). When your inbound flight lands at Pisa but your onward flight leaves from Florence, a fixed-price car is the direct, comfortable way to connect Tuscany\'s two airports.',
-        highlights: ['Direct PSA to FLR airport transfer', 'Ideal after a low-cost arrival at Pisa', 'Real-time flight monitoring', 'Meet & greet with luggage help', 'Fixed price — no meter', '24/7 availability'],
+        highlights: ['Direct PSA to FLR airport transfer', 'Ideal after a low-cost arrival at Pisa', 'Real-time flight monitoring', 'Meet & greet at arrivals', 'Fixed price — no meter', '24/7 availability'],
         vehicleOptions: true,
         sections: [
             { h2: 'Overview', p: [
                 'Pisa International (Galileo Galilei, PSA) is Tuscany\'s largest airport, handling the region\'s widest range of low-cost and full-service flights. Travellers frequently land here and then need to reach Florence Airport (Amerigo Vespucci, FLR), around 85 km to the east, to catch an onward or connecting departure.',
-                'A private transfer links the two directly, with a professional driver, luggage help and a fixed fare. It is far simpler than the public route, which requires a connection from Pisa airport to Pisa Centrale, a train to Florence, and then onward transport to the airport.',
+                'A private transfer links the two directly, with a professional driver and a fare agreed in advance. It is far simpler than the public route, which requires a connection from Pisa airport to Pisa Centrale, a train to Florence, and then onward transport to the airport.',
             ]},
             { h2: 'Why Book This Direction in Advance', p: [
                 'Arriving at Pisa, particularly on a budget flight, you want a clear, pre-arranged plan to reach Florence Airport without improvising connections. Pre-booking means a driver is waiting with a name sign as you exit, ready to set off immediately — important when an onward flight schedule is fixed.',
@@ -1892,7 +1892,7 @@ export const routes: RouteData[] = [
                 'Provide both flight numbers when you book so we can monitor your arrival and advise whether the connection is comfortable.',
             ]},
             { h2: 'Meet & Greet and Flight Monitoring', p: [
-                'Your driver meets you inside Pisa arrivals holding a name sign, assists with your bags and walks you to the vehicle, with free waiting time included after landing.',
+                'Your driver meets you inside Pisa arrivals holding a name sign and walks you to the vehicle, with free waiting time included after landing.',
                 'We track your inbound flight in real time and shift the pickup for early or late arrivals — one less thing to worry about when a Florence departure is waiting at the far end.',
             ]},
             { h2: 'Vehicles and Groups', p: [

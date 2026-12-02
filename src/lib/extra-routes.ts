@@ -39,7 +39,7 @@ export const extraRoutes: RouteData[] = [
       },
       {
         "q": "Where will the driver meet us for pickup?",
-        "a": "Your driver collects you from any address you choose, such as a hotel, private apartment or airport arrivals hall with a name sign. This meet and greet means no queues or searching for a taxi. The driver helps with your luggage and gets you comfortably on your way."
+        "a": "Your driver collects you from any address you choose, such as a hotel, private apartment or airport arrivals hall with a name sign. This meet and greet means no queues or searching for a taxi. The driver gets you comfortably on your way."
       },
       {
         "q": "Is the price fixed or does it change during the journey?",
@@ -92,7 +92,7 @@ export const extraRoutes: RouteData[] = [
       {
         "h2": "Meet & Greet, Comfort & Professional Drivers",
         "p": [
-          "Your driver will meet you at the agreed pickup point, whether that is your hotel lobby, an apartment address, or the arrivals hall of an airport with a name sign for a clear meet and greet. There is no waiting in queues or searching for a taxi rank; the driver is there ready to help with your bags and get you settled. This personal welcome sets the tone for a calm, unhurried journey.",
+          "Your driver will meet you at the agreed pickup point, whether that is your hotel lobby, an apartment address, or the arrivals hall of an airport with a name sign for a clear meet and greet. There is no waiting in queues or searching for a taxi rank; the driver is there ready to get you settled. This personal welcome sets the tone for a calm, unhurried journey.",
           "All of our drivers are professional, licensed and English-speaking, so communication is easy throughout the trip. They know the A1 and the regions it crosses well, and can offer tips on stops, food and sights if you are interested. The vehicles are clean, air-conditioned and well maintained, giving you a comfortable space to relax, work or simply watch the Italian landscape roll by."
         ]
       },
@@ -120,7 +120,7 @@ export const extraRoutes: RouteData[] = [
       "Fixed, all-inclusive price agreed before you travel",
       "English-speaking, professional local drivers",
       "Sedans, minivans, Mercedes V-Class and minibuses",
-      "Meet & greet with luggage help included",
+      "Meet & greet at arrivals included",
       "Available 24/7 with a seamless hand-off to your Venice water connection"
     ],
     "faqs": [
@@ -130,7 +130,7 @@ export const extraRoutes: RouteData[] = [
       },
       {
         "q": "Can the taxi drive me directly to my hotel inside Venice?",
-        "a": "No, and this is important to know. Venice's historic islands are completely car-free, so no road vehicle can reach a hotel there. Your driver takes you to Piazzale Roma, the road gateway to the city, and helps with your luggage. From there you reach your hotel by water taxi, the vaporetto waterbus, or on foot if it is close by."
+        "a": "No, and this is important to know. Venice's historic islands are completely car-free, so no road vehicle can reach a hotel there. Your driver takes you to Piazzale Roma, the road gateway to the city. From there you reach your hotel by water taxi, the vaporetto waterbus, or on foot if it is close by."
       },
       {
         "q": "Is a private transfer better than the high-speed train?",
@@ -146,7 +146,7 @@ export const extraRoutes: RouteData[] = [
       },
       {
         "q": "Do you offer meet and greet and English-speaking drivers?",
-        "a": "Yes. Every transfer includes a meet and greet, where your driver arrives at the agreed time and place and helps with your luggage. All our drivers speak English, so communication is easy from start to finish. This is especially reassuring when navigating an unfamiliar country and connecting to your onward water transport in Venice."
+        "a": "Yes. Every transfer includes a meet and greet, where your driver arrives at the agreed time and place. All our drivers speak English, so communication is easy from start to finish. This is especially reassuring when navigating an unfamiliar country and connecting to your onward water transport in Venice."
       },
       {
         "q": "Is the price fixed and is the service available at any time?",
@@ -182,7 +182,7 @@ export const extraRoutes: RouteData[] = [
         "h2": "Arriving in Venice: Where the Car Can Take You",
         "p": [
           "This is the most important detail to understand about arriving in Venice, and we want to be completely clear. Venice's historic islands are entirely car-free, meaning no road vehicle of any kind can drive to your hotel there. All cars, taxis and buses stop at Piazzale Roma, the main road gateway at the edge of the city, or at the nearby Tronchetto parking island. From that point onward, movement through Venice happens by water or on foot.",
-          "Your driver delivers you to Piazzale Roma and helps you with your luggage right up to the water's edge. From there you continue by water taxi, the public vaporetto waterbus, or on foot if your accommodation is nearby. We can help you plan this final leg so the hand-off feels seamless rather than confusing. Knowing in advance exactly where the road ends and the water begins makes for a far smoother arrival."
+          "Your driver delivers you to Piazzale Roma, right up to the water's edge. From there you continue by water taxi, the public vaporetto waterbus, or on foot if your accommodation is nearby. We can help you plan this final leg so the hand-off feels seamless rather than confusing. Knowing in advance exactly where the road ends and the water begins makes for a far smoother arrival."
         ]
       },
       {
@@ -202,7 +202,7 @@ export const extraRoutes: RouteData[] = [
       {
         "h2": "Meet & Greet, Fixed Pricing & 24/7",
         "p": [
-          "Every transfer includes a proper meet and greet. Your English-speaking driver arrives at the agreed time and place, helps with your luggage, and makes the start of your journey effortless. Clear communication throughout means you always know what to expect, which is especially reassuring when you are travelling in an unfamiliar country. Friendly, professional service is at the heart of what we do.",
+          "Every transfer includes a proper meet and greet. Your English-speaking driver arrives at the agreed time and place, and makes the start of your journey effortless. Clear communication throughout means you always know what to expect, which is especially reassuring when you are travelling in an unfamiliar country. Friendly, professional service is at the heart of what we do.",
           "Pricing is fixed and agreed before you travel, so the fare you are quoted is the fare you pay, with no meter anxiety and no surprises at the end. Our service operates 24 hours a day, seven days a week, covering early flights, late arrivals and everything in between. Whatever time your journey begins, you can rely on a punctual, comfortable and stress-free transfer from Rome all the way to the edge of Venice."
         ]
       }
@@ -408,7 +408,7 @@ export const extraRoutes: RouteData[] = [
       {
         "h2": "Meet & Greet, Fixed Pricing & 24/7 Service",
         "p": [
-          "Every transfer includes a meet and greet, so your driver is waiting for you at the agreed time and place, ready to help with your luggage and answer any questions in English. There is no searching for a rank or negotiating a fare once you have landed or checked out of your hotel.",
+          "Every transfer includes a meet and greet, so your driver is waiting for you at the agreed time and place, ready to answer any questions in English. There is no searching for a rank or negotiating a fare once you have landed or checked out of your hotel.",
           "The price is fixed and confirmed before you travel, covering the agreed route and any pre-arranged stops, with no meter ticking away in the background. Our team operates around the clock, so whether you have a dawn departure from Rome or a late arrival into Pisa, you can book with confidence at any hour of the day or night."
         ]
       }
@@ -439,7 +439,7 @@ export const extraRoutes: RouteData[] = [
       },
       {
         "q": "Is a private transfer better than the train from Rome to Perugia?",
-        "a": "For many travellers, yes. Rail connections between Rome and Perugia are generally indirect and can take significantly longer, often with a change along the way. A private transfer offers a direct, door-to-door ride with luggage help and no connections, which is frequently the more practical option, especially for groups or those with heavy bags."
+        "a": "For many travellers, yes. Rail connections between Rome and Perugia are generally indirect and can take significantly longer, often with a change along the way. A private transfer offers a direct, door-to-door ride with no connections, which is frequently the more practical option, especially for groups or those with heavy bags."
       },
       {
         "q": "Can I add a stop in Assisi on the way to Perugia?",
@@ -511,7 +511,7 @@ export const extraRoutes: RouteData[] = [
       {
         "h2": "Meet and Greet, Fixed Pricing and 24/7 Service",
         "p": [
-          "If your journey begins at an airport or station, your driver can provide a meet and greet, waiting in the arrivals area with a name sign so you are easy to find after travel. This friendly welcome takes the stress out of arriving in an unfamiliar place, and our English-speaking drivers are happy to help with luggage and answer questions about the route.",
+          "If your journey begins at an airport or station, your driver can provide a meet and greet, waiting in the arrivals area with a name sign so you are easy to find after travel. This friendly welcome takes the stress out of arriving in an unfamiliar place, and our English-speaking drivers are happy to answer questions about the route.",
           "Every transfer is offered at a fixed, agreed price that is confirmed at the time of booking, so you know the cost in advance with no surprises. Our service operates around the clock, which means early flights and late arrivals are no problem. Whatever time you need to travel between Rome and Perugia, we are ready to take you there."
         ]
       }
@@ -532,7 +532,7 @@ export const extraRoutes: RouteData[] = [
       "Roughly 260 km covered in about 3 to 3 hours 15 minutes via the A13",
       "Fixed price agreed at booking, with no meters and no surprise surcharges",
       "Modern sedans, minivans, Mercedes V-Class and minibuses for larger groups",
-      "English-speaking drivers, meet and greet, and help with all your luggage",
+      "English-speaking drivers, meet and greet, and room for all your luggage",
       "Seamless drop at Piazzale Roma for your water taxi or vaporetto to the islands"
     ],
     "faqs": [
@@ -542,11 +542,11 @@ export const extraRoutes: RouteData[] = [
       },
       {
         "q": "Isn't the train faster than a private transfer?",
-        "a": "Often yes, centre-to-centre. The fastest high-speed trains between the two main stations can run in around two hours. A private transfer is not about beating the train on raw speed; it is about door-to-door comfort, privacy, luggage help, staying together as a group, and the freedom to add stops along the way."
+        "a": "Often yes, centre-to-centre. The fastest high-speed trains between the two main stations can run in around two hours. A private transfer is not about beating the train on raw speed; it is about door-to-door comfort, privacy, staying together as a group, and the freedom to add stops along the way."
       },
       {
         "q": "How do I reach my Venice hotel if there are no roads?",
-        "a": "Venice's historic islands are car-free, so the car can only go as far as Piazzale Roma at the western edge of the city. From there you continue by water taxi to a hotel dock, by public vaporetto waterbus, or on foot for nearby properties. Your driver will point you to the right onward connection and help with your bags."
+        "a": "Venice's historic islands are car-free, so the car can only go as far as Piazzale Roma at the western edge of the city. From there you continue by water taxi to a hotel dock, by public vaporetto waterbus, or on foot for nearby properties. Your driver will point you to the right onward connection."
       },
       {
         "q": "Can you pick me up from a Florence hotel inside the ZTL?",
@@ -601,7 +601,7 @@ export const extraRoutes: RouteData[] = [
         "h2": "Arriving in Venice: Where the Car Can Take You",
         "p": [
           "This is the part travellers most often ask about, so here is the plain truth: Venice's historic islands have no roads for cars. The furthest a vehicle can go is Piazzale Roma, the arrival square at the western edge of the city, which is also where the causeway from the mainland ends. Your transfer concludes here.",
-          "From Piazzale Roma you continue by water or on foot, depending on where you are staying. Many visitors take a water taxi directly to a hotel dock, or use the public vaporetto waterbus along the Grand Canal, while some smaller hotels are a short walk with luggage. Our driver will point you toward the right water connection and help with your bags right up to that hand-off point."
+          "From Piazzale Roma you continue by water or on foot, depending on where you are staying. Many visitors take a water taxi directly to a hotel dock, or use the public vaporetto waterbus along the Grand Canal, while some smaller hotels are a short walk with luggage. Our driver will point you toward the right water connection, right up to that hand-off point."
         ]
       },
       {
@@ -745,7 +745,7 @@ export const extraRoutes: RouteData[] = [
       "Comfortable ride to the La Spezia or Levanto gateway in roughly 2 to 2.5 hours",
       "Avoid the multiple train changes usually needed from Florence",
       "Optional sightseeing stops in Lucca or Pisa along the way",
-      "English-speaking, licensed local drivers and help with your luggage",
+      "English-speaking, licensed local drivers",
       "Fixed transparent pricing, meet and greet and 24/7 availability"
     ],
     "faqs": [
@@ -775,7 +775,7 @@ export const extraRoutes: RouteData[] = [
       },
       {
         "q": "What vehicles are available and can you take larger groups?",
-        "a": "We offer sedans for couples, spacious minivans and the Mercedes V-Class for families and small groups, and minibuses for larger parties travelling together. Let us know your numbers and luggage when booking so we can match the right vehicle, and drivers are glad to help with your bags."
+        "a": "We offer sedans for couples, spacious minivans and the Mercedes V-Class for families and small groups, and minibuses for larger parties travelling together. Let us know your numbers and luggage when booking so we can match the right vehicle."
       }
     ],
     "metaTitle": "Florence to Cinque Terre Taxi | Private Transfer",
@@ -831,7 +831,7 @@ export const extraRoutes: RouteData[] = [
         "p": [
           "We offer a range of vehicles to match your party size and luggage. A comfortable sedan suits couples or solo travellers, while a spacious minivan or Mercedes V-Class works well for families and small groups who want extra room.",
           "For larger parties, a minibus can carry everyone together with their bags, avoiding the need to split across multiple cars or squeeze onto busy trains. Just let us know your numbers when booking.",
-          "Luggage space is planned around your needs, and drivers are happy to help load and unload suitcases at both ends. This is especially welcome given the steps and hills you will meet once you reach the villages.",
+          "Luggage space is planned around your needs. Tell us your case count and a vehicle is assigned with real room for them. Load and unload suitcases at both ends. This is especially welcome given the steps and hills you will meet once you reach the villages.",
           "Travelling as one group keeps everyone together and makes the handover to the regional train at the gateway far simpler."
         ]
       },

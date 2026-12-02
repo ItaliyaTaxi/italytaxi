@@ -89,7 +89,7 @@ export default async function FlorenceTransferPage({ params }: { params: Promise
 
     const faqs = dep ? [
         { q: `How early should I leave ${dest.name} for ${airport.short} Airport?`, a: `${airport.recommendedArrival} The transfer itself takes about ${leg.duration} (${leg.distance}), so your driver recommends a pickup time that comfortably covers the drive and check-in.` },
-        { q: `Where does the driver collect me at ${dest.name}?`, a: `Your driver arrives at ${dest.name} in ${dest.area} at the agreed time, helps with your luggage and drives you directly to your departure terminal at ${airport.name}.` },
+        { q: `Where does the driver collect me at ${dest.name}?`, a: `Your driver arrives at ${dest.name} in ${dest.area} at the agreed time and drives you directly to your departure terminal at ${airport.name}.` },
         { q: `Will the driver help with my luggage?`, a: `Yes — the driver loads and unloads your bags at both ${dest.name} and the airport terminal, so departure day is hands-free.` },
         { q: `How is the price worked out?`, a: `Each transfer is quoted on its own details and confirmed in writing before you travel — no meter, no hidden charges, and nothing added afterwards without your agreement. The figure depends on vehicle type, passenger count, luggage, pickup time and season.` },
         { q: `Can I book a very early or late departure?`, a: `Early departures can be requested and are arranged subject to availability, which suits the early flights common at ${airport.short} when public transport is limited or not yet running. Tell us your flight time and we will confirm before you book.` },
@@ -101,7 +101,7 @@ export default async function FlorenceTransferPage({ params }: { params: Promise
     ] : [
         { q: `How long is the transfer from ${airport.name} to ${dest.name}?`, a: `The private transfer takes approximately ${leg.duration} (about ${leg.distance}), depending on traffic. Your driver always takes the fastest route.` },
         { q: `Will the driver wait if my flight is delayed?`, a: `Yes. We monitor your flight in real time, so if it lands early or late your pickup is adjusted automatically, with free waiting time after landing for passport control and baggage.` },
-        { q: `Where will the driver meet me at ${airport.short} Airport?`, a: `Your driver waits in the arrivals hall with a name sign (meet & greet), helps with your luggage and walks you to the vehicle. ${airport.terminals}` },
+        { q: `Where will the driver meet me at ${airport.short} Airport?`, a: `Your driver waits in the arrivals hall with a name sign (meet & greet) and walks you to the vehicle. ${airport.terminals}` },
         { q: `Is this private or a shared shuttle?`, a: `It is a fully private, door-to-door transfer for your party only — no other passengers and no extra stops between ${airport.short} and ${dest.name}.` },
         { q: `Can the driver reach ${dest.name}?`, a: isLandmark
             ? `Yes — the driver brings you to the nearest permitted drop-off point for ${dest.name}. As an NCC-licensed service we can access Florence's ZTL restricted-traffic zone that standard cars cannot enter without fines.`
@@ -204,7 +204,7 @@ export default async function FlorenceTransferPage({ params }: { params: Promise
                     ) : (
                         <>
                             <p className="text-gray-700 leading-relaxed mb-4">
-                                Arriving at {airport.name} and heading to {dest.name}? A private transfer is the most comfortable way to begin your time in {isCountry ? 'Tuscany' : 'Florence'}. Instead of {isPisa ? 'taking the train to Pisa Centrale and changing for Florence with your luggage' : 'queuing for a taxi or riding the tram with your bags'}, a professional, English-speaking driver meets you in the arrivals hall, helps with your luggage and drives you directly to {isLandmark ? dest.name : `the door of ${dest.name}`} in {dest.area}.
+                                Arriving at {airport.name} and heading to {dest.name}? A private transfer is the most comfortable way to begin your time in {isCountry ? 'Tuscany' : 'Florence'}. Instead of {isPisa ? 'taking the train to Pisa Centrale and changing for Florence with your luggage' : 'queuing for a taxi or riding the tram with your bags'}, a professional, English-speaking driver meets you in the arrivals hall and drives you directly to {isLandmark ? dest.name : `the door of ${dest.name}`} in {dest.area}.
                             </p>
                             <p className="text-gray-700 leading-relaxed mb-4">
                                 {airport.blurb} Every transfer includes <strong>real-time flight monitoring</strong>, <strong>meet &amp; greet</strong> and an all-inclusive fare agreed before you travel — a genuine door-to-door service with no meter and no hidden charges.
