@@ -2,33 +2,36 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { MapPin, CalendarClock, Users, ChevronRight } from 'lucide-react';
+import { MapPin, CalendarClock, Users, ArrowRight, ShieldCheck } from 'lucide-react';
 
 /**
- * HeroBookingForm — step one of a two-step booking flow.
+ * HeroBookingForm — step one of a two-step booking flow, in the hero.
  *
- * Why this exists: the full BookingForm asks for journey details AND
- * contact details in one block. That is far too tall to sit in a hero, so
- * the hero previously had no form at all and every visitor had to click
- * through to /book-now before they could start. The owner identified that
- * as the main reason the site was not converting.
+ * Why this exists: the full BookingForm asks for journey details AND contact
+ * details in one block, which is far too tall for a hero. The hero therefore
+ * had no form at all and every visitor had to click through to /book-now
+ * before they could start anything. With ~55 visitors a day producing one or
+ * two leads, the owner identified that as the conversion problem.
  *
- * The split is deliberately along the natural seam:
+ * The split follows the natural seam:
+ *   step 1 (here)      WHERE and WHEN — four fields, nothing personal asked,
+ *                      so the cost of starting is almost zero
+ *   step 2 (/book-now) WHO — name, email, phone, with step one pre-filled
  *
- *   step 1 (here)      WHERE and WHEN  — four fields, no commitment,
- *                      nothing personal, so the barrier to starting is low
- *   step 2 (/book-now) WHO             — name, email, phone, plus the full
- *                      journey detail, all pre-filled from step 1
+ * THE BOOKING FORM ITSELF IS NOT MODIFIED. This component submits nothing and
+ * touches no server action, CRM or database. It carries four values to
+ * /book-now as query parameters, where BookingForm reads them as initial
+ * state. One submission path, no partial leads.
  *
- * THE BOOKING FORM ITSELF IS NOT MODIFIED. This component does not submit
- * anything and touches no server action, CRM or database. It simply carries
- * four values to /book-now as query parameters, where BookingForm reads them
- * as defaultValues. The real submission still happens once, from the real
- * form, through the existing `submitBooking` action — so there is no second
- * code path to keep in sync and no partial lead written anywhere.
+ * ## Why this is a solid white card
  *
- * The values ARE preserved across the hop, which is what the owner asked
- * for: a visitor who fills these four fields does not retype them.
+ * The first version used a translucent navy panel. Over a photographic hero
+ * that reads as muddy and, worse, as decoration rather than as something you
+ * can actually use. A solid white card at high contrast against the navy hero
+ * is the pattern every high-converting travel booking site uses, for the
+ * simple reason that it is unmistakably a form. The whole problem being
+ * solved here is that visitors did not realise they could book, so looking
+ * obviously like a booking widget is the entire job.
  */
 export default function HeroBookingForm() {
     const router = useRouter();
@@ -48,26 +51,32 @@ export default function HeroBookingForm() {
         router.push(qs ? `/book-now?${qs}` : '/book-now');
     }
 
+    /* text-base is load-bearing, not styling: any form control under 16px
+       makes iOS Safari zoom the page in on focus and never zoom back. */
     const field =
-        'w-full bg-white/10 border border-white/20 rounded-lg px-3 py-2.5 text-white text-[0.95rem] ' +
-        'placeholder:text-white/45 focus:outline-none focus:border-gold focus:bg-white/15 transition ' +
-        // 16px minimum on the control itself stops iOS Safari auto-zooming
-        // the whole page when a field receives focus.
-        'text-base';
+        'w-full rounded-lg border border-gray-200 bg-[#F7F8FA] px-3 py-2.5 text-base text-navy ' +
+        'placeholder:text-gray-400 focus:outline-none focus:border-gold focus:bg-white ' +
+        'focus:ring-2 focus:ring-gold/25 transition appearance-none';
+
+    const labelCls = 'flex items-center gap-1.5 text-[0.65rem] font-bold uppercase tracking-wider text-gray-500 mb-1';
 
     return (
         <form
             onSubmit={handleContinue}
-            className="bg-[#0F1C2E]/80 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5 shadow-2xl w-full max-w-2xl"
+            className="w-full max-w-md lg:max-w-none bg-white rounded-2xl shadow-2xl shadow-black/40 overflow-hidden"
         >
-            <p className="text-gold text-[0.7rem] font-bold uppercase tracking-[0.25em] mb-3.5">
-                Start your booking
-            </p>
+            <div className="bg-navy px-5 py-3.5">
+                <p className="text-white font-montserrat text-[1.05rem] font-semibold leading-tight">
+                    Get your transfer quote
+                </p>
+                <p className="text-white/55 text-[0.75rem] mt-0.5">
+                    Takes under a minute &mdash; no payment now
+                </p>
+            </div>
 
-            <div className="grid sm:grid-cols-2 gap-3">
+            <div className="p-5 space-y-3">
                 <label className="block">
-                    <span className="sr-only">Pickup location</span>
-                    <span className="flex items-center gap-2 text-white/55 text-[0.7rem] mb-1.5">
+                    <span className={labelCls}>
                         <MapPin className="w-3.5 h-3.5 text-gold" /> Pickup
                     </span>
                     <input
@@ -81,8 +90,7 @@ export default function HeroBookingForm() {
                 </label>
 
                 <label className="block">
-                    <span className="sr-only">Drop-off location</span>
-                    <span className="flex items-center gap-2 text-white/55 text-[0.7rem] mb-1.5">
+                    <span className={labelCls}>
                         <MapPin className="w-3.5 h-3.5 text-gold" /> Drop-off
                     </span>
                     <input
@@ -95,51 +103,49 @@ export default function HeroBookingForm() {
                     />
                 </label>
 
-                <label className="block">
-                    <span className="sr-only">Date and time</span>
-                    <span className="flex items-center gap-2 text-white/55 text-[0.7rem] mb-1.5">
-                        <CalendarClock className="w-3.5 h-3.5 text-gold" /> Date &amp; time
-                    </span>
-                    <input
-                        type="datetime-local"
-                        value={datetime}
-                        onChange={(e) => setDatetime(e.target.value)}
-                        // iOS Safari renders an empty datetime-local as blank
-                        // rather than showing a placeholder, so the label above
-                        // carries the meaning instead.
-                        className={`${field} [color-scheme:dark]`}
-                    />
-                </label>
+                <div className="grid grid-cols-[1.35fr_0.65fr] gap-3">
+                    <label className="block min-w-0">
+                        <span className={labelCls}>
+                            <CalendarClock className="w-3.5 h-3.5 text-gold" /> Date &amp; time
+                        </span>
+                        <input
+                            type="datetime-local"
+                            value={datetime}
+                            onChange={(e) => setDatetime(e.target.value)}
+                            className={field}
+                        />
+                    </label>
 
-                <label className="block">
-                    <span className="sr-only">Passengers</span>
-                    <span className="flex items-center gap-2 text-white/55 text-[0.7rem] mb-1.5">
-                        <Users className="w-3.5 h-3.5 text-gold" /> Passengers
-                    </span>
-                    <select
-                        value={passengers}
-                        onChange={(e) => setPassengers(e.target.value)}
-                        className={`${field} [&>option]:text-black`}
-                    >
-                        <option value="">Select</option>
-                        {['1', '2', '3', '4', '5', '6', '7', '8', '8+'].map((n) => (
-                            <option key={n} value={n}>{n}</option>
-                        ))}
-                    </select>
-                </label>
+                    <label className="block min-w-0">
+                        <span className={labelCls}>
+                            <Users className="w-3.5 h-3.5 text-gold" /> Guests
+                        </span>
+                        <select
+                            value={passengers}
+                            onChange={(e) => setPassengers(e.target.value)}
+                            className={field}
+                        >
+                            <option value="">—</option>
+                            {['1', '2', '3', '4', '5', '6', '7', '8', '8+'].map((n) => (
+                                <option key={n} value={n}>{n}</option>
+                            ))}
+                        </select>
+                    </label>
+                </div>
+
+                <button
+                    type="submit"
+                    className="w-full bg-gold text-navy font-bold py-3 rounded-lg hover:brightness-95 active:brightness-90 transition inline-flex items-center justify-center gap-2 text-[0.95rem] shadow-lg shadow-gold/25 mt-1"
+                >
+                    Continue Booking
+                    <ArrowRight className="w-4 h-4" />
+                </button>
+
+                <p className="flex items-center justify-center gap-1.5 text-[0.7rem] text-gray-500">
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    Written quote first &mdash; you confirm before booking
+                </p>
             </div>
-
-            <button
-                type="submit"
-                className="mt-4 w-full bg-gold text-navy font-bold py-3.5 rounded-lg hover:brightness-95 active:brightness-90 transition inline-flex items-center justify-center gap-2 text-[0.95rem]"
-            >
-                Continue Booking
-                <ChevronRight className="w-4 h-4" />
-            </button>
-
-            <p className="text-white/40 text-[0.68rem] mt-2.5 text-center">
-                No payment now &mdash; you get a written quote first.
-            </p>
         </form>
     );
 }

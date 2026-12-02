@@ -4,12 +4,46 @@ import Image from 'next/image';
 import TaxiButton from './TaxiButton';
 import HeroBookingForm from './HeroBookingForm';
 import { useLanguage } from '@/context/LanguageContext';
+import { ShieldCheck, PlaneLanding, UserCheck, Banknote } from 'lucide-react';
+
+/**
+ * Hero.
+ *
+ * Layout: copy on the LEFT, booking form on the RIGHT, per the owner after
+ * seeing the reverse rendered.
+ *
+ * Two things that were broken in the first attempt and are fixed here:
+ *
+ *  1. The navbar is `fixed` (and now sits below a fixed TopBar), so it takes
+ *     no space in flow. The old `py-24` was not enough clearance once a tall
+ *     card was in the grid, and the form ended up overlapping the nav links
+ *     while the headline was pushed off the bottom of the screen. The top
+ *     padding is now explicit and generous enough for TopBar + nav.
+ *  2. `items-center` with a very tall card made the grid row taller than the
+ *     viewport. The card is now compact, and the grid aligns to the top on
+ *     large screens so the copy does not drift downward as the card grows.
+ *
+ * The trust row is factual only — NCC licensing, flight tracking, meet and
+ * greet and the quote-first model are all owner-confirmed. No ratings or
+ * review counts appear here: real reviews live on Trustpilot and must never
+ * be written into page code.
+ */
+
+const TRUST = [
+    { icon: ShieldCheck, label: 'NCC-licensed drivers' },
+    { icon: PlaneLanding, label: 'Flight tracking' },
+    { icon: UserCheck, label: 'Meet & greet' },
+    { icon: Banknote, label: 'Price agreed upfront' },
+];
 
 export default function Hero() {
     const { t } = useLanguage();
 
     return (
-        <section suppressHydrationWarning className="relative min-h-screen min-h-[100svh] w-full flex items-center overflow-hidden font-inter py-24 md:py-28">
+        <section
+            suppressHydrationWarning
+            className="relative min-h-screen min-h-[100svh] w-full flex items-center overflow-hidden font-inter pt-28 pb-16 md:pt-32 md:pb-20"
+        >
             {/* ── Hero background ────────────────────────────────────────────────
                 Using Next.js <Image alt="Taxi service vehicle in Italy" fill priority> instead of CSS background-image so that:
                   • Next.js serves AVIF/WebP (hero.png ~3 MB → ~400-600 KB)
@@ -30,41 +64,59 @@ export default function Hero() {
                     placeholder="blur"
                     blurDataURL="data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoEAAMAAUAmJaQCdAEO/gHOAAA="
                 />
-                {/* Gradient overlay sits above the image */}
-                <div className="absolute inset-0 bg-gradient-to-r from-[#0F1C2E]/90 via-[#0F1C2E]/60 to-transparent z-[1]" />
+                {/* Base scrim for overall legibility, then extra weight on the
+                    left where the copy sits. */}
+                <div className="absolute inset-0 bg-[#0F1C2E]/50 z-[1]" />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#0F1C2E]/85 via-[#0F1C2E]/40 to-transparent z-[1]" />
             </div>
 
             {/* Content Area */}
-            <div suppressHydrationWarning className="relative z-10 container mx-auto px-5 sm:px-6">
-                <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-12 items-center">
-                <div className="max-w-4xl">
-                    <h1 className="text-white font-montserrat font-semibold leading-[1.1] mb-6">
-                        <span className="text-[2.1rem] sm:text-5xl md:text-6xl block mb-2 animate-slide-left [animation-delay:0s]">{t.hero.line1}</span>
-                        <span className="text-[2.1rem] sm:text-5xl md:text-7xl text-[#F4C430] font-serif italic block animate-slide-left [animation-delay:0.4s]">{t.hero.line2}</span>
-                    </h1>
+            <div suppressHydrationWarning className="relative z-10 container mx-auto px-5 sm:px-6 w-full">
+                <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] gap-8 lg:gap-14 items-center lg:items-start">
 
-                    <div className="mb-8 space-y-2">
-                        <p className="text-base sm:text-xl md:text-2xl text-gray-200 font-light tracking-wide uppercase animate-slide-left [animation-delay:0.6s]">
-                            {t.hero.tagline1}
-                        </p>
-                        <p className="text-sm sm:text-lg md:text-xl text-gray-300 font-light italic animate-slide-left [animation-delay:0.8s]">
-                            {t.hero.tagline2}
-                        </p>
+                    {/* ── Left: the pitch ─────────────────────────────── */}
+                    <div className="max-w-2xl lg:pt-6">
+                        <h1 className="text-white font-montserrat font-semibold leading-[1.08] mb-5">
+                            <span className="text-[2rem] sm:text-4xl md:text-5xl lg:text-[3.4rem] block mb-1.5 animate-slide-left [animation-delay:0s]">
+                                {t.hero.line1}
+                            </span>
+                            <span className="text-[2rem] sm:text-4xl md:text-5xl lg:text-[3.4rem] text-[#F4C430] font-serif italic block animate-slide-left [animation-delay:0.4s]">
+                                {t.hero.line2}
+                            </span>
+                        </h1>
+
+                        <div className="mb-7 space-y-1.5">
+                            <p className="text-sm sm:text-lg md:text-xl text-gray-200 font-light tracking-wide uppercase animate-slide-left [animation-delay:0.6s]">
+                                {t.hero.tagline1}
+                            </p>
+                            <p className="text-[0.85rem] sm:text-base md:text-lg text-gray-300 font-light italic animate-slide-left [animation-delay:0.8s]">
+                                {t.hero.tagline2}
+                            </p>
+                        </div>
+
+                        {/* ── Trust row ───────────────────────────────── */}
+                        <ul className="grid grid-cols-2 gap-x-5 gap-y-2.5 mb-7 max-w-lg animate-slide-left [animation-delay:0.9s]">
+                            {TRUST.map(({ icon: Icon, label }) => (
+                                <li key={label} className="flex items-center gap-2 text-white/85 text-[0.78rem] sm:text-sm">
+                                    <span className="w-7 h-7 rounded-full bg-gold/15 border border-gold/30 flex items-center justify-center shrink-0">
+                                        <Icon className="w-3.5 h-3.5 text-gold" />
+                                    </span>
+                                    <span className="leading-tight">{label}</span>
+                                </li>
+                            ))}
+                        </ul>
+
+                        <div className="animate-slide-left [animation-delay:1s] hidden lg:block">
+                            <TaxiButton href="/book-now">
+                                {t.hero.cta}
+                            </TaxiButton>
+                        </div>
                     </div>
 
-                    <div className="animate-slide-left [animation-delay:1s] hidden lg:block">
-                        <TaxiButton href="/book-now">
-                            {t.hero.cta}
-                        </TaxiButton>
+                    {/* ── Right: step one of the booking flow ─────────── */}
+                    <div className="w-full lg:justify-self-end animate-slide-left [animation-delay:0.3s]">
+                        <HeroBookingForm />
                     </div>
-                </div>
-
-                {/* Step one of the booking flow. On mobile it sits directly
-                    under the headline, which is the whole point: the first
-                    thing a phone visitor can do is start a booking. */}
-                <div className="w-full lg:justify-self-end animate-slide-left [animation-delay:1s]">
-                    <HeroBookingForm />
-                </div>
                 </div>
             </div>
 
