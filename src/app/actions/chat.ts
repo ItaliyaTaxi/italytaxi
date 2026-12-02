@@ -187,6 +187,28 @@ export async function sendVisitorMessage(
     return { ok: true as const };
 }
 
+/**
+ * Save the visitor's email on its own, from the send button beside the email
+ * field. The address is normally captured alongside the first message, but a
+ * visitor who types it and hits that button expects it to stick immediately —
+ * and it is the thing that lets a late admin reply reach them at all.
+ */
+export async function saveVisitorEmail(id: string, token: string, email: string) {
+    const addr = clean(email, 200);
+    if (!isEmail(addr)) return { ok: false as const, error: 'Please enter a valid email address.' };
+
+    const db = getServiceSupabase();
+    const convo = await authorise(db, id, token);
+    if (!convo) return { ok: false as const, error: 'This chat session has expired. Please reload the page.' };
+
+    const { error } = await db.from('chat_conversations').update({ visitor_email: addr }).eq('id', id);
+    if (error) {
+        console.error('[CHAT] saveVisitorEmail:', error);
+        return { ok: false as const, error: 'Could not save your email. Please try again.' };
+    }
+    return { ok: true as const };
+}
+
 /** Poll for messages newer than `afterId`. */
 export async function fetchMessages(id: string, token: string, afterId = 0) {
     const db = getServiceSupabase();

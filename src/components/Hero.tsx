@@ -71,7 +71,12 @@ export default function Hero() {
             </div>
 
             {/* Content Area */}
-            <div suppressHydrationWarning className="relative z-10 container mx-auto px-5 sm:px-6 w-full">
+            {/* lg:pr-28 keeps the right-hand card clear of the floating column
+                (Trustpilot + live chat launcher) pinned to the bottom-right of
+                the viewport. Those are ~56px wide at right-8, so the content
+                edge has to stop short of them or they overlap the card. If the
+                floating buttons move or resize, this padding moves with them. */}
+            <div suppressHydrationWarning className="relative z-10 container mx-auto px-5 sm:px-6 lg:pr-28 xl:pr-32 w-full">
                 <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] gap-8 lg:gap-14 items-center lg:items-start">
 
                     {/* ── Left: the pitch ─────────────────────────────── */}

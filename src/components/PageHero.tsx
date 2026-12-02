@@ -48,7 +48,9 @@ export default function PageHero({
             </div>
 
             {/* Content Area */}
-            <div className="relative z-10 container mx-auto px-5 sm:px-6 w-full">
+            {/* lg:pr-28 — see Hero.tsx: clears the floating Trustpilot and live
+                chat buttons pinned bottom-right. */}
+            <div className="relative z-10 container mx-auto px-5 sm:px-6 lg:pr-28 xl:pr-32 w-full">
                 <div className={showBookingForm
                     ? 'grid lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] gap-8 lg:gap-14 items-center lg:items-start'
                     : ''}>

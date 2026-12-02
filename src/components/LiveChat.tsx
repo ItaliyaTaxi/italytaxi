@@ -1,11 +1,12 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { MessageCircle, X, Send, Loader2 } from 'lucide-react';
+import { MessageCircle, X, Send, Loader2, Check } from 'lucide-react';
 import {
     startConversation,
     sendVisitorMessage,
     fetchMessages,
+    saveVisitorEmail,
     type ChatMessage,
 } from '@/app/actions/chat';
 
@@ -66,6 +67,7 @@ export default function LiveChat() {
     const [email, setEmail] = useState('');
     const [needsEmail, setNeedsEmail] = useState(true);
     const [sending, setSending] = useState(false);
+    const [savingEmail, setSavingEmail] = useState(false);
     const [error, setError] = useState('');
     const [unread, setUnread] = useState(0);
 
@@ -146,6 +148,22 @@ export default function LiveChat() {
         }, POLL_MS);
         return () => clearInterval(t);
     }, [open, poll]);
+
+    /* Save the email on its own, from the button beside the field. The
+       address is also picked up with the first message, but a visitor who
+       types it and presses this expects it to stick there and then. */
+    async function handleSaveEmail() {
+        const addr = email.trim();
+        if (!addr || savingEmail) return;
+        const ready = await ensureConversation();
+        if (!ready) return;
+        setError('');
+        setSavingEmail(true);
+        const res = await saveVisitorEmail(idRef.current!, tokenRef.current!, addr);
+        setSavingEmail(false);
+        if (!res.ok) { setError(res.error); return; }
+        setNeedsEmail(false);
+    }
 
     async function handleSend(e: React.FormEvent) {
         e.preventDefault();
@@ -235,14 +253,29 @@ export default function LiveChat() {
 
                     <form onSubmit={handleSend} className="border-t border-gray-200 p-3 space-y-2 bg-white shrink-0 rounded-b-2xl">
                         {needsEmail && (
-                            <input
-                                type="email"
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
-                                placeholder="Your email, so we can reply if you leave"
-                                /* 16px: anything smaller makes iOS Safari zoom the page on focus. */
-                                className="w-full rounded-lg border border-gray-200 bg-[#F7F8FA] px-3 py-2.5 text-base text-navy placeholder:text-gray-400 focus:outline-none focus:border-gold transition"
-                            />
+                            <div className="flex items-center gap-2">
+                                <input
+                                    type="email"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    onKeyDown={(e) => {
+                                        if (e.key === 'Enter') { e.preventDefault(); void handleSaveEmail(); }
+                                    }}
+                                    placeholder="Your email, so we can reply if you leave"
+                                    /* 16px: anything smaller makes iOS Safari zoom the page on focus. */
+                                    className="flex-1 min-w-0 rounded-lg border border-gray-200 bg-[#F7F8FA] px-3 py-2.5 text-base text-navy placeholder:text-gray-400 focus:outline-none focus:border-gold transition"
+                                />
+                                <button
+                                    type="button"
+                                    onClick={handleSaveEmail}
+                                    disabled={savingEmail || !email.trim()}
+                                    aria-label="Save my email address"
+                                    title="Save my email address"
+                                    className="w-11 h-11 shrink-0 rounded-lg bg-navy text-gold flex items-center justify-center disabled:opacity-40 hover:brightness-110 transition"
+                                >
+                                    {savingEmail ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
+                                </button>
+                            </div>
                         )}
                         <div className="flex items-end gap-2">
                             <textarea
