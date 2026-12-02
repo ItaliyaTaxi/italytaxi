@@ -133,7 +133,7 @@ export default function Navbar() {
 
     return (
         <>
-            <nav suppressHydrationWarning className={`fixed w-full z-50 transition-all duration-500 ${isScrolled ? 'bg-[#0F1C2E]/95 py-3 shadow-xl backdrop-blur-md' : 'bg-transparent py-5'}`}>
+            <nav suppressHydrationWarning className={`fixed top-8 md:top-9 w-full z-50 transition-all duration-500 ${isScrolled ? 'bg-[#0F1C2E]/95 py-3 shadow-xl backdrop-blur-md' : 'bg-transparent py-5'}`}>
                 <div suppressHydrationWarning className="container mx-auto px-4 md:px-6 relative flex flex-col items-center">
 
                     {/* Top Section: Logo (Center) and Book Now (Upper Right).
@@ -157,13 +157,13 @@ export default function Navbar() {
 
                         {/* DESKTOP ONLY: Email - Upper Left */}
                         <a
-                            href="mailto:italytaxiservicee@gmail.com"
+                            href="mailto:booking@italytaxiservice.com"
                             className="hidden lg:flex items-center gap-2 absolute left-0 top-1/2 -translate-y-1/2 text-[10px] font-bold text-gold uppercase tracking-widest hover:text-white transition-colors animate-slide-left [animation-delay:0.2s]"
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                             </svg>
-                            italytaxiservicee@gmail.com
+                            booking@italytaxiservice.com
                         </a>
 
                         {/* DESKTOP ONLY: Language Toggle + WhatsApp + Get Quote - Upper Right */}

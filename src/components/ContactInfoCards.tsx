@@ -10,10 +10,10 @@ export default function ContactInfoCards() {
         },
         {
             title: "Email Us",
-            info: "italytaxiservicee@gmail.com",
+            info: "booking@italytaxiservice.com",
             sub: "Average response: 2h",
             icon: <Mail className="w-8 h-8 text-gold" />,
-            link: "mailto:italytaxiservicee@gmail.com"
+            link: "mailto:booking@italytaxiservice.com"
         },
         {
             title: "WhatsApp",

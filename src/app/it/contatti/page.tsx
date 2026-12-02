@@ -28,7 +28,7 @@ const contactSchema = {
       "@id": "https://www.italytaxiservice.com/#localbusiness",
       "name": "Italy Taxi Service",
       "image": "https://www.italytaxiservice.com/images/hero.png",
-      "email": "italytaxiservicee@gmail.com",
+      "email": "booking@italytaxiservice.com",
       "priceRange": "$$$",
       "url": "https://www.italytaxiservice.com",
       "openingHoursSpecification": {
@@ -39,7 +39,7 @@ const contactSchema = {
       },
       "contactPoint": {
         "@type": "ContactPoint",
-        "email": "italytaxiservicee@gmail.com",
+        "email": "booking@italytaxiservice.com",
         "contactType": "customer service",
         "areaServed": ["IT", "Rome", "Milan", "Venice", "Florence", "Naples"],
         "availableLanguage": ["English", "Italian"]
@@ -61,7 +61,7 @@ const contactSchema = {
         {
           "@type": "Question",
           "name": "Gestite richieste di prenotazione aziendali o di gruppo?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Sì. Conti aziendali, trasporto matrimoniale, logistica per conferenze e prenotazioni di gruppo con 10+ passeggeri sono gestiti al meglio direttamente dal nostro team. Scrivici a italytaxiservicee@gmail.com con i dettagli del tuo evento." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Sì. Conti aziendali, trasporto matrimoniale, logistica per conferenze e prenotazioni di gruppo con 10+ passeggeri sono gestiti al meglio direttamente dal nostro team. Scrivici a booking@italytaxiservice.com con i dettagli del tuo evento." }
         }
       ]
     }
@@ -72,14 +72,14 @@ const contactFaqs = [
   { q: "Quanto velocemente riceverò una risposta alla mia richiesta?", a: "Su WhatsApp, rispondiamo generalmente entro 5–15 minuti, 24 ore su 24. Per le richieste via email, il nostro obiettivo è rispondere entro 2 ore durante l'orario lavorativo ed entro 4 ore di notte o nel weekend." },
   { q: "Posso prenotare un transfer lo stesso giorno contattandovi direttamente?", a: "Sì. Le prenotazioni in giornata sono spesso possibili contattandoci su WhatsApp o telefono. Fornisci il luogo di prelievo, la destinazione, l'orario e il numero di passeggeri e confermeremo subito la disponibilità." },
   { q: "Come ottengo un preventivo personalizzato per un percorso non presente sul sito?", a: "Inviaci semplicemente l'indirizzo esatto di prelievo, l'indirizzo di destinazione, la data di viaggio e il numero di passeggeri via WhatsApp o tramite il modulo di contatto. Ti forniremo un prezzo fisso onnicomprensivo in pochi minuti." },
-  { q: "Gestite richieste di prenotazione aziendali o di gruppo?", a: "Sì. Conti aziendali, trasporto matrimoniale, logistica per conferenze e prenotazioni di gruppo con 10+ passeggeri sono gestiti al meglio direttamente dal nostro team. Scrivici a italytaxiservicee@gmail.com con i dettagli del tuo evento." },
+  { q: "Gestite richieste di prenotazione aziendali o di gruppo?", a: "Sì. Conti aziendali, trasporto matrimoniale, logistica per conferenze e prenotazioni di gruppo con 10+ passeggeri sono gestiti al meglio direttamente dal nostro team. Scrivici a booking@italytaxiservice.com con i dettagli del tuo evento." },
   { q: "Posso modificare una prenotazione esistente tramite i vostri canali di contatto?", a: "Sì. Contattaci su WhatsApp con il numero di riferimento della tua prenotazione e le modifiche di cui hai bisogno. Gestiamo rapidamente le modifiche di orario di prelievo, tipo di veicolo, destinazione e numero di passeggeri." },
   { q: "Cosa devo fare se si verifica un problema durante il mio transfer?", a: "Chiamaci o scrivici subito su WhatsApp. Il nostro team operativo monitora tutti i transfer attivi e può comunicare direttamente con il tuo autista per risolvere qualsiasi problema — deviazione di percorso, problema al veicolo o emergenza — in tempo reale." },
 ];
 
 const responsePromises = [
   { icon: <MessageCircle className="w-6 h-6 text-gold" />, channel: "WhatsApp", time: "Meno di 15 minuti", note: "Il più consigliato" },
-  { icon: <Clock className="w-6 h-6 text-gold" />, channel: "Email", time: "Entro 2 ore", note: "italytaxiservicee@gmail.com" },
+  { icon: <Clock className="w-6 h-6 text-gold" />, channel: "Email", time: "Entro 2 ore", note: "booking@italytaxiservice.com" },
 ];
 
 const serviceAreas = [

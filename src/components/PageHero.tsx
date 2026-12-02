@@ -24,7 +24,7 @@ export default function PageHero({
 }: PageHeroProps) {
 
     return (
-        <section className="relative h-screen w-full flex items-center overflow-hidden font-inter">
+        <section className="relative min-h-screen min-h-[100svh] w-full flex items-center overflow-hidden font-inter">
             {/* Background with darker gradient overlay */}
             <div className="absolute inset-0">
                 <Image

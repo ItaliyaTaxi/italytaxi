@@ -65,7 +65,7 @@ export default function PoliticaCancellazioneRimborsoPage() {
                   <p className="font-bold text-gold mb-2">Ultimo aggiornamento</p>
                   <p>10 ottobre 2026</p>
                   <p className="mt-2 text-gray-400">Invia la richiesta a</p>
-                  <a href="mailto:italytaxiservicee@gmail.com" className="text-gold hover:underline break-all">italytaxiservicee@gmail.com</a>
+                  <a href="mailto:info@italytaxiservice.com" className="text-gold hover:underline break-all">info@italytaxiservice.com</a>
                 </div>
               </div>
             </aside>
@@ -226,7 +226,7 @@ export default function PoliticaCancellazioneRimborsoPage() {
                 <h2 className="text-2xl font-extrabold text-navy border-b border-gray-100 pb-3 mb-6">10. Come inviare una richiesta</h2>
                 <p>Invia per iscritto le richieste di cancellazione e rimborso, indicando il codice di prenotazione:</p>
                 <ul>
-                  <li><strong>Email:</strong> <a href="mailto:italytaxiservicee@gmail.com" className="text-gold font-semibold hover:underline">italytaxiservicee@gmail.com</a></li>
+                  <li><strong>Email:</strong> <a href="mailto:info@italytaxiservice.com" className="text-gold font-semibold hover:underline">info@italytaxiservice.com</a></li>
                   <li><strong>WhatsApp:</strong> il numero indicato nella conferma di prenotazione</li>
                   <li><strong>Modulo di contatto:</strong> <Link href="/it/contatti" className="text-gold font-semibold hover:underline">la nostra pagina contatti</Link></li>
                 </ul>
@@ -262,7 +262,7 @@ export default function PoliticaCancellazioneRimborsoPage() {
                 <p>Invia la richiesta a noi, non all&apos;autista. Italy Taxi Service è la parte contraente e gestisce cancellazioni e rimborsi indipendentemente dalla modalità di pagamento. Dove nulla è stato prepagato non c&apos;è un importo da restituire, quindi l&apos;eventuale penale viene confermata con te e fatturata.</p>
 
                 <h3 className="text-lg font-bold text-navy mt-6 mb-2">Come invio una richiesta di cancellazione o rimborso?</h3>
-                <p>Per iscritto: via email a italytaxiservicee@gmail.com, su WhatsApp al numero indicato nella conferma, oppure tramite la pagina contatti — sempre con il codice di prenotazione. L&apos;orario del messaggio scritto determina la fascia applicabile.</p>
+                <p>Per iscritto: via email a info@italytaxiservice.com, su WhatsApp al numero indicato nella conferma, oppure tramite la pagina contatti — sempre con il codice di prenotazione. L&apos;orario del messaggio scritto determina la fascia applicabile.</p>
               </section>
 
               <p className="text-sm text-gray-500 border-t border-gray-100 pt-6">

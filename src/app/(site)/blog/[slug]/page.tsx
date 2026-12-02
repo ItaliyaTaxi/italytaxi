@@ -167,7 +167,7 @@ export default async function BlogPostPage({ params }: any) {
     name: 'Italy Taxi Service',
     url: SITE,
     image: `${SITE}/images/hero.png`,
-    email: 'italytaxiservicee@gmail.com',
+    email: 'booking@italytaxiservice.com',
     areaServed: { '@type': 'Country', name: 'Italy' },
     provider: { '@type': 'Organization', name: 'Italy Taxi Service', url: SITE },
   };

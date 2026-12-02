@@ -25,6 +25,46 @@ export default function BookingForm({ sourceName = 'Book Now Page' }: { sourceNa
     const [dropoff, setDropoff] = useState('');
     const [datetime, setDatetime] = useState('');
     const [flight, setFlight] = useState('');
+    const [passengers, setPassengers] = useState('');
+
+    /* Step-one hand-off from HeroBookingForm, which collects pickup,
+       drop-off, date/time and passenger count in the hero and sends them here
+       as query parameters so a visitor who started above the fold does not
+       retype anything.
+
+       Read in an effect from window.location rather than with
+       useSearchParams() on purpose. useSearchParams() requires a Suspense
+       boundary and opts the whole page out of static rendering; this form
+       appears on well over a thousand prerendered pages, so that would be a
+       very expensive way to buy a convenience. An effect runs after hydration,
+       costs those pages nothing, and the prefill is a progressive enhancement
+       that simply does not apply when the parameters are absent.
+
+       Purely additive: fields, validation, the server action, the CRM and the
+       database are all untouched, and with no parameters present the form
+       behaves exactly as before.
+
+       The eslint-disable below is deliberate. Syncing state from the URL once
+       after mount is exactly what an effect is for, and the alternatives are
+       worse here: a lazy initialiser reads `window` during render and would
+       produce a hydration mismatch on every prerendered page, and
+       useSearchParams() costs static rendering across the whole site. The
+       effect runs once, with an empty dependency array. */
+    useEffect(() => {
+        const p = new URLSearchParams(window.location.search);
+        const take = (k: string) => (p.get(k) ?? '').slice(0, 200);
+        const nextPickup = take('pickup');
+        const nextDropoff = take('dropoff');
+        const nextDatetime = take('datetime');
+        const nextPassengers = take('passengers');
+        if (!nextPickup && !nextDropoff && !nextDatetime && !nextPassengers) return;
+        /* eslint-disable react-hooks/set-state-in-effect */
+        if (nextPickup) setPickup(nextPickup);
+        if (nextDropoff) setDropoff(nextDropoff);
+        if (nextDatetime) setDatetime(nextDatetime);
+        if (nextPassengers) setPassengers(nextPassengers);
+        /* eslint-enable react-hooks/set-state-in-effect */
+    }, []);
 
     const [returnTrip, setReturnTrip] = useState(false);
     const [returnPickup, setReturnPickup] = useState('');
@@ -201,7 +241,7 @@ export default function BookingForm({ sourceName = 'Book Now Page' }: { sourceNa
                         </div>
                         <div className="space-y-1">
                             <label className="taxi-form-label">Number of Passengers</label>
-                            <select name="passengers" required className="taxi-form-input [&>option]:text-black">
+                            <select name="passengers" required value={passengers} onChange={(e) => setPassengers(e.target.value)} className="taxi-form-input [&>option]:text-black">
                                 <option value="">Select passengers</option>
                                 <option value="1">1 Passenger</option>
                                 <option value="2">2 Passengers</option>

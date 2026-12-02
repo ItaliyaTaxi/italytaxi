@@ -23,6 +23,10 @@ body {
   color: var(--foreground);
   font-family: var(--font-inter), sans-serif;
   overflow-x: hidden;
+  /* iOS Safari inflates text in landscape unless this is pinned, which was
+     breaking several layouts when an iPhone was rotated. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 h1,
@@ -495,12 +499,25 @@ h6 {
   border: 1px solid rgba(244, 196, 48, 0.2);
   background-color: rgba(255, 255, 255, 0.05);
   padding: 1rem 1.5rem;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  /* 16px, not 14px. Below 16px iOS Safari zooms the whole page the moment a
+     field is focused and never zooms back, which made the booking form look
+     broken on iPhone. Desktop drops back to 0.875rem in the query below. */
+  font-size: 1rem;
+  line-height: 1.4;
   width: 100%;
   color: white;
   transition: all 0.3s ease;
   border-radius: 0.75rem;
+  /* Safari applies its own inner shadow and rounding to form controls. */
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+@media (min-width: 768px) {
+  .taxi-form-input {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
 }
 
 .taxi-form-input:focus {

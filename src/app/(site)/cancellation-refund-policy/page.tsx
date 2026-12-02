@@ -65,7 +65,7 @@ export default function CancellationRefundPolicyPage() {
                   <p className="font-bold text-gold mb-2">Last Updated</p>
                   <p>10 October 2026</p>
                   <p className="mt-2 text-gray-400">Submit a request to</p>
-                  <a href="mailto:italytaxiservicee@gmail.com" className="text-gold hover:underline break-all">italytaxiservicee@gmail.com</a>
+                  <a href="mailto:info@italytaxiservice.com" className="text-gold hover:underline break-all">info@italytaxiservice.com</a>
                 </div>
               </div>
             </aside>
@@ -226,7 +226,7 @@ export default function CancellationRefundPolicyPage() {
                 <h2 className="text-2xl font-extrabold text-navy border-b border-gray-100 pb-3 mb-6">10. Submitting a Request</h2>
                 <p>Send cancellation and refund requests to us in writing, with your booking reference:</p>
                 <ul>
-                  <li><strong>Email:</strong> <a href="mailto:italytaxiservicee@gmail.com" className="text-gold font-semibold hover:underline">italytaxiservicee@gmail.com</a></li>
+                  <li><strong>Email:</strong> <a href="mailto:info@italytaxiservice.com" className="text-gold font-semibold hover:underline">info@italytaxiservice.com</a></li>
                   <li><strong>WhatsApp:</strong> the number shown on your booking confirmation</li>
                   <li><strong>Contact form:</strong> <Link href="/contact" className="text-gold font-semibold hover:underline">our contact page</Link></li>
                 </ul>
@@ -262,7 +262,7 @@ export default function CancellationRefundPolicyPage() {
                 <p>Send your request to us, not to the driver. Italy Taxi Service is the contracting party and handles cancellations and refunds regardless of how payment was made. Where nothing was prepaid there is no prepayment to return, so any applicable fee is confirmed with you and invoiced instead.</p>
 
                 <h3 className="text-lg font-bold text-navy mt-6 mb-2">How do I submit a cancellation or refund request?</h3>
-                <p>In writing, by email to italytaxiservicee@gmail.com, by WhatsApp to the number on your confirmation, or through our contact page — always with your booking reference. The timestamp of your written message determines which part of the schedule applies.</p>
+                <p>In writing, by email to info@italytaxiservice.com, by WhatsApp to the number on your confirmation, or through our contact page — always with your booking reference. The timestamp of your written message determines which part of the schedule applies.</p>
               </section>
 
               <p className="text-sm text-gray-500 border-t border-gray-100 pt-6">

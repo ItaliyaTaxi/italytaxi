@@ -15,7 +15,7 @@ const JsonLd = () => {
     },
     "contactPoint": {
       "@type": "ContactPoint",
-      "email": "italytaxiservicee@gmail.com",
+      "email": "booking@italytaxiservice.com",
       "contactType": "customer service",
       "areaServed": "IT",
       "availableLanguage": ["English", "Italian"]
@@ -51,7 +51,7 @@ const JsonLd = () => {
        either; the same rule as the removed aggregateRating below. */
     "description": "Private transfer enquiries for journeys between airports, cities and destinations across Italy, with NCC-licensed drivers.",
     "url": "https://www.italytaxiservice.com",
-    "email": "italytaxiservicee@gmail.com",
+    "email": "booking@italytaxiservice.com",
     "logo": "https://www.italytaxiservice.com/icon.svg",
     "image": "https://www.italytaxiservice.com/images/hero.webp",
     /* priceRange was removed. "€€€" is a price signal, and this business has

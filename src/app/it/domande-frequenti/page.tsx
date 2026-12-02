@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 const generalFaqs = [
-  { q: "Come prenoto un transfer in taxi privato in Italia?", a: "Prenota direttamente tramite il nostro modulo di prenotazione online, invia un'email a italytaxiservicee@gmail.com o scrivici su WhatsApp. Riceverai una conferma immediata con i dettagli del tuo autista, le informazioni sul veicolo e un prezzo fisso." },
+  { q: "Come prenoto un transfer in taxi privato in Italia?", a: "Prenota direttamente tramite il nostro modulo di prenotazione online, invia un'email a booking@italytaxiservice.com o scrivici su WhatsApp. Riceverai una conferma immediata con i dettagli del tuo autista, le informazioni sul veicolo e un prezzo fisso." },
   { q: "Il prezzo è a persona o per veicolo?", a: "Tutti i prezzi sono per veicolo, non a persona. Che tu prenoti una berlina per 1 persona o un minivan per 7, la tariffa resta lo stesso prezzo fisso concordato alla prenotazione — un ottimo affare per famiglie e gruppi." },
   { q: "Quando e come pago il mio transfer?", a: "Le opzioni di pagamento vengono confermate alla prenotazione. Accettiamo carte di credito e debito online, oppure pagamento in contanti o con carta al tuo autista al termine del viaggio. Non ci sono costi nascosti — ciò che hai pagato è ciò che devi." },
   { q: "Offrite il servizio di accoglienza in aeroporto?", a: "Sì. Per tutti i prelievi in aeroporto, il tuo autista attende all'interno della sala arrivi con un cartello con il tuo nome. Non dovrai cercare un taxi fuori — sarà il tuo autista a trovarti." },
