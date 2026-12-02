@@ -9,9 +9,9 @@ import BookingForm from '@/components/BookingForm';
 import FAQSection from '@/components/FAQSection';
 import { itHreflangFor } from '@/lib/i18n/page-registry';
 import {
-    Plane, PlaneLanding, Train, Bus, Car, ChevronRight, MessageCircle, MapPin,
+    Plane, PlaneLanding, ChevronRight, MessageCircle, MapPin,
     Clock, AlertCircle, Users, Baby, Dog, Receipt, ShieldCheck, Luggage,
-    Briefcase, Compass, ThumbsDown, ThumbsUp,
+    Briefcase, Compass, ThumbsUp,
 } from 'lucide-react';
 
 /**
@@ -265,25 +265,33 @@ const network: { region: string; blurb: string; airports: { code: string; name: 
       both directions, and our own blog is already cited in it. A commercial
       page that only argues one side cannot be the better answer. ───────── */
 
-const worthIt = [
-    { t: 'You are landing late at night or very early', b: 'Airport rail links and coaches stop. Rank taxis can thin out. A confirmed car for a 01:00 landing removes a real problem rather than an imagined one.' },
-    { t: 'There are four or more of you', b: 'One vehicle quoted as a whole is usually the point at which the comparison stops being close, because public transport is priced per person and a van is not.' },
-    { t: 'You have serious luggage', b: 'Cases, a pushchair, ski bags, golf clubs, a cello. Changing trains with them is the part people underestimate.' },
-    { t: 'Your destination is genuinely awkward', b: 'The Amalfi Coast, a hill town, a cruise port, a villa down an unmade road, or a hotel inside a ZTL. These are the journeys with no clean public answer.' },
+/* Owner decision, 2026-12-02: this page no longer compares private transfer
+   against trains, metros or coaches, and no longer tells a reader when NOT to
+   book. His reasoning, and it is sound for a commercial hub: we are a private
+   transfer company, the reader is here because they want a door-to-door ride,
+   and public transport drops you at a station rather than at your address.
+
+   Noted for the record: the supplied research shows Google's AI Overview
+   citing this site for exactly that kind of comparison content, so the change
+   trades some AI-citation surface for a cleaner commercial path. That was the
+   owner's call to make and he made it knowingly.
+
+   Nothing here became untrue — a comparison was removed, no claim was added. */
+
+const bookWhen = [
+    { t: 'You are travelling alone', b: 'A single traveller still gets the whole vehicle, a driver who knows the address, and a figure agreed before arrival. No queue at a rank, no working out ticket machines in a language you do not read, at the end of a long flight.' },
+    { t: 'You are landing late at night or very early', b: 'A confirmed car for an 01:00 landing is arranged around your flight rather than around a timetable. Tell us the landing time and we confirm whether we can cover it before you commit.' },
+    { t: 'There are four or more of you', b: 'Up to eight passengers travel together in one vehicle, quoted as a whole rather than per head. Beyond eight we arrange additional vehicles and quote the party together.' },
+    { t: 'You have serious luggage', b: 'Cases, a pushchair, ski bags, golf clubs. A car takes three bags, a van up to ten, and the luggage count decides the vehicle more often than the passenger count does.' },
+    { t: 'Your destination is awkward to reach', b: 'The Amalfi Coast, a hill town, a cruise port, a villa down an unmade road, or a hotel inside a ZTL. We check access for your exact address when the booking is confirmed.' },
+    { t: 'You are going straight to an address', b: 'A hotel, an apartment, a villa, an office or a port terminal. That is the whole point: the journey ends where you are going, not at the nearest station.' },
 ];
 
-const notWorthIt = [
-    { t: 'You are one or two people going into a major city', b: 'A direct airport train is usually faster and much cheaper. Rome\'s Leonardo Express, the Malpensa Express and Milan\'s M4 metro from Linate all do the job well.' },
-    { t: 'The official taxi has a fixed city fare', b: 'Rome Fiumicino and Ciampino both have municipal fixed fares into central Rome. For a short hop with light bags, joining the rank is simpler and you do not need to book.' },
-    { t: 'You want maximum flexibility on the day', b: 'If you have not decided when you are leaving or where you are going, a metered taxi or a train ticket bought on the spot suits you better than a pre-booked car.' },
-    { t: 'Your plans are likely to change', b: 'A booking has a cancellation schedule. If the trip is still fluid, wait until it is not.' },
-];
-
-const comparison = [
-    { icon: Train, mode: 'Airport train', good: 'Usually the fastest and cheapest way into a major city centre where a direct link exists.', limit: 'Takes you to one station, not your address, and stops running at night. Luggage and changes are on you.' },
-    { icon: Bus, mode: 'Shuttle bus or coach', good: 'The cheapest option on most routes, and it reaches some places the train does not.', limit: 'Slowest, traffic-dependent, fixed stops, and limited hold space when a flight lands full.' },
-    { icon: Car, mode: 'Official taxi', good: 'No booking needed, available at the rank, and some airports have a published fixed fare into the centre.', limit: 'Fixed fares usually cover a defined central zone only — outside it the meter runs. Queues build when several flights land together.' },
-    { icon: ShieldCheck, mode: 'Private transfer', good: 'Door to door, one vehicle for the party, the figure agreed before you travel, and the driver already tracking your flight.', limit: 'Has to be arranged in advance, and for one person travelling light into a well-connected city it is rarely the cheapest.' },
+const doorToDoor = [
+    { icon: MapPin, t: 'It ends at your address', b: 'Not at a terminus with your cases to move afterwards. You give us the full address when you book and the route is planned around what a vehicle can actually reach there.' },
+    { icon: PlaneLanding, t: 'It is timed to your landing', b: 'Your flight is tracked and the pickup moves with the actual landing rather than the schedule on your ticket, at no extra charge.' },
+    { icon: Users, t: 'The vehicle is yours alone', b: 'No other passengers, no other stops, no waiting for the vehicle to fill. The car or van is assigned to your party for that journey.' },
+    { icon: ShieldCheck, t: 'The figure is agreed first', b: 'Quoted in writing before you travel and fixed once you accept it, covering motorway tolls, road charges, fuel and parking.' },
 ];
 
 const travellers = [
@@ -311,7 +319,7 @@ const faqs = [
     },
     {
         q: 'Are private airport transfers in Italy worth it?',
-        a: 'Honestly, not always. They earn their place when you are landing late at night, travelling as a group of four or more, carrying serious luggage, or heading somewhere awkward like the Amalfi Coast, a hill town, a cruise port or a hotel inside a limited-traffic zone. For one or two people with light bags arriving in daylight in a well-connected city, a direct airport train or an official taxi is usually faster, cheaper or both. We would rather you booked the right thing than the expensive thing.',
+        a: 'They are when you want the journey to end at your address rather than at a station. That covers more trips than people expect: arriving alone after a long flight, landing late at night, travelling as a group of four or more, carrying serious luggage, or heading somewhere awkward like the Amalfi Coast, a hill town, a cruise port or a hotel inside a limited-traffic zone. The vehicle is yours alone, the time is set by your flight rather than a timetable, and the figure is agreed before you travel.',
     },
     {
         q: 'Does Italy use Uber, or taxis?',
@@ -398,9 +406,9 @@ export default function AirportTransfersPage() {
                             before you travel.
                         </p>
                         <p className="text-white/55 leading-relaxed mb-9 max-w-2xl">
-                            This page will also tell you when a transfer is the wrong choice. For one
-                            person with a cabin bag landing at Fiumicino in daylight, the train is
-                            usually better &mdash; and we would rather say so.
+                            One vehicle, your party alone, from the terminal to the address you are
+                            actually going to. Not to a station, not to a bus stop &mdash; to the
+                            door.
                         </p>
                         <div className="flex flex-wrap gap-4">
                             <Link
@@ -437,15 +445,15 @@ export default function AirportTransfersPage() {
                         our drivers hold.
                     </p>
                     <p className="text-gray-600 leading-relaxed mb-5">
-                        The practical difference from a rank taxi is that everything is settled
-                        beforehand: the vehicle size for your passengers and luggage, the figure
-                        you will pay, the destination address, and a driver who already has your
-                        flight number and is tracking it. The practical difference from a train or
-                        coach is that it goes to your door rather than to a station.
+                        Everything is settled before you land: the vehicle sized for your
+                        passengers and luggage, the figure you will pay, the destination address,
+                        and a driver who already has your flight number and is tracking it. You
+                        walk out of arrivals and the journey is already arranged.
                     </p>
                     <p className="text-gray-600 leading-relaxed">
-                        Whether that is worth paying for depends entirely on your trip, which is
-                        the next section.
+                        And it finishes where you are actually going &mdash; a hotel, an apartment,
+                        a villa or a port terminal &mdash; rather than at the nearest station with
+                        your cases still to move.
                     </p>
                 </div>
             </section>
@@ -458,44 +466,22 @@ export default function AirportTransfersPage() {
                             Before you book anything
                         </p>
                         <h2 className="text-white font-montserrat text-3xl md:text-4xl font-semibold leading-tight mb-5">
-                            When a private transfer is worth it &mdash; and when it is not
+                            When travellers book a private transfer
                         </h2>
                         <p className="text-white/60 leading-relaxed">
-                            We sell one of the options on this page. That is not a reason to pretend
-                            it suits every trip, and the honest answer is that often it does not.
+                            Every one of these comes down to the same thing: the journey needs to
+                            end at an address, at a time set by your flight rather than a timetable.
                         </p>
                     </div>
 
-                    <div className="grid lg:grid-cols-2 gap-6">
-                        <div className="bg-emerald-500/[0.07] border border-emerald-400/25 rounded-2xl p-8">
-                            <div className="flex items-center gap-2.5 mb-6">
-                                <ThumbsUp className="w-5 h-5 text-emerald-300" />
-                                <h3 className="text-white font-bold text-lg">Book one when&hellip;</h3>
+                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                        {bookWhen.map((x) => (
+                            <div key={x.t} className="bg-white/[0.04] border border-white/10 rounded-2xl p-7">
+                                <ThumbsUp className="w-5 h-5 text-gold mb-4" />
+                                <p className="text-white font-semibold mb-2.5">{x.t}</p>
+                                <p className="text-white/55 text-[0.93rem] leading-relaxed">{x.b}</p>
                             </div>
-                            <ul className="space-y-5">
-                                {worthIt.map((x) => (
-                                    <li key={x.t}>
-                                        <p className="text-white font-semibold mb-1.5">{x.t}</p>
-                                        <p className="text-white/55 text-[0.93rem] leading-relaxed">{x.b}</p>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-
-                        <div className="bg-white/[0.04] border border-white/10 rounded-2xl p-8">
-                            <div className="flex items-center gap-2.5 mb-6">
-                                <ThumbsDown className="w-5 h-5 text-amber-300" />
-                                <h3 className="text-white font-bold text-lg">Take the train or a taxi when&hellip;</h3>
-                            </div>
-                            <ul className="space-y-5">
-                                {notWorthIt.map((x) => (
-                                    <li key={x.t}>
-                                        <p className="text-white font-semibold mb-1.5">{x.t}</p>
-                                        <p className="text-white/55 text-[0.93rem] leading-relaxed">{x.b}</p>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
+                        ))}
                     </div>
                 </div>
             </section>
@@ -560,33 +546,28 @@ export default function AirportTransfersPage() {
                 <div className="max-w-7xl mx-auto px-5">
                     <div className="max-w-3xl mb-14">
                         <p className="text-gold text-xs font-bold uppercase tracking-[0.35em] mb-4">
-                            Four ways out of an Italian airport
+                            Door to door
                         </p>
                         <h2 className="text-navy font-montserrat text-3xl md:text-4xl font-semibold leading-tight mb-5">
-                            What each one is genuinely good at
+                            What a private transfer actually gives you
                         </h2>
                         <p className="text-gray-600 leading-relaxed">
-                            No fares here. Public transport fares belong to their operators and change;
-                            ours are quoted per journey. What does not change is what each option is
-                            structurally good and bad at.
+                            Four things, and they are the four that decide how the first hour of a
+                            trip goes.
                         </p>
                     </div>
                     <div className="grid md:grid-cols-2 gap-5">
-                        {comparison.map((c) => {
+                        {doorToDoor.map((c) => {
                             const Icon = c.icon;
                             return (
-                                <div key={c.mode} className="bg-[#F8F9FB] rounded-xl p-7 border border-gray-100">
+                                <div key={c.t} className="bg-[#F8F9FB] rounded-xl p-7 border border-gray-100">
                                     <div className="flex items-center gap-3 mb-5">
                                         <div className="w-10 h-10 rounded-lg bg-gold/10 flex items-center justify-center shrink-0">
                                             <Icon className="w-5 h-5 text-gold" />
                                         </div>
-                                        <h3 className="text-navy font-bold text-lg">{c.mode}</h3>
+                                        <h3 className="text-navy font-bold text-lg">{c.t}</h3>
                                     </div>
-                                    <p className="text-gray-600 text-[0.93rem] leading-relaxed mb-4">{c.good}</p>
-                                    <div className="flex gap-2.5 pt-4 border-t border-gray-200/70">
-                                        <AlertCircle className="w-4 h-4 text-gray-400 shrink-0 mt-0.5" />
-                                        <p className="text-gray-500 text-[0.88rem] leading-relaxed">{c.limit}</p>
-                                    </div>
+                                    <p className="text-gray-600 text-[0.93rem] leading-relaxed">{c.b}</p>
                                 </div>
                             );
                         })}
