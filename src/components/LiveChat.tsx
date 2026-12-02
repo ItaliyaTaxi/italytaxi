@@ -32,10 +32,27 @@ import {
  * Polling, not websockets: see the comment in app/actions/chat.ts. Polling
  * only runs while the panel is open, and backs off when the tab is hidden.
  *
- * Positioned bottom-LEFT. The bottom-right corner already belongs to
- * FloatingContact, which carries the Trustpilot mark as well as WhatsApp;
- * that column must not move.
+ * Positioned bottom-RIGHT, in the slot the WhatsApp button used to occupy —
+ * the owner replaced WhatsApp with live chat. The Trustpilot mark sits
+ * directly above it (FloatingContact, bottom-24/md:bottom-28); the two are
+ * spaced so they never overlap, so changing one means checking the other.
+ * While the panel is open it is z-[95], above Trustpilot, so the button does
+ * not punch through the chat window.
  */
+
+/**
+ * Any component anywhere can open the chat by calling this. Implemented as a
+ * window event rather than shared state or prop drilling, because the things
+ * that want to open the chat (the hero booking card, footer links, a CTA in
+ * page copy) live all over the tree and have no relationship to this widget.
+ */
+export const OPEN_CHAT_EVENT = 'itx:open-chat';
+
+export function openLiveChat() {
+    if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent(OPEN_CHAT_EVENT));
+    }
+}
 
 const LS_ID = 'itx_chat_id';
 const LS_TOKEN = 'itx_chat_token';
@@ -101,6 +118,13 @@ export default function LiveChat() {
         scrollDown();
     }, [scrollDown]);
 
+    /* Let anything on the page open the chat (see openLiveChat above). */
+    useEffect(() => {
+        const handler = () => setOpen(true);
+        window.addEventListener(OPEN_CHAT_EVENT, handler);
+        return () => window.removeEventListener(OPEN_CHAT_EVENT, handler);
+    }, []);
+
     /* Load history when the panel opens. */
     useEffect(() => {
         if (!open) return;
@@ -155,11 +179,11 @@ export default function LiveChat() {
                 type="button"
                 onClick={() => setOpen((v) => !v)}
                 aria-label={open ? 'Close chat' : 'Chat with us'}
-                className="fixed bottom-5 left-5 md:bottom-8 md:left-8 z-[70] w-14 h-14 rounded-full bg-gold text-navy shadow-2xl shadow-black/30 flex items-center justify-center hover:brightness-95 active:scale-95 transition"
+                className="fixed bottom-5 right-5 md:bottom-8 md:right-8 z-[85] w-14 h-14 rounded-full bg-gold text-navy shadow-2xl shadow-black/30 flex items-center justify-center hover:brightness-95 active:scale-95 transition"
             >
                 {open ? <X className="w-6 h-6" /> : <MessageCircle className="w-6 h-6" />}
                 {!open && unread > 0 && (
-                    <span className="absolute -top-1 -left-1 w-5 h-5 rounded-full bg-red-500 text-white text-[0.65rem] font-bold flex items-center justify-center">
+                    <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-red-500 text-white text-[0.65rem] font-bold flex items-center justify-center">
                         {unread}
                     </span>
                 )}
@@ -167,9 +191,9 @@ export default function LiveChat() {
 
             {/* Panel */}
             {open && (
-                <div className="fixed z-[70] bg-white shadow-2xl shadow-black/40 flex flex-col
+                <div className="fixed z-[95] bg-white shadow-2xl shadow-black/40 flex flex-col
                                 inset-x-0 bottom-0 top-auto h-[85svh] rounded-t-2xl
-                                sm:inset-auto sm:bottom-28 sm:left-5 md:left-8 sm:w-[23rem] sm:h-[32rem] sm:rounded-2xl">
+                                sm:inset-auto sm:bottom-28 sm:right-5 md:right-8 sm:w-[23rem] sm:h-[32rem] sm:rounded-2xl">
                     <div className="bg-navy px-4 py-3 rounded-t-2xl flex items-start justify-between gap-3 shrink-0">
                         <div>
                             <p className="text-white font-semibold text-[0.95rem] leading-tight">Italy Taxi Service</p>

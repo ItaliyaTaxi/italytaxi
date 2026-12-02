@@ -8,16 +8,6 @@ import TaxiButton from './TaxiButton';
 import { useLanguage } from '@/context/LanguageContext';
 import { getItalianPath, getEnglishPath } from '@/lib/i18n/page-registry';
 
-const WHATSAPP_NUMBER = "923148932631";
-
-function WhatsAppIcon({ className = "" }: { className?: string }) {
-    return (
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={className}>
-            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.316 1.592 5.448 0 9.886-4.438 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.718-.975v-.006zm9.766-7.392c.272.136.433.226.482.308.049.082.049.474-.15.939-.199.464-1.14 1.153-1.585 1.185-.444.032-.904.14-2.731-.606-1.826-.747-3.03-2.634-3.121-2.755-.09-.121-.767-.983-.767-1.902 0-.919.467-1.37.633-1.564.167-.193.367-.242.489-.242.122 0 .245.001.35.006.115.005.27.022.415.361.16.376.545 1.326.592 1.422.047.096.078.208.016.333-.061.125-.092.203-.184.308-.092.105-.193.234-.275.314-.092.09-.188.19-.081.372.108.182.479.791 1.028 1.282.706.626 1.302.821 1.489.912.187.091.295.076.403-.046.108-.121.463-.54.586-.725.123-.186.246-.155.415-.093.169.062 1.08.51 1.265.602z" />
-        </svg>
-    );
-}
-
 export default function Navbar() {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -185,16 +175,9 @@ export default function Navbar() {
                                     IT
                                 </button>
                             </div>
-                            {/* WhatsApp Icon Link */}
-                            <a
-                                href={`https://wa.me/${WHATSAPP_NUMBER}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="Contact on WhatsApp"
-                                className="bg-[#25D366] text-white p-2 rounded-full hover:scale-110 active:scale-95 transition-all shadow-lg"
-                            >
-                                <WhatsAppIcon className="w-4 h-4" />
-                            </a>
+                            {/* WhatsApp removed 2026-12-02: replaced sitewide by the
+                                live chat launcher, which is the floating button in
+                                the bottom-right corner on every page. */}
                             <TaxiButton href="/book-now">
                                 {t.nav.getQuote}
                             </TaxiButton>
@@ -232,7 +215,7 @@ export default function Navbar() {
                             </div>
                         </div>
 
-                        {/* MOBILE ONLY: Right — Get Quote only (WhatsApp is the fixed floating button) */}
+                        {/* MOBILE ONLY: Right — Get Quote only (live chat is the fixed floating button) */}
                         <div className="lg:hidden order-3 shrink-0 animate-slide-left [animation-delay:0.4s]">
                             <TaxiButton href="/book-now" className="taxi-button--compact">
                                 {t.nav.getQuoteShort}

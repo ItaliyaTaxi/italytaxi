@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { MapPin, CalendarClock, Users, ArrowRight, ShieldCheck } from 'lucide-react';
+import { MapPin, CalendarClock, Users, ArrowRight, ShieldCheck, MessageCircle } from 'lucide-react';
+import { openLiveChat } from './LiveChat';
 
 /**
  * HeroBookingForm — step one of a two-step booking flow, in the hero.
@@ -71,6 +72,21 @@ export default function HeroBookingForm() {
                 </p>
                 <p className="text-white/55 text-[0.75rem] mt-0.5">
                     Takes under a minute &mdash; no payment now
+                </p>
+                {/* Two ways through, stated up front. Some visitors will fill a
+                    form; others want to talk to someone. Offering both here,
+                    rather than making them hunt for the chat bubble, is the
+                    point. */}
+                <p className="text-white/70 text-[0.75rem] mt-2 leading-snug">
+                    Fill in the form to get your quote by email, or{' '}
+                    <button
+                        type="button"
+                        onClick={openLiveChat}
+                        className="inline-flex items-center gap-1 text-gold font-semibold underline underline-offset-2 hover:brightness-110 transition"
+                    >
+                        <MessageCircle className="w-3 h-3" />
+                        use live chat
+                    </button>
                 </p>
             </div>
 

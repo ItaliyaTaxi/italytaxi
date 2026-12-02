@@ -2,8 +2,9 @@
 "use client";
 
 import Link from 'next/link';
+import { openLiveChat } from './LiveChat';
 import Image from 'next/image';
-import { Mail, Instagram, Facebook, Phone } from 'lucide-react';
+import { Mail, Instagram, Facebook, MessageCircle } from 'lucide-react';
 import TaxiButton from './TaxiButton';
 import { useLanguage } from '@/context/LanguageContext';
 import { getItalianPath } from '@/lib/i18n/page-registry';
@@ -39,9 +40,12 @@ export default function Footer() {
                             verified. Restore a line here only once a genuine
                             business address is confirmed. */}
                         <ul className="space-y-4 text-xs mb-8">
+                            {/* WhatsApp replaced by live chat, 2026-12-02. The
+                                launcher is the floating button bottom-right on
+                                every page; this opens the same widget. */}
                             <li className="flex items-center gap-3">
-                                <Phone className="w-4 h-4 text-gold shrink-0" />
-                                <a href="https://wa.me/923148932631" target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">WhatsApp Chat</a>
+                                <MessageCircle className="w-4 h-4 text-gold shrink-0" />
+                                <button type="button" onClick={openLiveChat} className="hover:text-gold transition-colors text-left">Live chat</button>
                             </li>
                             <li className="flex items-center gap-3">
                                 <Mail className="w-4 h-4 text-gold shrink-0" />
