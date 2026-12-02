@@ -90,11 +90,19 @@ export default function Hero() {
                             </span>
                         </h1>
 
-                        <div className="mb-7 space-y-1.5">
-                            <p className="text-sm sm:text-lg md:text-xl text-gray-200 font-light tracking-wide uppercase animate-slide-left [animation-delay:0.6s]">
+                        {/* Service range, directly under the H1: one scannable
+                            line that says we are not only an airport service.
+                            The bullets are plain text rather than a list so it
+                            wraps naturally on a narrow screen. */}
+                        <p className="text-[0.8rem] sm:text-sm md:text-base text-gold/90 font-medium tracking-wide mb-4 animate-slide-left [animation-delay:0.5s]">
+                            {t.hero.services}
+                        </p>
+
+                        <div className="mb-7 space-y-1.5 max-w-xl">
+                            <p className="text-sm sm:text-base md:text-lg text-gray-200 font-light animate-slide-left [animation-delay:0.6s]">
                                 {t.hero.tagline1}
                             </p>
-                            <p className="text-[0.85rem] sm:text-base md:text-lg text-gray-300 font-light italic animate-slide-left [animation-delay:0.8s]">
+                            <p className="text-[0.85rem] sm:text-[0.95rem] md:text-base text-gray-300 font-light animate-slide-left [animation-delay:0.8s]">
                                 {t.hero.tagline2}
                             </p>
                         </div>

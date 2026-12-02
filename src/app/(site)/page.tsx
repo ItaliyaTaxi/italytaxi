@@ -40,14 +40,14 @@ export const metadata: Metadata = {
      "Fixed" is deliberately gone from the description — the owner publishes
      starting rates as "from" figures and has asked that they never be called
      fixed. "English-speaking" is in, confirmed by the owner on 2026-12-01. */
-  title: "Italy Taxi Service | Private Airport & City Transfers",
+  title: "Italy Taxi Service – Airports, Cities, Hotels & More",
   description: "Private transfers across Italy: airport, hotel, city-to-city and cross-border journeys. NCC-licensed English-speaking drivers, price agreed upfront.",
   alternates: {
     canonical: "/",
     languages: itHreflangFor('/'),
   },
   openGraph: {
-    title: "Italy Taxi Service | Private Airport & City Transfers",
+    title: "Italy Taxi Service – Airports, Cities, Hotels & More",
     description: "Private transfers across Italy — airport, hotel, city-to-city and cross-border. NCC-licensed English-speaking drivers, meet & greet, price agreed upfront.",
     url: "https://www.italytaxiservice.com",
     images: [{ url: '/images/hero.webp', width: 1200, height: 630, alt: 'Italy Taxi Service' }],

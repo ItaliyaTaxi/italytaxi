@@ -23,10 +23,14 @@ export const translations = {
             bookNow: 'Book Now',
         },
         hero: {
-            line1: 'Experience the Finest',
-            line2: 'Italian Taxi Service',
-            tagline1: 'Private taxis and airport transfers across Italy,',
-            tagline2: 'with a fixed quote before you travel and your driver waiting in arrivals.',
+            line1: 'Private Transfers',
+            line2: 'Across Italy & Beyond',
+            // The service range, as a scannable line under the H1. This is
+            // what tells a visitor in one glance that we are not only an
+            // airport service.
+            services: 'Airport • Hotel • City-to-City • Cross-Border • Cruise Port • Day Trips',
+            tagline1: 'Discover convenient private transfer options across Italy and beyond.',
+            tagline2: 'From airport pickups and hotel transfers to intercity journeys, international routes, cruise port transfers and private day trips.',
             cta: 'RESERVE YOUR RIDE',
         },
         whyChooseUs: {
@@ -182,10 +186,13 @@ export const translations = {
             bookNow: 'Prenota Ora',
         },
         hero: {
-            line1: 'Scopri il Meglio del',
-            line2: 'Servizio Taxi Italiano',
-            tagline1: 'Viaggi affidabili, ridefiniti.',
-            tagline2: 'Autisti professionisti, flotta affidabile.',
+            line1: 'Transfer Privati',
+            line2: 'In Italia e Oltre',
+            // Mirrors the English services line. Worth a native check before
+            // it is treated as final.
+            services: 'Aeroporti • Hotel • Città • Transfrontalieri • Porti • Escursioni',
+            tagline1: 'Transfer privati in tutta Italia e oltre confine.',
+            tagline2: 'Dai trasferimenti aeroportuali agli hotel, ai viaggi tra città, alle tratte internazionali, ai porti crociere e alle escursioni private.',
             cta: 'PRENOTA IL TUO VIAGGIO',
         },
         whyChooseUs: {
