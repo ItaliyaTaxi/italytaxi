@@ -27,7 +27,7 @@ export default function FloatingContact() {
     return (
         <div
             suppressHydrationWarning
-            className="fixed bottom-24 right-5 md:bottom-28 md:right-8 z-[80] flex flex-col items-end gap-3"
+            className="itx-trustpilot fixed bottom-24 right-5 md:bottom-28 md:right-8 z-[80] flex flex-col items-end gap-3"
         >
             <a
                 href={TRUSTPILOT_LINK}

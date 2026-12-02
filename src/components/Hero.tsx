@@ -42,7 +42,7 @@ export default function Hero() {
     return (
         <section
             suppressHydrationWarning
-            className="relative min-h-screen min-h-[100svh] w-full flex items-center overflow-hidden font-inter pt-28 pb-16 md:pt-32 md:pb-20"
+            className="relative min-h-screen min-h-[100svh] w-full flex items-center overflow-hidden font-inter pt-32 pb-16 md:pt-36 md:pb-20"
         >
             {/* ── Hero background ────────────────────────────────────────────────
                 Using Next.js <Image alt="Taxi service vehicle in Italy" fill priority> instead of CSS background-image so that:
@@ -127,7 +127,11 @@ export default function Hero() {
                     </div>
 
                     {/* ── Right: step one of the booking flow ─────────── */}
-                    <div className="w-full lg:justify-self-end animate-slide-left [animation-delay:0.3s]">
+                    {/* lg:mt-10 — the navbar is fixed and spans the full width, so on
+                        large screens its links land directly on the card header.
+                        A small offset clears them without pushing the card down
+                        the page. */}
+                    <div className="w-full lg:mt-10 lg:justify-self-end animate-slide-left [animation-delay:0.3s]">
                         <HeroBookingForm />
                     </div>
                 </div>

@@ -26,10 +26,19 @@ export default function StickyBookNow() {
         };
     }, []);
 
+    /* Tell the floating buttons we are on screen so they can lift clear of
+       this bar — see the rules in globals.css. Cleared on unmount so a route
+       change cannot strand the offset. */
+    useEffect(() => {
+        if (isVisible) document.body.dataset.stickyCta = '1';
+        else delete document.body.dataset.stickyCta;
+        return () => { delete document.body.dataset.stickyCta; };
+    }, [isVisible]);
+
     if (!isVisible) return null;
 
     return (
-        <div className="fixed bottom-0 left-0 right-0 z-[100] p-4 lg:hidden animate-slide-up">
+        <div className="itx-sticky-cta fixed bottom-0 left-0 right-0 z-[100] p-4 lg:hidden animate-slide-up">
             <TaxiButton
                 href="/book-now"
                 className="w-full"

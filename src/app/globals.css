@@ -884,3 +884,30 @@ nav {
 body { top: 0 !important; position: static !important; }
 /* Remove Google's translated-text highlight so the design stays clean */
 .goog-text-highlight { background: none !important; box-shadow: none !important; }
+
+
+/* ── Floating stack vs the sticky mobile CTA ────────────────────────────────
+   StickyBookNow is a full-width bar pinned to bottom-0 on mobile once the page
+   is scrolled. It is roughly 84px tall, which completely covers the live chat
+   launcher sitting at bottom-5 (20-76px). Rather than have the two components
+   guess at each other's geometry, StickyBookNow sets data-sticky-cta on <body>
+   while it is on screen and the floating buttons lift out of its way here.
+
+   Only mobile matters: the sticky bar is lg:hidden and only ever becomes
+   visible below 1024px, but the media query makes that explicit rather than
+   relying on the attribute never being set on desktop.
+
+   LiveChat sets data-chat-open while its panel is open. On mobile the panel is
+   a bottom sheet, so the sticky CTA would otherwise sit on top of the message
+   box — it is hidden for as long as the chat is open. */
+@media (max-width: 1023px) {
+  body[data-sticky-cta="1"] .itx-chat-launcher {
+    bottom: 6.75rem;
+  }
+  body[data-sticky-cta="1"] .itx-trustpilot {
+    bottom: 11.5rem;
+  }
+  body[data-chat-open="1"] .itx-sticky-cta {
+    display: none;
+  }
+}

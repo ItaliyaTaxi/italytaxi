@@ -120,6 +120,14 @@ export default function LiveChat() {
         scrollDown();
     }, [scrollDown]);
 
+    /* While the panel is open, hide the sticky mobile CTA: on mobile the panel
+       is a bottom sheet and that bar would sit on top of the message box. */
+    useEffect(() => {
+        if (open) document.body.dataset.chatOpen = '1';
+        else delete document.body.dataset.chatOpen;
+        return () => { delete document.body.dataset.chatOpen; };
+    }, [open]);
+
     /* Let anything on the page open the chat (see openLiveChat above). */
     useEffect(() => {
         const handler = () => setOpen(true);
@@ -197,7 +205,7 @@ export default function LiveChat() {
                 type="button"
                 onClick={() => setOpen((v) => !v)}
                 aria-label={open ? 'Close chat' : 'Chat with us'}
-                className="fixed bottom-5 right-5 md:bottom-8 md:right-8 z-[85] w-14 h-14 rounded-full bg-gold text-navy shadow-2xl shadow-black/30 flex items-center justify-center hover:brightness-95 active:scale-95 transition"
+                className="itx-chat-launcher fixed bottom-5 right-5 md:bottom-8 md:right-8 z-[85] w-14 h-14 rounded-full bg-gold text-navy shadow-2xl shadow-black/30 flex items-center justify-center hover:brightness-95 active:scale-95 transition"
             >
                 {open ? <X className="w-6 h-6" /> : <MessageCircle className="w-6 h-6" />}
                 {!open && unread > 0 && (
