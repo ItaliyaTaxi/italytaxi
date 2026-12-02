@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from 'react';
-import { MessageCircle, Mail, X, ChevronRight } from 'lucide-react';
+import { Mail, X, ChevronRight } from 'lucide-react';
 
 const WA_LINK = "https://wa.me/923148932631?text=Hello%2C%20I%20would%20like%20to%20inquire%20about%20a%20transfer%20service.";
 
@@ -33,8 +33,13 @@ export default function FloatingContact() {
 
     const toggle = () => setView(v => v === 'closed' ? 'main' : 'closed');
 
+    /* Positioned bottom-LEFT while the live chat launcher occupies the
+       bottom-right. Both were bottom-right and overlapped, and the chat panel
+       itself opens over that corner. Temporary: once the owner confirms the
+       chat works end to end, WhatsApp comes out of the site entirely and this
+       component goes with it. */
     return (
-        <div ref={ref} suppressHydrationWarning className="fixed bottom-24 right-5 z-[90] flex flex-col items-end gap-3 lg:bottom-8 md:right-8">
+        <div ref={ref} suppressHydrationWarning className="fixed bottom-5 left-5 z-[90] flex flex-col items-start gap-3 md:bottom-8 md:left-8">
 
             {/* ── EMAIL SUB-MENU ─────────────────────────────────── */}
             {view === 'email' && (

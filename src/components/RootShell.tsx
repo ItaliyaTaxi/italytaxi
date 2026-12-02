@@ -1,5 +1,6 @@
 import Script from "next/script";
 import FloatingContact from "@/components/FloatingContact";
+import LiveChat from "@/components/LiveChat";
 import LanguageModal from "@/components/LanguageModal";
 import GoogleTranslate from "@/components/GoogleTranslate";
 import StickyBookNow from "@/components/StickyBookNow";
@@ -49,6 +50,12 @@ export default function RootShell({ children }: { children: React.ReactNode }) {
 
       <LanguageProvider>
         {children}
+        {/* Live chat. FloatingContact (WhatsApp) stays until the owner
+            confirms the chat is working end to end — pulling the only
+            instant channel before its replacement is proven would leave a
+            gap. Both launchers are bottom-right, so FloatingContact is
+            offset upward while they coexist. */}
+        <LiveChat />
         <FloatingContact />
         <StickyBookNow />
         <LanguageModal />
