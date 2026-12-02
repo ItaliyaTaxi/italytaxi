@@ -299,6 +299,23 @@ export async function listConversations() {
     return data ?? [];
 }
 
+/**
+ * Just the number of conversations waiting on a reply.
+ *
+ * Exists so the CRM dashboard can show the Live Chat badge without mounting
+ * the whole inbox: ChatPanel only mounts when its tab is open, so a badge fed
+ * from it would read zero until you clicked the tab — which is precisely when
+ * you no longer need telling.
+ */
+export async function countWaitingChats() {
+    const db = getServiceSupabase();
+    const { count } = await db
+        .from('chat_conversations')
+        .select('id', { count: 'exact', head: true })
+        .eq('awaiting_admin', true);
+    return count ?? 0;
+}
+
 /** Full transcript for the CRM. */
 export async function getTranscript(id: string) {
     const db = getServiceSupabase();

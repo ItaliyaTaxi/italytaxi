@@ -7,6 +7,8 @@ import Link from 'next/link';
 import { deleteBookingAction, deleteContactAction, confirmBookingAction, sendClientEmailAction } from '@/app/actions/crm';
 import InvoicesPanel, { InvoicePrefill } from '@/components/crm/InvoicesPanel';
 import DriversPanel from '@/components/crm/DriversPanel';
+import ChatPanel from '@/components/crm/ChatPanel';
+import { countWaitingChats } from '@/app/actions/chat';
 import DispatchDriversModal from '@/components/crm/DispatchDriversModal';
 import AddLeadModal from '@/components/crm/AddLeadModal';
 import EditLeadModal from '@/components/crm/EditLeadModal';
@@ -100,7 +102,25 @@ function getSourceBadge(source: string | null | undefined) {
 export default function CRMPage() {
     const [bookings, setBookings] = useState<any[]>([]);
     const [contacts, setContacts] = useState<any[]>([]);
-    const [activeTab, setActiveTab] = useState<'bookings' | 'contacts' | 'invoices' | 'drivers'>('bookings');
+    const [activeTab, setActiveTab] = useState<'bookings' | 'contacts' | 'invoices' | 'drivers' | 'chat'>('bookings');
+    // Badge count for the Live Chat tab, reported up by ChatPanel so the
+    // dashboard does not duplicate its polling.
+    const [chatWaiting, setChatWaiting] = useState(0);
+
+    /* Poll the waiting-chat count regardless of which tab is open, so the
+       Live Chat badge is informative rather than decorative. Cheap: a COUNT
+       with head:true returns no rows. */
+    useEffect(() => {
+        let alive = true;
+        const tick = async () => {
+            if (document.visibilityState !== 'visible') return;
+            const n = await countWaitingChats();
+            if (alive) setChatWaiting(n);
+        };
+        void tick();
+        const t = setInterval(tick, 20000);
+        return () => { alive = false; clearInterval(t); };
+    }, []);
     const [statusFilter, setStatusFilter] = useState<'all' | 'pending' | 'confirmed' | 'completed' | 'cancelled'>('all');
     const [sourceFilter, setSourceFilter] = useState<string>('all');
     const [siteFilter, setSiteFilter] = useState<string>('all');
@@ -851,6 +871,18 @@ export default function CRMPage() {
                         <div className={`w-2 h-2 rounded-full ${activeTab === 'drivers' ? 'bg-gold animate-pulse' : 'bg-gray-600'}`}></div>
                         <span className="font-bold text-sm tracking-wider uppercase">Drivers &amp; Dispatch</span>
                     </button>
+                    <button
+                        onClick={() => setActiveTab('chat')}
+                        className={`w-full flex items-center gap-4 px-4 py-4 rounded-2xl text-left transition-all ${activeTab === 'chat' ? 'bg-gold/10 text-gold border border-gold/20 shadow-lg shadow-gold/5' : 'text-gray-400 hover:bg-white/5 border border-transparent'}`}
+                    >
+                        <div className={`w-2 h-2 rounded-full ${activeTab === 'chat' ? 'bg-gold animate-pulse' : chatWaiting > 0 ? 'bg-red-500 animate-pulse' : 'bg-gray-600'}`}></div>
+                        <span className="font-bold text-sm tracking-wider uppercase flex-1">Live Chat</span>
+                        {chatWaiting > 0 && (
+                            <span className="shrink-0 min-w-5 h-5 px-1.5 rounded-full bg-red-500 text-white text-[0.65rem] font-bold flex items-center justify-center">
+                                {chatWaiting}
+                            </span>
+                        )}
+                    </button>
                 </nav>
 
                 <div className="p-8 border-t border-white/5">
@@ -1004,6 +1036,8 @@ export default function CRMPage() {
                         <InvoicesPanel prefill={invoicePrefill} onConsumePrefill={() => setInvoicePrefill(null)} />
                     ) : activeTab === 'drivers' ? (
                         <DriversPanel />
+                    ) : activeTab === 'chat' ? (
+                        <ChatPanel onUnreadChange={setChatWaiting} />
                     ) : (
                     /* Table Section */
                     <div className="bg-white rounded-[1.75rem] shadow-xl shadow-navy/10 border border-gray-100 overflow-hidden w-full">
