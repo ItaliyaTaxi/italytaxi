@@ -42,7 +42,7 @@ export default function Hero() {
     return (
         <section
             suppressHydrationWarning
-            className="relative min-h-screen min-h-[100svh] w-full flex items-center overflow-hidden font-inter pt-32 pb-16 md:pt-36 md:pb-20"
+            className="relative min-h-screen min-h-[100svh] w-full flex items-center overflow-hidden font-inter pt-36 pb-16 sm:pt-40 md:pt-48 md:pb-20"
         >
             {/* ── Hero background ────────────────────────────────────────────────
                 Using Next.js <Image alt="Taxi service vehicle in Italy" fill priority> instead of CSS background-image so that:

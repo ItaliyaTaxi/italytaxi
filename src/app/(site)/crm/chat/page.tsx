@@ -36,7 +36,7 @@ export default function CrmChatPage() {
     if (!authed) return null;
 
     return (
-        <div className="min-h-screen bg-[#F7F8FA] pt-28 pb-10 px-4">
+        <div className="min-h-screen bg-[#F7F8FA] pt-36 md:pt-48 pb-10 px-4">
             <div className="max-w-6xl mx-auto">
                 <h1 className="text-2xl font-bold text-navy mb-5">Live chat</h1>
                 <ChatPanel />

@@ -49,6 +49,19 @@ import {
  */
 export const OPEN_CHAT_EVENT = 'itx:open-chat';
 
+/**
+ * Fired on `window` whenever the panel opens or closes; `detail.open` is the
+ * new state. The sticky mobile "Book now" bar listens for it and unmounts
+ * itself while the chat is open.
+ *
+ * There is a CSS rule in globals.css that does the same thing via a
+ * data-attribute on <body>, and it is still there as a backstop — but a
+ * stylesheet rule has to win a cascade in whatever browser the visitor is
+ * using, and on iOS Safari the bar was still landing on top of the chat's
+ * message box. Unmounting the component is not something CSS can override.
+ */
+export const CHAT_STATE_EVENT = 'itx:chat-state';
+
 export function openLiveChat() {
     if (typeof window !== 'undefined') {
         window.dispatchEvent(new CustomEvent(OPEN_CHAT_EVENT));
@@ -125,7 +138,11 @@ export default function LiveChat() {
     useEffect(() => {
         if (open) document.body.dataset.chatOpen = '1';
         else delete document.body.dataset.chatOpen;
-        return () => { delete document.body.dataset.chatOpen; };
+        window.dispatchEvent(new CustomEvent(CHAT_STATE_EVENT, { detail: { open } }));
+        return () => {
+            delete document.body.dataset.chatOpen;
+            window.dispatchEvent(new CustomEvent(CHAT_STATE_EVENT, { detail: { open: false } }));
+        };
     }, [open]);
 
     /* Let anything on the page open the chat (see openLiveChat above). */

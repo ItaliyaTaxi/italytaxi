@@ -907,7 +907,13 @@ body { top: 0 !important; position: static !important; }
   body[data-sticky-cta="1"] .itx-trustpilot {
     bottom: 11.5rem;
   }
-  body[data-chat-open="1"] .itx-sticky-cta {
-    display: none;
-  }
+}
+
+/* The chat panel hides the sticky bar at every width, not only on mobile:
+   nothing should ever be allowed to sit on the chat's message box. The
+   component also unmounts itself (see StickyBookNow.tsx) — this rule is the
+   backstop for the frame between the panel opening and React re-rendering,
+   and !important so no utility class can win. */
+body[data-chat-open="1"] .itx-sticky-cta {
+  display: none !important;
 }

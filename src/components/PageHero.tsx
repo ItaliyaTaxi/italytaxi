@@ -31,8 +31,16 @@ export default function PageHero({
     showBookingForm = true
 }: PageHeroProps) {
 
+    /* Top padding has to clear the fixed TopBar + Navbar, which is taller
+       than it looks and grows at each breakpoint as the logo scales up and
+       the desktop link row comes in. Measured from NavbarContent, unscrolled:
+       128px (xs), 144px (sm), 164px (md), 180px (lg). The padding below stays
+       ahead of each of those. Safari was rendering the hero copy and the
+       booking card underneath the nav links because the old values
+       (112-144px) were short of them from md upwards. If the nav's logo size,
+       padding or link row changes, these change with it. */
     return (
-        <section className="relative min-h-screen min-h-[100svh] w-full flex items-center overflow-hidden font-inter pt-28 pb-16 md:pt-32 md:pb-20">
+        <section className="relative min-h-screen min-h-[100svh] w-full flex items-center overflow-hidden font-inter pt-36 pb-16 sm:pt-40 md:pt-48 md:pb-20">
             {/* Background with darker gradient overlay */}
             <div className="absolute inset-0">
                 <Image
@@ -81,7 +89,7 @@ export default function PageHero({
                 </div>
 
                 {showBookingForm && (
-                    <div className="w-full lg:justify-self-end animate-slide-left [animation-delay:0.3s]">
+                    <div className="w-full lg:mt-10 lg:justify-self-end animate-slide-left [animation-delay:0.3s]">
                         <HeroBookingForm />
                     </div>
                 )}
