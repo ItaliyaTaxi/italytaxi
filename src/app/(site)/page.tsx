@@ -27,15 +27,28 @@ const CTA = dynamic(() => import('@/components/CTA'));
 const Footer = dynamic(() => import('@/components/Footer'));
 
 export const metadata: Metadata = {
-  title: "Italy Taxi Service | Private Transfers & Airport Taxis",
-  description: "Private taxis and airport transfers across Italy. Fixed, all-inclusive quote before you travel, NCC-licensed drivers and meet & greet in arrivals.",
+  /* Title, 60 characters. Brand first because "Italy Taxi Service" is the
+     name people search and the owner wants it kept, then the service class,
+     then the two highest-volume categories.
+
+     Airport, hotel, city-to-city and cross-border are ALL offered, but all
+     four will not fit: Google truncates around 60 characters and a title
+     that reads as a keyword list suppresses click-through. The title
+     therefore carries the two biggest categories and the description carries
+     the full range, including cross-border.
+
+     "Fixed" is deliberately gone from the description — the owner publishes
+     starting rates as "from" figures and has asked that they never be called
+     fixed. "English-speaking" is in, confirmed by the owner on 2026-12-01. */
+  title: "Italy Taxi Service | Private Airport & City Transfers",
+  description: "Private transfers across Italy: airport, hotel, city-to-city and cross-border journeys. NCC-licensed English-speaking drivers, price agreed upfront.",
   alternates: {
     canonical: "/",
     languages: itHreflangFor('/'),
   },
   openGraph: {
-    title: "Italy Taxi Service | Private Transfers & Airport Taxis",
-    description: "Private taxis and airport transfers across Italy. Fixed, all-inclusive quote before you travel, NCC-licensed drivers and meet & greet in arrivals.",
+    title: "Italy Taxi Service | Private Airport & City Transfers",
+    description: "Private transfers across Italy — airport, hotel, city-to-city and cross-border. NCC-licensed English-speaking drivers, meet & greet, price agreed upfront.",
     url: "https://www.italytaxiservice.com",
     images: [{ url: '/images/hero.webp', width: 1200, height: 630, alt: 'Italy Taxi Service' }],
   },

@@ -1,7 +1,7 @@
-import Link from 'next/link';
 import Image from 'next/image';
 import TaxiButton from './TaxiButton';
 import Breadcrumb from './Breadcrumb';
+import HeroBookingForm from './HeroBookingForm';
 
 interface PageHeroProps {
     titleTop: string;
@@ -11,6 +11,13 @@ interface PageHeroProps {
     buttonText?: string;
     buttonLink?: string;
     breadcrumbs?: { name: string; item: string }[];
+    /** Step-one booking card in the hero, matching the homepage. On by
+     *  default, because the whole point is that every landing page should
+     *  let a visitor start a booking without clicking through first. Pass
+     *  false on pages where that is wrong — the blog index does, since a
+     *  reader arriving at an article list is not in a booking frame of
+     *  mind and the card would just push the posts below the fold. */
+    showBookingForm?: boolean;
 }
 
 export default function PageHero({
@@ -20,11 +27,12 @@ export default function PageHero({
     backgroundImage,
     buttonText = "RESERVE YOUR RIDE",
     buttonLink = "/book-now",
-    breadcrumbs
+    breadcrumbs,
+    showBookingForm = true
 }: PageHeroProps) {
 
     return (
-        <section className="relative min-h-screen min-h-[100svh] w-full flex items-center overflow-hidden font-inter">
+        <section className="relative min-h-screen min-h-[100svh] w-full flex items-center overflow-hidden font-inter pt-28 pb-16 md:pt-32 md:pb-20">
             {/* Background with darker gradient overlay */}
             <div className="absolute inset-0">
                 <Image
@@ -35,25 +43,29 @@ export default function PageHero({
                     className="object-cover object-center"
                     sizes="100vw"
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-[#0F1C2E]/90 via-[#0F1C2E]/60 to-transparent" />
+                <div className="absolute inset-0 bg-[#0F1C2E]/50" />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#0F1C2E]/85 via-[#0F1C2E]/40 to-transparent" />
             </div>
 
             {/* Content Area */}
-            <div className="relative z-10 container mx-auto px-6">
-                <div className="max-w-4xl pt-24">
+            <div className="relative z-10 container mx-auto px-5 sm:px-6 w-full">
+                <div className={showBookingForm
+                    ? 'grid lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] gap-8 lg:gap-14 items-center lg:items-start'
+                    : ''}>
+                <div className={showBookingForm ? 'max-w-2xl lg:pt-6' : 'max-w-4xl'}>
                     {breadcrumbs && <Breadcrumb items={breadcrumbs} variant="light" />}
                     <h1 className="text-white font-montserrat font-semibold leading-[1.1] mb-6">
-                        <span className="text-5xl md:text-6xl block mb-2 animate-slide-left [animation-delay:0.2s]">
+                        <span className={`${showBookingForm ? 'text-[2rem] sm:text-4xl md:text-5xl' : 'text-5xl md:text-6xl'} block mb-2 animate-slide-left [animation-delay:0.2s]`}>
                             {titleTop}
                         </span>
-                        <span className="text-5xl md:text-7xl text-[#F4C430] font-serif italic block animate-slide-left [animation-delay:0.4s]">
+                        <span className={`${showBookingForm ? 'text-[2rem] sm:text-4xl md:text-5xl' : 'text-5xl md:text-7xl'} text-[#F4C430] font-serif italic block animate-slide-left [animation-delay:0.4s]`}>
                             {titleBottom}
                         </span>
                     </h1>
 
                     {description && (
-                        <div className="mb-10 max-w-2xl animate-slide-left [animation-delay:0.6s]">
-                            <p className="text-lg md:text-xl text-gray-200 font-light leading-relaxed">
+                        <div className="mb-7 max-w-2xl animate-slide-left [animation-delay:0.6s]">
+                            <p className={`${showBookingForm ? 'text-base md:text-lg' : 'text-lg md:text-xl'} text-gray-200 font-light leading-relaxed`}>
                                 {description}
                             </p>
                         </div>
@@ -64,6 +76,13 @@ export default function PageHero({
                             {buttonText}
                         </TaxiButton>
                     </div>
+                </div>
+
+                {showBookingForm && (
+                    <div className="w-full lg:justify-self-end animate-slide-left [animation-delay:0.3s]">
+                        <HeroBookingForm />
+                    </div>
+                )}
                 </div>
             </div>
 

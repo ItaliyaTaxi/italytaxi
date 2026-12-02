@@ -63,6 +63,7 @@ export default async function BlogPage() {
       <Navbar />
 
       <PageHero
+        showBookingForm={false}
         titleTop="Italian Travel"
         titleBottom="Insights & Knowledge"
         description="Expert tips, local guides, and transportation stories to help you navigate Italy in comfort and style."
