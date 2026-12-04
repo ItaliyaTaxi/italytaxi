@@ -10,8 +10,6 @@ interface LanguageContextType {
     language: Language;
     setLanguage: (lang: Language) => void;
     t: typeof translations['en'];
-    hasChosen: boolean;
-    confirmLanguage: (lang: Language) => void;
     /** True when the current URL is a dedicated, natively-Italian route (e.g. /it/...), as opposed to the EN site with the client-side language toggle set to 'it'. */
     isNativeItalianRoute: boolean;
 }
@@ -20,8 +18,6 @@ const LanguageContext = createContext<LanguageContextType>({
     language: 'en',
     setLanguage: () => {},
     t: translations.en,
-    hasChosen: false,
-    confirmLanguage: () => {},
     isNativeItalianRoute: false,
 });
 
@@ -32,18 +28,20 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     // stored preference, and this is NOT the dynamic Google Translate toggle.
     const isNativeItalianRoute = pathname === '/it' || pathname.startsWith('/it/');
 
+    /* Everyone starts in English; a returning visitor gets whatever they
+       last picked from the nav toggle. There is no longer a chooser on
+       arrival, so nothing has to track whether a choice was ever made —
+       the bot sniffing that used to suppress the modal for crawlers went
+       with it. */
     const [storedLanguage, setStoredLanguageState] = useState<Language>('en');
-    const [hasChosen, setHasChosen] = useState(true); // start true to avoid flash
 
     useEffect(() => {
         const saved = localStorage.getItem(STORAGE_KEY) as Language | null;
-        if (saved && (saved === 'en' || saved === 'it')) {
-            setStoredLanguageState(saved);
-            setHasChosen(true);
-        } else {
-            const isBot = typeof navigator !== 'undefined' && /bot|crawler|spider|crawling|lighthouse|pagespeed|gtmetrix|headless/i.test(navigator.userAgent);
-            setHasChosen(isBot);
-        }
+        // Reading a stored preference on mount is the ordinary use of an
+        // effect; the rule flags the setState, but there is nowhere else a
+        // browser-only value can be read. Same disable as ChatPanel.tsx.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        if (saved === 'en' || saved === 'it') setStoredLanguageState(saved);
     }, []);
 
     const language: Language = isNativeItalianRoute ? 'it' : storedLanguage;
@@ -53,14 +51,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         localStorage.setItem(STORAGE_KEY, lang);
     };
 
-    // Called from the modal — sets language AND marks as chosen
-    const confirmLanguage = (lang: Language) => {
-        setLanguage(lang);
-        setHasChosen(true);
-    };
-
     return (
-        <LanguageContext.Provider value={{ language, setLanguage, t: translations[language], hasChosen, confirmLanguage, isNativeItalianRoute }}>
+        <LanguageContext.Provider value={{ language, setLanguage, t: translations[language], isNativeItalianRoute }}>
             {children}
         </LanguageContext.Provider>
     );

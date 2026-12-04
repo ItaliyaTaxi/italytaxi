@@ -1,7 +1,6 @@
 import Script from "next/script";
 import FloatingContact from "@/components/FloatingContact";
 import LiveChat from "@/components/LiveChat";
-import LanguageModal from "@/components/LanguageModal";
 import GoogleTranslate from "@/components/GoogleTranslate";
 import StickyBookNow from "@/components/StickyBookNow";
 import { LanguageProvider } from "@/context/LanguageContext";
@@ -58,7 +57,11 @@ export default function RootShell({ children }: { children: React.ReactNode }) {
         <LiveChat />
         <FloatingContact />
         <StickyBookNow />
-        <LanguageModal />
+        {/* No language chooser on arrival. The site opens in English and the
+            EN/IT toggle in the nav bar switches it — the owner's call: an
+            interstitial in front of the page costs visits before anyone has
+            seen what the site offers. LanguageModal.tsx is deleted with this
+            change; git history has it if it is ever wanted back. */}
         <GoogleTranslate />
       </LanguageProvider>
     </>
