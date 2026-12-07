@@ -13,10 +13,31 @@
  */
 
 /**
- * Honeypot field name. Chosen to look plausible to a form-filling bot while
- * meaning nothing to us. A real visitor never sees or fills it.
+ * Honeypot field name.
+ *
+ * It was 'company_website', and that was the bug behind a customer in a
+ * Clarity recording being told "We could not process this request" after
+ * filling the booking form correctly. A field named company_website, with a
+ * matching "Company website" label, is a field Chrome's address autofill
+ * recognises — and autofill does not reliably honour autocomplete="off", nor
+ * does it skip a field merely because it is positioned off-screen. Password
+ * managers fill the same shape. The honeypot was catching the one thing it
+ * must never catch: a real person with autofill switched on.
+ *
+ * The name is now meaningless to every autofill heuristic, while still
+ * looking like an ordinary field to a form-filling bot. Three further
+ * defences sit alongside it, and all four are needed:
+ *   - the markup is off-screen, tabIndex -1 and aria-hidden, so no human and
+ *     no screen reader reaches it;
+ *   - on the two forms that submit real FormData it is readOnly, which bars
+ *     autofill outright while still carrying a value a script has written;
+ *   - and tripping it no longer destroys a booking on its own. See the
+ *     honeypot step in app/actions/booking.ts.
+ *
+ * If this is ever renamed again, do not give it the name of something a
+ * person actually has — an address, a company, a URL, a phone number.
  */
-export const HONEYPOT_FIELD = 'company_website';
+export const HONEYPOT_FIELD = 'subject_reference';
 
 /**
  * How far in the past a pickup time may be before it is rejected.

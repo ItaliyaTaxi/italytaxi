@@ -156,16 +156,26 @@ export default function BookingForm({ sourceName = 'Book Now Page' }: { sourceNa
 
                     {/* Honeypot. Off-screen rather than display:none, which some
                         bots skip, and excluded from the tab order and the
-                        accessibility tree so no real visitor ever reaches it. */}
+                        accessibility tree so no real visitor ever reaches it.
+                        readOnly because autofill and password managers were
+                        filling it and getting real customers refused — see
+                        lib/security/antiSpam.ts. FormData still carries a
+                        value that a script has written, so bots are
+                        unaffected by it. */}
                     <div aria-hidden="true" className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
-                        <label htmlFor={HONEYPOT_FIELD}>Company website</label>
+                        <label htmlFor={HONEYPOT_FIELD}>Leave this field empty</label>
                         <input
                             id={HONEYPOT_FIELD}
                             name={HONEYPOT_FIELD}
                             type="text"
                             tabIndex={-1}
                             autoComplete="off"
+                            readOnly
                             defaultValue=""
+                            data-lpignore="true"
+                            data-1p-ignore="true"
+                            data-bwignore="true"
+                            data-form-type="other"
                         />
                     </div>
 

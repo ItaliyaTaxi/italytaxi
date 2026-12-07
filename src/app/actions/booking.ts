@@ -89,11 +89,26 @@ export async function submitBooking(_prevState: unknown, formData: FormData) {
         );
     }
 
-    // 3. Honeypot — a field no human sees, so anything in it is automated.
-    if (honeypotTripped(formData.get(HONEYPOT_FIELD))) {
-        console.warn('[BOOKING] rejected: honeypot | form:', sourceForm, '| ip:', ip);
-        return REJECTED('We could not process this request. Please contact us directly.');
-    }
+    /* 3. Honeypot — a field no human sees.
+     *
+     * This was a hard rejection, and it was refusing real bookings. The field
+     * used to be called company_website, which Chrome's autofill recognised
+     * and filled, so a genuine customer was told to "contact us directly" and
+     * the enquiry was thrown away without ever reaching the CRM. The field
+     * name and markup are fixed in antiSpam.ts and in the forms, which
+     * removes the cause.
+     *
+     * It is a soft flag now rather than a rejection, because of what has
+     * already happened by the time we reach this line: Turnstile has passed,
+     * meaning Cloudflare issued this token to a real browser session, for one
+     * of our hostnames, for the booking form specifically. A honeypot adds
+     * little on top of that, and the two failure modes are not comparable —
+     * a spam enquiry costs one email, a false positive costs a fare. The
+     * signal is still logged, so a pattern remains visible.
+     *
+     * To restore the rejection, return REJECTED(...) here instead of
+     * flagging below. Nothing else needs to change. */
+    const honeypotFilled = honeypotTripped(formData.get(HONEYPOT_FIELD));
 
     // 5. Field, date and time validation, in Europe/Rome.
     const { rejections, flags } = checkBooking({
@@ -105,6 +120,11 @@ export async function submitBooking(_prevState: unknown, formData: FormData) {
         datetime,
         sourceForm,
     });
+    if (honeypotFilled) {
+        console.warn('[BOOKING] honeypot filled — accepted anyway | form:', sourceForm, '| ip:', ip);
+        flags.push('honeypot filled');
+    }
+
     if (rejections.length > 0) {
         console.warn(
             '[BOOKING] rejected: validation —',

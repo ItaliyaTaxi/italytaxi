@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import TaxiButton from './TaxiButton';
 import Image from 'next/image';
 import TurnstileWidget from './TurnstileWidget';
@@ -13,7 +13,14 @@ export default function ContactFormSection() {
     const [form, setForm] = useState({ name: '', email: '', phone: '', subject: '', message: '' });
     const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
     const [responseMsg, setResponseMsg] = useState('');
-    const [honeypot, setHoneypot] = useState('');
+    /* Read from the DOM at submit time rather than held in state, so the
+       input can be readOnly. A readOnly input fires no change event, so a
+       controlled version of this field would never update and the honeypot
+       would be dead; reading the node directly keeps it working while making
+       it impossible for autofill or a password manager to put anything in
+       it. A script that sets .value is still caught, which is the only thing
+       the honeypot was ever meant to catch. */
+    const honeypotRef = useRef<HTMLInputElement>(null);
     const [token, setToken] = useState('');
     // Bumped after each attempt: remounting the widget yields a fresh
     // challenge, since the previous token has already been redeemed.
@@ -35,7 +42,7 @@ export default function ContactFormSection() {
                     ...form,
                     source_form: 'Contact Page',
                     'cf-turnstile-response': token,
-                    [HONEYPOT_FIELD]: honeypot,
+                    [HONEYPOT_FIELD]: honeypotRef.current?.value ?? '',
                 }),
             });
             const data = await res.json();
@@ -111,17 +118,26 @@ export default function ContactFormSection() {
                                     <textarea name="message" rows={4} placeholder="Write your message here..." value={form.message} onChange={handleChange} required className="taxi-form-input resize-none h-32" />
                                 </div>
                                 {/* Honeypot: off-screen, out of the tab order and the
-                                    accessibility tree, so only a bot fills it. */}
+                                    accessibility tree, so only a bot fills it.
+                                    readOnly plus the vendor opt-out attributes
+                                    below mean no autofill and no password manager
+                                    can write to it — see lib/security/antiSpam.ts
+                                    for the booking this once cost. */}
                                 <div aria-hidden="true" className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
-                                    <label htmlFor={HONEYPOT_FIELD}>Company website</label>
+                                    <label htmlFor={HONEYPOT_FIELD}>Leave this field empty</label>
                                     <input
+                                        ref={honeypotRef}
                                         id={HONEYPOT_FIELD}
                                         name={HONEYPOT_FIELD}
                                         type="text"
                                         tabIndex={-1}
                                         autoComplete="off"
-                                        value={honeypot}
-                                        onChange={(e) => setHoneypot(e.target.value)}
+                                        readOnly
+                                        defaultValue=""
+                                        data-lpignore="true"
+                                        data-1p-ignore="true"
+                                        data-bwignore="true"
+                                        data-form-type="other"
                                     />
                                 </div>
 
