@@ -105,7 +105,7 @@ export default function WeddingTransfersPageIt() {
           "Coordinamento con il tuo wedding planner o coordinatore"
         ]}
         pricingTitle="Panoramica dei Prezzi per il Trasferimento Matrimonio"
-        pricingNote="Ogni viaggio viene preventivato come tariffa fissa e tutto compreso — pedaggi, carburante e parcheggio inclusi, nessun tassametro e nessun costo aggiunto alla fine. Eventuali supplementi notturni, festivi o per attesa aggiuntiva previsti dalle nostre condizioni sono indicati nel preventivo prima della prenotazione."
+        pricingNote="Ogni viaggio viene preventivato singolarmente e confermato prima della partenza — pedaggi, carburante e parcheggio inclusi, nessun tassametro e nessun costo aggiunto alla fine. Eventuali supplementi notturni, festivi o per attesa aggiuntiva previsti dalle nostre condizioni sono indicati nel preventivo prima della prenotazione."
         pricingFootnote="Richiedi un preventivo esatto tramite il nostro modulo."
         ctaButtonText="Richiedi un preventivo"
         pricing={pricing}

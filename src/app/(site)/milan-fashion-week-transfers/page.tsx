@@ -11,11 +11,11 @@ import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: "Milan Fashion Week 2026 Transfers & Chauffeur Service",
-  description: "Private airport transfers and chauffeur service for Milan Fashion Week 2026 (22–28 September). Malpensa, Linate & Bergamo pickups, hotel and show-to-show transfers, fixed prices.",
+  description: "Private airport transfers and chauffeur service for Milan Fashion Week 2026 (22–28 September). Malpensa, Linate & Bergamo pickups, hotel and show-to-show transfers, prices agreed before you travel.",
   alternates: { canonical: "/milan-fashion-week-transfers" },
   openGraph: {
     title: "Milan Fashion Week 2026 Transfers & Chauffeur Service",
-    description: "Private airport transfers and chauffeur service for Milan Fashion Week 2026 (22–28 September). Malpensa, Linate & Bergamo pickups, hotel and show-to-show transfers, fixed prices.",
+    description: "Private airport transfers and chauffeur service for Milan Fashion Week 2026 (22–28 September). Malpensa, Linate & Bergamo pickups, hotel and show-to-show transfers, prices agreed before you travel.",
     url: "https://www.italytaxiservice.com/milan-fashion-week-transfers",
     images: [{ url: '/images/milan airport.jpg', width: 1200, height: 630, alt: 'Milan Fashion Week Transfers — Private Chauffeur Service' }],
   },
@@ -32,7 +32,7 @@ const faqs = [
   },
   {
     q: "Can I book a private transfer for Milan Fashion Week?",
-    a: "Yes. Private transfers can be pre-booked for airport arrivals and departures, hotel-to-venue journeys, and travel between shows, showrooms and appointments during Fashion Week, with a fixed price agreed before you travel."
+    a: "Yes. Private transfers can be pre-booked for airport arrivals and departures, hotel-to-venue journeys, and travel between shows, showrooms and appointments during Fashion Week, with your price agreed before you travel."
   },
   {
     q: "Can a chauffeur take me between Fashion Week shows and appointments?",
@@ -91,7 +91,7 @@ export default function MilanFashionWeekTransfersPage() {
         introTitle="Private Transfers for Milan Fashion Week"
         introParagraphs={[
           "Milan Fashion Week runs across multiple venues rather than one single location — the Camera Nazionale della Moda Italiana's calendar for the current September edition (22–28 September 2026) lists over 200 appointments, spanning runway shows, presentations and events held at historic palazzi, brand showrooms concentrated around the Quadrilatero della Moda and Brera, and converted industrial spaces in the Tortona district. For anyone attending — whether for one show or a full week of appointments — that spread-out structure is the main transportation problem to solve.",
-          "We provide private, pre-booked transfers built around that reality: airport pickups from any of Milan's three airports, hotel-to-venue journeys, and transport between shows, showrooms and meetings on the same day. Pricing is fixed and agreed before you travel, drivers are professional and English-speaking, and vehicles range from standard sedans to minivans for groups or extra luggage.",
+          "We provide private, pre-booked transfers built around that reality: airport pickups from any of Milan's three airports, hotel-to-venue journeys, and transport between shows, showrooms and meetings on the same day. Pricing is agreed before you travel, drivers are professional and English-speaking, and vehicles range from standard sedans to minivans for groups or extra luggage.",
           "This page covers the private-transfer service itself. If you're planning your arrival first, our airport-by-airport guides below go into the detail of getting from Malpensa, Linate or Bergamo into the city.",
         ]}
         detailTitle="Who This Service Is For"
@@ -104,7 +104,7 @@ export default function MilanFashionWeekTransfersPage() {
         benefits={[
           "Private transfers from Malpensa, Linate and Bergamo airports",
           "Hotel-to-venue and venue-to-venue transfers during Fashion Week",
-          "Fixed prices agreed before you travel — no meter, no surge pricing",
+          "Your price agreed before you travel — no meter, no surge pricing",
           "Vehicles sized for groups, garment bags and sample cases on request",
           "English-speaking, professional drivers familiar with Milan's Area C and restricted zones",
           "Pre-booked meet-and-greet where arranged in advance",

@@ -11,7 +11,7 @@ import { itHreflangFor } from '@/lib/i18n/page-registry';
 
 export const metadata: Metadata = {
   title: "Hourly Private Taxi in Italy",
-  description: "Hire a private taxi by the hour across Italy. Flexible hourly taxi service for sightseeing, shopping, business, and events. Fixed hourly rates, no hidden charges.",
+  description: "Hire a private taxi by the hour across Italy. Flexible hourly taxi service for sightseeing, shopping, business, and events. Hourly rates agreed upfront, no hidden charges.",
   alternates: {
     canonical: "/services/hourly-taxi",
     languages: itHreflangFor('/services/hourly-taxi'),
@@ -116,7 +116,7 @@ export default function HourlytaxiPage() {
         ]}
         benefits={[
           "Complete itinerary flexibility — you decide everything",
-          "Fixed hourly rate with no extra charges for stops",
+          "Hourly rate agreed upfront, no extra charges for stops",
           "Half-day and full-day package rates available",
           "Drivers available as knowledgeable local guides",
           "Vehicle waits for you at every location — no extra charge",
@@ -126,7 +126,7 @@ export default function HourlytaxiPage() {
           "English-speaking professional drivers",
           "Premium vehicles including SUVs and minivans for groups",
           "Book same-day or weeks in advance",
-          "24/7 availability — early mornings and late evenings"
+          "Early mornings and late evenings covered"
         ]}
         pricingTitle="Hourly Service Rates"
         pricing={pricing}

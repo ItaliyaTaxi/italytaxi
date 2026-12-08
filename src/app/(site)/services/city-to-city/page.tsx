@@ -11,21 +11,21 @@ import { itHreflangFor } from '@/lib/i18n/page-registry';
 
 export const metadata: Metadata = {
   title: "City-to-City Transfers in Italy | Private Taxi Service",
-  description: "Private intercity taxi transfers between all Italian cities. Rome to Florence, Milan to Venice, Naples to Amalfi and more. Fixed price, door-to-door service.",
+  description: "Private intercity taxi transfers between all Italian cities. Rome to Florence, Milan to Venice, Naples to Amalfi and more. Price agreed upfront, door-to-door service.",
   alternates: {
     canonical: "/services/city-to-city",
     languages: itHreflangFor('/services/city-to-city'),
   },
   openGraph: {
     title: "City-to-City Transfers in Italy | Private Taxi Service",
-    description: "Private intercity taxi transfers between all Italian cities. Fixed price, door-to-door service with professional drivers.",
+    description: "Private intercity taxi transfers between all Italian cities. Price agreed upfront, door-to-door service with professional drivers.",
   },
 };
 
 const faqs = [
   {
     q: "How do I book a private taxi between Italian cities?",
-    a: "Booking is straightforward — use our online form, enter your pickup city, destination, date, and passenger count. You'll receive an instant fixed price and booking confirmation by email. Alternatively, contact us via WhatsApp for a custom quote."
+    a: "Booking is straightforward — use our online form, enter your pickup city, destination, date, and passenger count. You'll receive an instant price and booking confirmation by email. Alternatively, contact us via WhatsApp for a custom quote."
   },
   {
     q: "Is a private intercity taxi cheaper than a train in Italy?",
@@ -37,7 +37,7 @@ const faqs = [
   },
   {
     q: "What is the journey time from Rome to Florence by private taxi?",
-    a: "The journey from Rome to Florence is approximately 2.5 to 3 hours depending on traffic and the route taken. We always use toll highways (Autostrade) for the fastest and most comfortable journey — all toll costs are included in your fixed price."
+    a: "The journey from Rome to Florence is approximately 2.5 to 3 hours depending on traffic and the route taken. We always use toll highways (Autostrade) for the fastest and most comfortable journey — all toll costs are included in your quoted price."
   },
   {
     q: "How much luggage can I bring on a city-to-city transfer?",
@@ -79,7 +79,7 @@ export default function CityToCityPage() {
       <PageHero
         titleTop="Comfortable City-to-City"
         titleBottom="Private Transfers in Italy"
-        description="Skip crowded trains. Travel door-to-door between Rome, Florence, Milan, Venice and every Italian city in a private, air-conditioned vehicle at a fixed price."
+        description="Skip crowded trains. Travel door-to-door between Rome, Florence, Milan, Venice and every Italian city in a private, air-conditioned vehicle at a price agreed upfront."
         backgroundImage="/images/hero.png"
         buttonText="Book Intercity Transfer"
         breadcrumbs={[
@@ -92,7 +92,7 @@ export default function CityToCityPage() {
         introTitle="The Smarter Way to Travel Between Italian Cities"
         introParagraphs={[
           "Italy's train network is excellent — but it's not always the most practical choice. Trains require you to reach the station, purchase tickets, manage connections, and haul luggage through busy hubs before taking another taxi to your final destination on the other end.",
-          "Our private intercity taxi service offers a single, seamless door-to-door journey. Your driver picks you up at your accommodation and drops you off directly at your hotel, villa, or apartment in the destination city — with zero transfers, zero queues, and a fixed price agreed upfront.",
+          "Our private intercity taxi service offers a single, seamless door-to-door journey. Your driver picks you up at your accommodation and drops you off directly at your hotel, villa, or apartment in the destination city — with zero transfers, zero queues, and your price agreed upfront.",
           "Whether you're travelling from Rome to Florence for a weekend, connecting Milan to Venice for a business meeting, or embarking on a grand tour of Italy, our comfortable vehicles and experienced drivers make the journey itself a pleasure."
         ]}
         detailTitle="Why Families, Groups & Business Travellers Choose Us"
@@ -105,13 +105,13 @@ export default function CityToCityPage() {
         ]}
         benefits={[
           "True door-to-door service — no trains, no stations",
-          "Fixed prices with all tolls and motorway fees included",
+          "All tolls and motorway fees included in your quote",
           "Depart at your preferred time, not the train schedule",
           "Spacious luggage capacity — no baggage restrictions",
           "Comfort stops included on routes over 3 hours",
           "Premium vehicle fleet including 7-seat minivans for groups",
           "Professional English-speaking drivers with route expertise",
-          "24/7 availability — early departures and late-night arrivals",
+          "Early departures and late-night arrivals covered",
           "Optional scenic stops to photograph landmarks en route",
           "Free cancellation up to 24 hours before pickup",
           "Suitable for multi-city Italy itineraries",

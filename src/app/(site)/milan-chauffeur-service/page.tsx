@@ -62,10 +62,11 @@ import {
  * ## Shared component dropped
  *
  * The old page rendered through ServicePageContent, whose trust-badge row and
- * closing CTA emit "24/7 Availability", "English-Speaking" and "Fixed
- * prices" on all 21 pages that use it. Building this page bespoke removes
- * those three claims HERE without touching the shared component, which still
- * needs its own approval for the other 20 pages.
+ * closing CTA used to emit "24/7 Availability" and "Fixed Pricing" on all 21
+ * pages that use it. Building this page bespoke removed those claims HERE
+ * first. UPDATE 2026-12-07: the shared component was corrected sitewide with
+ * the owner's approval, along with the props passed by all 20 pages that
+ * render it, so the claims no longer appear anywhere.
  *
  * ## Claims dropped
  *
@@ -74,7 +75,9 @@ import {
  *   "fixed-price" (x7)                contradicts the quotation model
  *   "24/7" (x6)                       NOT confirmed by the owner
  *   "Mercedes" (x10)                  unverified fleet composition
- *   "English-speaking" (x4)           NOT confirmed
+ *   "English-speaking" (x4)           was unconfirmed when this page was
+ *                                     written; owner has since confirmed it
+ *                                     TRUE, so it may be used again
  *   Area C "our vehicles are
  *     pre-registered ... so there are
  *     no surcharges to you"           see the sourcing note below
@@ -147,12 +150,12 @@ export const metadata: Metadata = {
     // every airport and city page CTA used so far.
     title: { absolute: 'Milan Chauffeur Service — Hire a Private Driver | Italy Taxi Service' },
     description:
-        'Private chauffeur and car service in Milan — Fiera Milano, Fashion Week, corporate travel, airports and Lake Como. Every journey is quoted individually.',
+        'Private chauffeur and car service in Milan with English-speaking NCC drivers: Fiera Milano, Fashion Week, corporate travel, airports, Lake Como. Quoted per journey.',
     alternates: { canonical: CANONICAL },
     openGraph: {
         title: 'Milan Chauffeur Service — Hire a Private Driver | Italy Taxi Service',
         description:
-            'Private chauffeur and car service in Milan with NCC-licensed drivers: exhibitions at Fiera Milano, Fashion Week, corporate travel, airport transfers and Lake Como.',
+            'Private chauffeur and car service in Milan with English-speaking, NCC-licensed drivers: exhibitions at Fiera Milano, Fashion Week, corporate travel, airports and Lake Como.',
         url: CANONICAL,
         images: [{ url: HERO_IMAGE, alt: HERO_ALT }],
     },
@@ -293,8 +296,8 @@ const faqs = [
         a: 'Fifteen minutes from the scheduled pickup time under our Terms — much shorter than the airport allowance, because there is no flight to track. Airport arrivals get 60 minutes from actual landing on international flights and 30 on domestic ones. If you have not appeared or made contact within the allowance, the driver may leave and the booking is treated as a no-show, so be ready and save the driver’s number.',
     },
     {
-        q: 'How is the price calculated, and is it fixed?',
-        a: 'There is no price list — a run to Linate and a day held across the showrooms are not the same job. Each journey is quoted from its own details. Once you accept that quotation it is fixed and all-inclusive under our Terms: tolls, road charges, fuel, parking and waiting within the complimentary period are inside it, and nothing is added at the end without your prior agreement. Changing the booking details can revise the price, which is agreed with you first.',
+        q: 'How is the price calculated?',
+        a: 'There is no price list — a run to Linate and a day held across the showrooms are not the same job. Each journey is quoted from its own details. Once you accept that quotation it is binding and all-inclusive under our Terms: tolls, road charges, fuel, parking and waiting within the complimentary period are inside it, and nothing is added at the end without your prior agreement. Changing the booking details can revise the price, which is agreed with you first.',
     },
     {
         q: 'How do I pay, and can I cancel?',
@@ -328,7 +331,7 @@ export default function MilanChauffeurServicePage() {
 
             <ServiceSchema
                 name="Milan Chauffeur and Private Car Service"
-                description="Private chauffeur and car service in Milan (Milano) with NCC-licensed drivers — noleggio con conducente. Covers exhibitions at Fiera Milano Rho, Milan Fashion Week and Salone del Mobile, corporate and executive travel, transfers to and from Malpensa (MXP), Linate (LIN) and Bergamo Orio al Serio (BGY), and journeys to Lake Como and Lake Maggiore. Hourly arrangements available on request. Each journey is quoted individually and the fare is fixed and all-inclusive once accepted."
+                description="Private chauffeur and car service in Milan (Milano) with NCC-licensed drivers — noleggio con conducente. Covers exhibitions at Fiera Milano Rho, Milan Fashion Week and Salone del Mobile, corporate and executive travel, transfers to and from Malpensa (MXP), Linate (LIN) and Bergamo Orio al Serio (BGY), and journeys to Lake Como and Lake Maggiore. Hourly arrangements available on request. Each journey is quoted individually and the fare is binding and all-inclusive once accepted."
                 url={CANONICAL}
                 image={HERO_IMAGE}
             />
@@ -356,7 +359,7 @@ export default function MilanChauffeurServicePage() {
                             Milan Chauffeur and Private Car Service
                         </h1>
                         <p className="text-white/75 text-lg leading-relaxed mb-4 max-w-2xl">
-                            A car and an NCC-licensed driver arranged in advance — for exhibition
+                            A car and an English-speaking, NCC-licensed driver arranged in advance — for exhibition
                             days at Fiera Milano, the showroom circuit in fashion week, airport
                             runs to Malpensa, Linate or Bergamo, and journeys up to the lakes.
                         </p>

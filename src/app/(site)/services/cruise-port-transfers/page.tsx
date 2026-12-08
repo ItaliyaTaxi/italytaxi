@@ -44,8 +44,8 @@ const faqs = [
     a: "Yes. We coordinate multi-vehicle pickups for groups of any size. For cruise groups of 10 or more passengers, contact us directly and our group logistics team will prepare a custom transport plan with appropriate vehicles."
   },
   {
-    q: "Is the price fixed from the port to the airport?",
-    a: "Yes. All port-to-airport and port-to-city prices are fixed at the time of booking. There are no taxi meters, no surge pricing, and no additional charges for your luggage."
+    q: "Is the price agreed before I travel from the port?",
+    a: "Yes. All port-to-airport and port-to-city prices are agreed at the time of booking. There are no taxi meters, no surge pricing, and no additional charges for your luggage."
   }
 ];
 
@@ -75,7 +75,7 @@ export default function CruisePortTransfersPage() {
       <PageHero
         titleTop="Private Cruise Port"
         titleBottom="Transfers in Italy"
-        description="Step off the ship and into your private taxi. Fixed-price transfers from Civitavecchia, Naples, Livorno, Venice, and all Italian cruise piers — no queues, no meters."
+        description="Step off the ship and into your private taxi. Pre-agreed transfers from Civitavecchia, Naples, Livorno, Venice, and all Italian cruise piers — no queues, no meters."
         backgroundImage="/images/cruise-port-transfer.webp"
         buttonText="Book Port Transfer"
         breadcrumbs={[
@@ -88,7 +88,7 @@ export default function CruisePortTransfersPage() {
         introTitle="The Easiest Way to Leave (and Return to) Your Cruise Ship in Italy"
         introParagraphs={[
           "Italian cruise ports are among the busiest in the Mediterranean — and also among the most confusing. Civitavecchia receives over 3 million cruise passengers every year. Taxi queues stretch for hundreds of metres, drivers compete aggressively for fares, and prices vary wildly depending on how negotiating you are.",
-          "Our private cruise port transfer service eliminates all of that. Your driver is already waiting at the pier with your name on a sign before you even complete disembarkation. Luggage goes straight from your hands to the vehicle. The price was fixed when you booked — weeks or months ago — and it will not change.",
+          "Our private cruise port transfer service eliminates all of that. Your driver is already waiting at the pier with your name on a sign before you even complete disembarkation. The price was agreed when you booked — weeks or months ago — and it will not change.",
           "Whether you need a direct transfer to Rome's city centre, a connection to Fiumicino Airport, or a full day-tour seeing the Colosseum before returning to the ship, we coordinate everything around your cruise schedule."
         ]}
         detailTitle="Specialised Expertise at Italy's Major Cruise Ports"
@@ -103,7 +103,7 @@ export default function CruisePortTransfersPage() {
           "Port-permited drivers — pier pickup right at the gangway",
           "Real-time ship tracking — we adjust if your vessel is late",
           "Shore excursions with a return planned well before all-aboard time",
-          "Fixed prices confirmed at booking — no meters, no surprises",
+          "Your price confirmed at booking — no meters, no surprises",
           "All major Italian cruise ports covered",
           "Room for cruise luggage in the vehicle",
           "Multi-vehicle coordination for larger groups",

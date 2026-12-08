@@ -86,7 +86,7 @@ export default function ServicePageContent({
     benefits,
     pricingTitle = "Transparent Pricing — No Surprises",
     pricing,
-    pricingNote = "Every journey is quoted as a fixed, all-inclusive fare — tolls, fuel and parking included, no meter, and nothing added afterwards. Any night, holiday or extra-waiting charge allowed by our terms is shown in your quote before you book.",
+    pricingNote = "Every journey is quoted individually and confirmed before you travel — tolls, fuel and parking included, no meter, and nothing added afterwards. Any night, holiday or extra-waiting charge allowed by our terms is shown in your quote before you book.",
     routesTitle = "Popular Routes",
     routes,
     afterPricing,
@@ -114,9 +114,14 @@ export default function ServicePageContent({
                         </div>
                         <div className="grid grid-cols-2 gap-4">
                             {[
-                                { icon: <Clock className="w-6 h-6 text-gold" />, label: "24/7 Availability", sub: "Round-the-clock service" },
+                                // Owner-confirmed claim status drives these four badges. Do NOT
+                                // reintroduce "24/7", "round-the-clock", "fixed price/pricing" or
+                                // luggage assistance anywhere: the owner has confirmed those are
+                                // not true of this service. Flight tracking, meet & greet, NCC
+                                // licensing and English-speaking drivers are confirmed true.
+                                { icon: <Clock className="w-6 h-6 text-gold" />, label: "Flight Tracking", sub: "Arrivals monitored for delays" },
                                 { icon: <Shield className="w-6 h-6 text-gold" />, label: "Safe & Insured", sub: "Fully licensed drivers" },
-                                { icon: <CreditCard className="w-6 h-6 text-gold" />, label: "Fixed Pricing", sub: "No hidden charges" },
+                                { icon: <CreditCard className="w-6 h-6 text-gold" />, label: "Price Agreed Upfront", sub: "Confirmed before you travel" },
                                 { icon: <Users className="w-6 h-6 text-gold" />, label: "English-Speaking", sub: "Professional drivers" },
                             ].map((item, i) => (
                                 <div key={i} className="p-5 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow bg-white">
@@ -276,7 +281,7 @@ export default function ServicePageContent({
                 <div className="container mx-auto px-6 relative z-10 max-w-4xl text-center">
                     <p className="text-gold text-sm font-bold uppercase tracking-[0.4em] mb-4">Ready to Travel?</p>
                     <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-6">Book Your Transfer Today</h2>
-                    <p className="text-gray-400 text-lg mb-10 max-w-2xl mx-auto">Secure your private taxi in minutes. Fixed prices, professional drivers, and 24/7 customer support.</p>
+                    <p className="text-gray-400 text-lg mb-10 max-w-2xl mx-auto">Secure your private taxi in minutes. Your price agreed upfront, professional English-speaking drivers, and meet &amp; greet on arrival.</p>
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                         <TaxiButton href="/book-now" className="md:scale-110">
                             {ctaButtonText}

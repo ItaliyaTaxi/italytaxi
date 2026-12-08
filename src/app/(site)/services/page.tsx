@@ -8,7 +8,7 @@ import { itHreflangFor } from '@/lib/i18n/page-registry';
 
 export const metadata: Metadata = {
   title: "Private Taxi Services in Italy | All Transfer Solutions",
-  description: "Comprehensive taxi services across Italy. From airport transfers and city-to-city transfers to hourly taxi and wedding transportation.",
+  description: "Comprehensive taxi services across Italy: airport transfers, city-to-city, hourly hire and wedding transport. NCC-licensed, English-speaking drivers.",
   alternates: {
     canonical: "/services",
     languages: itHreflangFor('/services'),
@@ -26,8 +26,8 @@ export default function ServicesPage() {
       a: "You can use our online booking form for an instant quote or contact us via WhatsApp for a personalized price based on your specific requirements."
     },
     {
-      q: "Are your taxi services available 24/7?",
-      a: "Yes, our services are available 24 hours a day, 7 days a week. We recommend booking at least 24 hours in advance to guarantee availability."
+      q: "What hours can I book a transfer for?",
+      a: "Early-morning and late-night transfers are both available on request, including flights outside normal hours. We are not a 24-hour dispatch service, so a pickup outside standard hours is confirmed when you book rather than available on demand. We recommend booking at least 24 hours ahead to secure your vehicle."
     },
     {
       q: "Do you provide luxury vehicles for business and events?",

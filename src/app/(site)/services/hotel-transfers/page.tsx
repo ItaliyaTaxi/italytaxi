@@ -52,8 +52,8 @@ const faqs = [
     a: "The vehicle is sized to your party and your cases, so tell us how many bags you have when you book. The service is door to door: pickup at the hotel entrance and drop-off at your destination address."
   },
   {
-    q: "Are the prices fixed for hotel pickups regardless of traffic?",
-    a: "Yes. All our hotel transfer prices are fixed from the moment of booking. Traffic, road conditions, and time of day do not affect the price. What you see when you book is exactly what you pay."
+    q: "Can traffic change the price for a hotel pickup?",
+    a: "Yes. All our hotel transfer prices are agreed from the moment of booking. Traffic, road conditions, and time of day do not affect the price. What you see when you book is exactly what you pay."
   },
   {
     q: "Do you provide child seats for hotel transfers?",
@@ -70,8 +70,8 @@ const faqs = [
 ];
 
 const pricing: PricingTier[] = [
-  { label: "Airport to Hotel", price: "From €45", note: "Fixed · All major airports covered" },
-  { label: "Station to Hotel", price: "From €25", note: "Fixed · Any train station in Italy", popular: true },
+  { label: "Airport to Hotel", price: "From €45", note: "All-inclusive · All major airports covered" },
+  { label: "Station to Hotel", price: "From €25", note: "All-inclusive · Any train station in Italy", popular: true },
   { label: "Hotel to Hotel", price: "From €30", note: "City transfer · Up to 3 passengers" },
 ];
 
@@ -128,7 +128,7 @@ export default function HotelTransfersPage() {
         introParagraphs={[
           "The last thing you want after a long flight or train journey is to hunt for a taxi in an unfamiliar Italian city. Italy Taxi Service solves this completely. We pick you up at your arrival point — airport, station, or cruise port — and deliver you directly to the lobby of your hotel, the front door of your Airbnb, or the gate of your private villa.",
           "Our hotel transfer service is designed around the needs of leisure travellers and families. Whether you're arriving late at night after a delayed flight, or checking out of a boutique hotel in Florence's historic centre at 5am for an early connection, we're there.",
-          "There are no meters, no cash required, and no negotiations. You book online with a confirmed fixed price, receive your driver's contact details in advance, and enjoy a seamless, professional experience from door to door."
+          "There are no meters, no cash required, and no negotiations. You book online with a confirmed price, receive your driver's contact details in advance, and enjoy a seamless, professional experience from door to door."
         ]}
         detailTitle="Covering Every Accommodation Type Across Italy"
         detailParagraphs={[
@@ -142,10 +142,10 @@ export default function HotelTransfersPage() {
           "Meet-and-greet service in every hotel lobby or foyer",
           "Door-to-door coverage including Airbnb, villas, and resorts",
           "A vehicle sized to your party and your cases",
-          "Fixed all-inclusive pricing — no surprises at checkout",
+          "All-inclusive pricing agreed upfront — no surprises at checkout",
           "Child seats, booster seats, and infant carriers provided free",
           "ZTL zone knowledge — drop-off always as close as possible",
-          "24/7 availability for early check-outs and late arrivals",
+          "Early check-outs and late arrivals covered",
           "Flight and train tracking for airport and station pickups",
           "Vehicles available from compact sedans to 7-seat minivans",
           "Hotel-to-hotel transfers within cities and between cities",
@@ -172,7 +172,7 @@ export default function HotelTransfersPage() {
           <div className="container mx-auto px-6 max-w-4xl">
             <h2 className="text-3xl font-extrabold text-[#0F1C2E] mb-4">Hotel-Specific Rome Transfers</h2>
             <p className="text-gray-700 text-lg leading-relaxed mb-6">
-              Rome is where we run the widest range of named hotel-to-airport transfers — fixed-price, door-to-door
+              Rome is where we run the widest range of named hotel-to-airport transfers — pre-agreed, door-to-door
               routes between Fiumicino and individual hotels, bookable for arrival or return. A sample of the
               hotels we cover:
             </p>

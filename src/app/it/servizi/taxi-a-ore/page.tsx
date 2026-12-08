@@ -11,7 +11,7 @@ import { enHreflangFor } from '@/lib/i18n/page-registry';
 
 export const metadata: Metadata = {
   title: "Taxi Privato a Ore in Italia",
-  description: "Noleggia un taxi privato a ore in tutta Italia. Servizio flessibile per visite turistiche, shopping, lavoro ed eventi. Tariffe orarie fisse, nessun costo nascosto.",
+  description: "Noleggia un taxi privato a ore in tutta Italia. Servizio flessibile per visite turistiche, shopping, lavoro ed eventi. Tariffe orarie concordate in anticipo, nessun costo nascosto.",
   alternates: {
     canonical: "/it/servizi/taxi-a-ore",
     languages: enHreflangFor('/it/servizi/taxi-a-ore'),
@@ -116,7 +116,7 @@ export default function HourlyTaxiPageIt() {
         ]}
         benefits={[
           "Flessibilità totale dell'itinerario — decidi tutto tu",
-          "Tariffa oraria fissa senza costi extra per le soste",
+          "Tariffa oraria concordata in anticipo, senza costi extra per le soste",
           "Tariffe pacchetto per mezza giornata e giornata intera disponibili",
           "Autisti disponibili come guide locali esperte",
           "Il veicolo ti attende in ogni luogo — senza costi aggiuntivi",
@@ -126,10 +126,10 @@ export default function HourlyTaxiPageIt() {
           "Autisti professionisti di lingua inglese",
           "Veicoli premium inclusi SUV e minivan per gruppi",
           "Prenota in giornata o con settimane di anticipo",
-          "Disponibilità 24/7 — mattine presto e serate tarde"
+          "Mattine presto e serate tarde su richiesta"
         ]}
         pricingTitle="Tariffe del Servizio a Ore"
-        pricingNote="Ogni viaggio viene preventivato come tariffa fissa e tutto compreso — pedaggi, carburante e parcheggio inclusi, nessun tassametro e nessun costo aggiunto alla fine. Eventuali supplementi notturni, festivi o per attesa aggiuntiva previsti dalle nostre condizioni sono indicati nel preventivo prima della prenotazione."
+        pricingNote="Ogni viaggio viene preventivato singolarmente e confermato prima della partenza — pedaggi, carburante e parcheggio inclusi, nessun tassametro e nessun costo aggiunto alla fine. Eventuali supplementi notturni, festivi o per attesa aggiuntiva previsti dalle nostre condizioni sono indicati nel preventivo prima della prenotazione."
         pricingFootnote="Richiedi un preventivo esatto tramite il nostro modulo."
         ctaButtonText="Richiedi un preventivo"
         pricing={pricing}

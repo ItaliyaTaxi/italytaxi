@@ -11,7 +11,7 @@ import { enHreflangFor } from '@/lib/i18n/page-registry';
 
 export const metadata: Metadata = {
   title: "Trasferimenti Porto Crociere in Italia",
-  description: "Taxi privati per trasferimenti da tutti i porti crocieristici italiani. Civitavecchia-Roma, Livorno-Firenze, porto di Napoli, porto di Venezia e altro. Prezzi fissi, ritiro al molo.",
+  description: "Taxi privati per trasferimenti da tutti i porti crocieristici italiani. Civitavecchia-Roma, Livorno-Firenze, porto di Napoli, porto di Venezia e altro. Prezzi concordati in anticipo, ritiro al molo.",
   alternates: {
     canonical: "/it/servizi/trasferimenti-porto-crociere",
     languages: enHreflangFor('/it/servizi/trasferimenti-porto-crociere'),
@@ -44,8 +44,8 @@ const faqs = [
     a: "Sì. Coordiniamo prelievi multi-veicolo per gruppi di qualsiasi dimensione. Per gruppi crocieristi di 10 o più passeggeri, contattaci direttamente e il nostro team di logistica di gruppo preparerà un piano di trasporto personalizzato con i veicoli adeguati."
   },
   {
-    q: "Il prezzo dal porto all'aeroporto è fisso?",
-    a: "Sì. Tutti i prezzi porto-aeroporto e porto-città sono fissi al momento della prenotazione. Non ci sono tassametri, non ci sono tariffe dinamiche e non ci sono costi aggiuntivi per i bagagli."
+    q: "Il prezzo dal porto all'aeroporto è concordato in anticipo?",
+    a: "Sì. Tutti i prezzi porto-aeroporto e porto-città sono concordati al momento della prenotazione. Non ci sono tassametri, non ci sono tariffe dinamiche e non ci sono costi aggiuntivi per i bagagli."
   }
 ];
 
@@ -75,7 +75,7 @@ export default function CruisePortTransfersPageIt() {
       <PageHero
         titleTop="Trasferimenti Privati"
         titleBottom="Porto Crociere in Italia"
-        description="Scendi dalla nave e sali sul tuo taxi privato. Trasferimenti a prezzo fisso da Civitavecchia, Napoli, Livorno, Venezia e tutti i moli crocieristici italiani — niente code, niente tassametri."
+        description="Scendi dalla nave e sali sul tuo taxi privato. Trasferimenti con prezzo concordato in anticipo da Civitavecchia, Napoli, Livorno, Venezia e tutti i moli crocieristici italiani — niente code, niente tassametri."
         backgroundImage="/images/cruise-port-transfer.webp"
         buttonText="Prenota il Trasferimento dal Porto"
         breadcrumbs={[
@@ -88,7 +88,7 @@ export default function CruisePortTransfersPageIt() {
         introTitle="Il Modo più Semplice per Lasciare (e Tornare a) la Tua Nave da Crociera in Italia"
         introParagraphs={[
           "I porti crocieristici italiani sono tra i più trafficati del Mediterraneo — e anche tra i più confusionari. Civitavecchia accoglie oltre 3 milioni di crocieristi ogni anno. Le code per il taxi si estendono per centinaia di metri, gli autisti competono aggressivamente per le corse e i prezzi variano enormemente a seconda della tua capacità di contrattare.",
-          "Il nostro servizio di trasferimento privato dal porto crociere elimina tutto questo. Il tuo autista ti aspetta già al molo con il tuo nome su un cartello, prima ancora che tu abbia completato lo sbarco. I bagagli passano direttamente dalle tue mani al veicolo. Il prezzo era fisso quando hai prenotato — settimane o mesi fa — e non cambierà.",
+          "Il nostro servizio di trasferimento privato dal porto crociere elimina tutto questo. Il tuo autista ti aspetta già al molo con il tuo nome su un cartello, prima ancora che tu abbia completato lo sbarco. I bagagli passano direttamente dalle tue mani al veicolo. Il prezzo era concordato quando hai prenotato — settimane o mesi fa — e non cambierà.",
           "Che tu abbia bisogno di un trasferimento diretto al centro di Roma, di una coincidenza con l'aeroporto di Fiumicino o di un tour completo per vedere il Colosseo prima di tornare alla nave, coordiniamo tutto in base al programma della tua crociera."
         ]}
         detailTitle="Competenza Specializzata nei Principali Porti Crocieristici Italiani"
@@ -103,9 +103,9 @@ export default function CruisePortTransfersPageIt() {
           "Autisti autorizzati all'accesso portuale — ritiro al molo direttamente alla passerella",
           "Tracciamento della nave in tempo reale — ci adeguiamo se la tua nave è in ritardo",
           "Escursioni a terra con garanzia dell'orario di reimbarco",
-          "Prezzi fissi confermati alla prenotazione — niente tassametri, niente sorprese",
+          "Prezzi confermati alla prenotazione — niente tassametri, niente sorprese",
           "Copertura di tutti i principali porti crocieristici italiani",
-          "Assistenza bagagli dalla nave al veicolo",
+          "Veicolo assegnato in base al numero di bagagli che indichi",
           "Coordinamento multi-veicolo per gruppi più numerosi",
           "Collegamenti porto-aeroporto per inizio e fine della crociera",
           "Disponibile sia per lo sbarco che per l'imbarco",
@@ -114,7 +114,7 @@ export default function CruisePortTransfersPageIt() {
           "Cancellazione gratuita fino a 24 ore prima del prelievo"
         ]}
         pricingTitle="Esempi di Tariffe per il Trasferimento dal Porto"
-        pricingNote="Ogni viaggio viene preventivato come tariffa fissa e tutto compreso — pedaggi, carburante e parcheggio inclusi, nessun tassametro e nessun costo aggiunto alla fine. Eventuali supplementi notturni, festivi o per attesa aggiuntiva previsti dalle nostre condizioni sono indicati nel preventivo prima della prenotazione."
+        pricingNote="Ogni viaggio viene preventivato singolarmente e confermato prima della partenza — pedaggi, carburante e parcheggio inclusi, nessun tassametro e nessun costo aggiunto alla fine. Eventuali supplementi notturni, festivi o per attesa aggiuntiva previsti dalle nostre condizioni sono indicati nel preventivo prima della prenotazione."
         pricingFootnote="Richiedi un preventivo esatto tramite il nostro modulo."
         ctaButtonText="Richiedi un preventivo"
         pricing={pricing}

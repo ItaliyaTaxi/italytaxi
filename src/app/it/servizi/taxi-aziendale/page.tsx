@@ -11,7 +11,7 @@ import { enHreflangFor } from '@/lib/i18n/page-registry';
 
 export const metadata: Metadata = {
   title: "Taxi Aziendale Executive in Italia",
-  description: "Taxi aziendale e noleggio con conducente in tutta Italia: veicoli executive, autisti discreti, preventivo fisso per ogni viaggio e fattura per il singolo servizio ove applicabile.",
+  description: "Taxi aziendale e noleggio con conducente in tutta Italia: veicoli executive, autisti discreti, preventivo concordato per ogni viaggio e fattura per il singolo servizio ove applicabile.",
   alternates: {
     canonical: "/it/servizi/taxi-aziendale",
     languages: enHreflangFor('/it/servizi/taxi-aziendale'),
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "Fornite fatture per i trasferimenti aziendali?",
-    a: "Sì. Ogni viaggio viene preventivato e fatturato singolarmente, con una fattura per il singolo trasferimento ove applicabile: di solito è quanto serve per una nota spese. Non c'è nessun conto da aprire né nulla da configurare in anticipo: inviaci i dettagli del viaggio e ricevi un prezzo fisso e tutto incluso, comprensivo di pedaggi, parcheggi e carburante."
+    a: "Sì. Ogni viaggio viene preventivato e fatturato singolarmente, con una fattura per il singolo trasferimento ove applicabile: di solito è quanto serve per una nota spese. Non c'è nessun conto da aprire né nulla da configurare in anticipo: inviaci i dettagli del viaggio e ricevi un prezzo tutto incluso, comprensivo di pedaggi, parcheggi e carburante."
   },
   {
     q: "Potete garantire la puntualità per gli appuntamenti con i clienti?",
@@ -41,7 +41,7 @@ const faqs = [
   },
   {
     q: "Offrite conti aziendali con fatturazione mensile?",
-    a: "No. Non gestiamo conti aziendali né fatture mensili consolidate. Ogni trasferimento viene preventivato a un prezzo fisso e tutto incluso e fatturato singolarmente ove applicabile, che di solito è quanto serve per una nota spese. Le aziende possono inviare l'intero programma di viaggio in un'unica richiesta e ricevere il preventivo di ogni tratta."
+    a: "No. Non gestiamo conti aziendali né fatture mensili consolidate. Ogni trasferimento viene preventivato a un prezzo tutto incluso e fatturato singolarmente ove applicabile, che di solito è quanto serve per una nota spese. Le aziende possono inviare l'intero programma di viaggio in un'unica richiesta e ricevere il preventivo di ogni tratta."
   },
   {
     q: "Offrite pianificazione di roadshow ed itinerari executive multi-città?",
@@ -52,7 +52,7 @@ const faqs = [
 const pricing: PricingTier[] = [
   { label: "Berlina Executive", price: "Da €65/h", note: "Business class · Fino a 3 passeggeri" },
   { label: "Van Executive", price: "Da €95/h", note: "Gruppo executive · Fino a 7 passeggeri", popular: true },
-  { label: "Transfer Aeroportuale", price: "Da €75", note: "Tariffa fissa · Milano, Roma e tutti gli aeroporti" },
+  { label: "Transfer Aeroportuale", price: "Da €75", note: "Tutto incluso · Milano, Roma e tutti gli aeroporti" },
 ];
 
 export default function BusinessCorporatePageIt() {
@@ -66,7 +66,7 @@ export default function BusinessCorporatePageIt() {
       <PageHero
         titleTop="Servizi Taxi Aziendali"
         titleBottom="Executive in Italia"
-        description="Trasporto aziendale puntuale, discreto e professionale in tutta Italia. Veicoli executive con Wi-Fi su richiesta, preventivo fisso per ogni viaggio e fattura per il singolo servizio ove applicabile."
+        description="Trasporto aziendale puntuale, discreto e professionale in tutta Italia. Veicoli executive con Wi-Fi su richiesta, preventivo concordato per ogni viaggio e fattura per il singolo servizio ove applicabile."
         backgroundImage="/images/taxis-1.jpg"
         buttonText="Richiedi un preventivo aziendale"
         breadcrumbs={[
@@ -88,7 +88,7 @@ export default function BusinessCorporatePageIt() {
           "I nostri autisti monitorano costantemente le condizioni del traffico, le zone di cantiere e la congestione legata agli eventi nelle città italiane. Se emerge un percorso più veloce, si adattano. Questo approccio proattivo è il motivo per cui i nostri clienti aziendali mantengono una relazione a lungo termine con noi anno dopo anno.",
           "Supportiamo tutti i principali distretti d'affari italiani: Roma (quartiere EUR, Fiumicino), Milano (CityLife, Porta Nuova, Fiera), Firenze (Fortezza da Basso, Palazzo dei Congressi), Bologna (BolognaFiere) e gli aeroporti internazionali in tutto il Paese.",
           "Per la logistica di conferenze ed eventi, il nostro team può coordinare prelievi simultanei da più punti di arrivo. Forniscici il programma dei tuoi delegati e gestiremo l'intera operazione, fornendo aggiornamenti in tempo reale al tuo coordinatore evento.",
-          "La fatturazione è volutamente semplice. Ogni viaggio viene preventivato, prenotato e fatturato singolarmente, con una fattura per il singolo trasferimento ove applicabile: di solito è quanto serve per una nota spese. Non c'è nessun conto da aprire: le aziende possono inviare l'intero programma di viaggio in un'unica richiesta e ricevere il preventivo di ogni tratta a un prezzo fisso e tutto incluso."
+          "La fatturazione è volutamente semplice. Ogni viaggio viene preventivato, prenotato e fatturato singolarmente, con una fattura per il singolo trasferimento ove applicabile: di solito è quanto serve per una nota spese. Non c'è nessun conto da aprire: le aziende possono inviare l'intero programma di viaggio in un'unica richiesta e ricevere il preventivo di ogni tratta a un prezzo tutto incluso."
         ]}
         benefits={[
           "Veicoli non contrassegnati e massima riservatezza",
@@ -98,14 +98,14 @@ export default function BusinessCorporatePageIt() {
           "Fattura per il singolo servizio ove applicabile",
           "Coordinamento multi-veicolo per conferenze ed eventi",
           "Monitoraggio dei voli per i prelievi all'arrivo",
-          "Assistenza 24/7",
+          "Assistenza via WhatsApp ed email",
           "Pickup pianificati con margine e monitoraggio del volo",
           "Pianificazione di roadshow e itinerari multi-città",
-          "Prezzi fissi o orari — trasparenti fin dall'inizio",
+          "Prezzi per viaggio o orari — trasparenti fin dall'inizio",
           "Un'unica richiesta per l'intero programma di viaggio"
         ]}
         pricingTitle="Panoramica dei Prezzi Taxi Executive"
-        pricingNote="Ogni viaggio viene preventivato come tariffa fissa e tutto compreso — pedaggi, carburante e parcheggio inclusi, nessun tassametro e nessun costo aggiunto alla fine. Eventuali supplementi notturni, festivi o per attesa aggiuntiva previsti dalle nostre condizioni sono indicati nel preventivo prima della prenotazione."
+        pricingNote="Ogni viaggio viene preventivato singolarmente e confermato prima della partenza — pedaggi, carburante e parcheggio inclusi, nessun tassametro e nessun costo aggiunto alla fine. Eventuali supplementi notturni, festivi o per attesa aggiuntiva previsti dalle nostre condizioni sono indicati nel preventivo prima della prenotazione."
         pricingFootnote="Richiedi un preventivo esatto tramite il nostro modulo."
         ctaButtonText="Richiedi un preventivo"
         pricing={pricing}

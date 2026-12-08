@@ -18,15 +18,25 @@ import { Metadata } from 'next';
  *
  * Deliberately conservative on claims: no pricing tiers, no coordinator or
  * vehicle-tracking promises, no fleet guarantees. Every operational statement
- * here traces to the published Terms (fixed all-inclusive pricing, disclosed
- * surcharges, 60-minute airport waiting, free cancellation over 24 hours) or
- * to journey figures already published on this site's own route pages.
+ * here traces to the published Terms (per-journey quotes confirmed before
+ * travel, disclosed surcharges, 60-minute airport waiting, free cancellation
+ * over 24 hours) or to journey figures already published on this site's own
+ * route pages.
+ *
+ * Do NOT describe pricing as "fixed" anywhere on this site: the owner has
+ * confirmed that published rates are not fixed prices.
+ *
+ * Cluster role: this page owns ALL Lake Como wedding intent. The generic
+ * "lake como transfer" group belongs to /city/como and Milan-origin demand to
+ * /route/milan-to-lake-como-taxi.
  */
 export const metadata: Metadata = {
-  // Keyword + CTA, 57 chars. Brand dropped — it does not fit the 50–60 window.
-  title: { absolute: 'Lake Como Wedding Transfers & Cars | Get a Quote' },
+  // Keyword + CTA, 54 chars. Brand dropped — it does not fit the 50–60 window.
+  // "Car Service" is deliberate: "wedding car service lake como" is one of the
+  // four queries this page targets.
+  title: { absolute: 'Lake Como Wedding Transfers & Car Service | Get a Quote' },
   description:
-    'Private wedding transfers on Lake Como — guest transport from Malpensa and Milan to Como, Bellagio, Varenna and Menaggio. Fixed all-inclusive quotes confirmed before you book.',
+    'Wedding car service and guest transfers on Lake Como: Malpensa and Milan to Como, Bellagio, Varenna and Menaggio. Quoted and confirmed before you book.',
   alternates: {
     canonical: '/services/lake-como-wedding-transfers',
   },
@@ -55,7 +65,7 @@ const faqs = [
   },
   {
     q: 'How is the price confirmed?',
-    a: 'Each journey is quoted individually as a fixed all-inclusive fare covering motorway tolls, fuel and parking, and confirmed before you travel — the figure you agree is the figure you pay. Journeys starting between 22:00 and 06:00 and on Italian public holidays can carry a surcharge; where one applies it is shown in the quote before you book.',
+    a: 'Each journey is quoted individually, covering motorway tolls, fuel and parking, and confirmed before you travel — the figure you agree is the figure you pay. Journeys starting between 22:00 and 06:00 and on Italian public holidays can carry a surcharge; where one applies it is shown in the quote before you book.',
   },
   {
     q: 'What happens if plans change?',
@@ -82,7 +92,7 @@ export default function LakeComoWeddingTransfersPage() {
       <PageHero
         titleTop="Lake Como"
         titleBottom="Wedding Transfers"
-        description="Guest transport from Malpensa and Milan to Como, Bellagio, Varenna and Menaggio. Every journey quoted as a fixed all-inclusive fare and confirmed before you book."
+        description="Wedding car service and guest transport from Malpensa and Milan to Como, Bellagio, Varenna and Menaggio. Every journey quoted and confirmed before you book."
         backgroundImage="/images/hero.png"
         buttonText="Get a Wedding Transfer Quote"
         breadcrumbs={[
@@ -109,7 +119,7 @@ export default function LakeComoWeddingTransfersPage() {
         benefits={[
           'Transfers from Malpensa, Linate, Bergamo and Milan city addresses',
           'All Lake Como towns served, including Como, Bellagio, Varenna and Menaggio',
-          'Each journey quoted as a fixed all-inclusive fare before you book',
+          'Each journey quoted and confirmed in writing before you book',
           'Motorway tolls, fuel and parking included in the quote',
           'Flight tracking from departure, with pickup adjusted automatically',
           '60 minutes free waiting from actual landing on international arrivals',
@@ -118,13 +128,13 @@ export default function LakeComoWeddingTransfersPage() {
           'Welcome dinner, wedding day and next-day departures all covered',
           'Free cancellation with full refund over 24 hours before pickup',
         ]}
-        pricingNote="Every journey is quoted as a fixed, all-inclusive fare — motorway tolls, fuel and parking included, no meter and nothing added at the end of the journey without your prior agreement. Any night, holiday or extra-waiting supplement permitted under our terms is shown in the quote before you book."
+        pricingNote="Every journey is quoted individually and confirmed before you travel — motorway tolls, fuel and parking included, no meter and nothing added at the end of the journey without your prior agreement. Any night, holiday or extra-waiting supplement permitted under our terms is shown in the quote before you book."
         relatedLinks={[
           { label: 'Milan to Lake Como transfers', href: '/route/milan-to-lake-como-taxi' },
           { label: 'Malpensa Airport to Como', href: '/route/milan-malpensa-to-como-taxi' },
           { label: 'Transfers to Bellagio', href: '/route/milan-to-bellagio-taxi' },
           { label: 'Transfers to Varenna', href: '/route/milan-to-varenna-taxi' },
-          { label: 'Como taxi service', href: '/city/como' },
+          { label: 'Lake Como transfers and Como taxi service', href: '/city/como' },
           { label: 'Milan Malpensa airport transfers', href: '/airport/milan-malpensa' },
           { label: 'Wedding transfers across Italy', href: '/services/wedding-transfers' },
           { label: 'Planning a Lake Como wedding', href: '/blog/lake-como-wedding-transfers' },

@@ -12,7 +12,7 @@ import { enHreflangFor } from '@/lib/i18n/page-registry';
 
 export const metadata: Metadata = {
   title: "Tour Turistici Privati in Italia",
-  description: "Scopri l'Italia con tour privati in taxi con autisti esperti. Costiera Amalfitana, Toscana, Vaticano, Colosseo, Lago di Como e altro. Itinerari su misura, prezzi fissi.",
+  description: "Scopri l'Italia con tour privati in taxi con autisti esperti. Costiera Amalfitana, Toscana, Vaticano, Colosseo, Lago di Como e altro. Itinerari su misura, prezzi concordati in anticipo.",
   alternates: {
     canonical: "/it/servizi/tour-privati",
     languages: enHreflangFor('/it/servizi/tour-privati'),
@@ -38,7 +38,7 @@ const faqs = [
   },
   {
     q: "Il prezzo del tour è a persona o per veicolo?",
-    a: "I nostri tour sono a prezzo per veicolo, non a persona. Questo rende i tour privati un ottimo affare per famiglie o piccoli gruppi, poiché tutti viaggiano insieme in un unico veicolo confortevole a un prezzo fisso."
+    a: "I nostri tour sono a prezzo per veicolo, non a persona. Questo rende i tour privati un ottimo affare per famiglie o piccoli gruppi, poiché tutti viaggiano insieme in un unico veicolo confortevole a un unico prezzo per veicolo."
   },
   {
     q: "Possiamo fermarci per pranzo e vino durante un tour in Toscana?",
@@ -107,7 +107,7 @@ export default function PrivateToursPageIt() {
         benefits={[
           "Itinerario completamente personalizzabile, progettato intorno ai tuoi interessi",
           "Prelievo direttamente dal tuo hotel, Airbnb o porto crociere",
-          "Nessun prezzo a persona — un unico prezzo fisso per veicolo per tutti",
+          "Nessun prezzo a persona — un unico prezzo per veicolo per tutti",
           "Autisti locali esperti con profonda conoscenza delle destinazioni",
           "Ritmo flessibile — fermati quanto o quanto poco desideri",
           "Soste per pranzo e vino incluse e incoraggiate",
@@ -119,7 +119,7 @@ export default function PrivateToursPageIt() {
           "Pianificazione di grandi tour multi-giorno dell'Italia disponibile"
         ]}
         pricingTitle="Prezzi dei Tour Privati"
-        pricingNote="Ogni viaggio viene preventivato come tariffa fissa e tutto compreso — pedaggi, carburante e parcheggio inclusi, nessun tassametro e nessun costo aggiunto alla fine. Eventuali supplementi notturni, festivi o per attesa aggiuntiva previsti dalle nostre condizioni sono indicati nel preventivo prima della prenotazione."
+        pricingNote="Ogni viaggio viene preventivato singolarmente e confermato prima della partenza — pedaggi, carburante e parcheggio inclusi, nessun tassametro e nessun costo aggiunto alla fine. Eventuali supplementi notturni, festivi o per attesa aggiuntiva previsti dalle nostre condizioni sono indicati nel preventivo prima della prenotazione."
         pricingFootnote="Richiedi un preventivo esatto tramite il nostro modulo."
         ctaButtonText="Richiedi un preventivo"
         pricing={pricing}

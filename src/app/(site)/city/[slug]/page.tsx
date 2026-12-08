@@ -99,9 +99,9 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
             <Navbar />
 
             <PageHero
-                titleTop={`Luxury Transfer in`}
-                titleBottom={city.name}
-                description={`Premium airport transfers, city-to-city rides, and hourly taxi service across ${city.name} with local experts.`}
+                titleTop={city.heroTitleTop ?? `Luxury Transfer in`}
+                titleBottom={city.heroTitleBottom ?? city.name}
+                description={city.heroDescription ?? `Premium airport transfers, city-to-city rides, and hourly taxi service across ${city.name} with local experts.`}
                 backgroundImage={city.hero_image}
                 buttonText={`Book Your ${city.name} Ride Now`}
                 breadcrumbs={[
@@ -201,8 +201,8 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
                                         <p className="text-xs text-gray-500 font-bold uppercase tracking-widest">Free waiting time</p>
                                     </div>
                                     <div className="bg-gold/10 rounded-xl p-5 text-center">
-                                        <p className="text-2xl font-extrabold text-navy mb-1">24/7</p>
-                                        <p className="text-xs text-gray-500 font-bold uppercase tracking-widest">Available</p>
+                                        <p className="text-2xl font-extrabold text-navy mb-1">Meet &amp; greet</p>
+                                        <p className="text-xs text-gray-500 font-bold uppercase tracking-widest">On arrival</p>
                                     </div>
                                     <div className="bg-gold/10 rounded-xl p-5 text-center">
                                         <p className="text-2xl font-extrabold text-navy mb-1">NCC</p>
@@ -256,7 +256,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
                                 <ArrowRight className="w-5 h-5" />
                             </Link>
                         </div>
-                        <p className="text-gray-500 text-sm mt-6">Fixed price confirmed before your journey. No meters. No hidden fees.</p>
+                        <p className="text-gray-500 text-sm mt-6">Your price is confirmed before your journey. No meters. No hidden fees.</p>
                     </div>
                 </div>
             </section>
@@ -322,34 +322,6 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
                 </div>
             </section>
 
-            {/* Customer Reviews Section */}
-            <section className="py-24 bg-white relative overflow-hidden">
-                <div className="container mx-auto px-6 max-w-6xl">
-                    <p className="text-gold text-sm font-bold uppercase tracking-[0.4em] mb-4 text-center">Testimonials</p>
-                    <h2 className="text-4xl md:text-5xl font-bold text-navy text-center mb-16">What Travelers Say</h2>
-                    <div className="grid md:grid-cols-3 gap-8">
-                        <div className="p-8 rounded-[2rem] border border-gray-100 shadow-xl relative mt-4">
-                            <div className="absolute -top-6 left-8 bg-gold text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl">"</div>
-                            <div className="flex gap-1 mb-4 pt-4 text-gold">★★★★★</div>
-                            <p className="text-gray-600 italic mb-6">"Our driver knew {city.name} perfectly. We completely avoided the traffic zones, and the recommendation for dinner was superb."</p>
-                            <p className="font-bold text-navy">— Alice F., Canada</p>
-                        </div>
-                        <div className="p-8 rounded-[2rem] border border-gold shadow-xl shadow-gold/10 relative">
-                            <div className="absolute -top-6 left-8 bg-gold text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl">"</div>
-                            <div className="flex gap-1 mb-4 pt-4 text-gold">★★★★★</div>
-                            <p className="text-gray-600 italic mb-6">"Punctual, professional, and the Mercedes van was incredible. Worth every penny to ensure a smooth trip through the city."</p>
-                            <p className="font-bold text-navy">— Jason H., US</p>
-                        </div>
-                        <div className="p-8 rounded-[2rem] border border-gray-100 shadow-xl relative mt-4">
-                            <div className="absolute -top-6 left-8 bg-gold text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl">"</div>
-                            <div className="flex gap-1 mb-4 pt-4 text-gold">★★★★★</div>
-                            <p className="text-gray-600 italic mb-6">"Such reliable service! Booking was easy and everything went smoothly. Highly recommended over trying to navigate local buses."</p>
-                            <p className="font-bold text-navy">— The Peterson Family</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
             <FAQSection faqs={cityFaqs} title={`${city.name} Service FAQ`} />
 
             {/* Popular City Connections (Location Based Linking) */}
@@ -381,14 +353,14 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
                                 Ready for a Journey in <span className="text-gold">{city.name}?</span>
                             </h2>
                             <p className="text-gray-400 text-lg leading-relaxed mb-10">
-                                Don't wait at taxi stands. Book your private ride now and travel in complete comfort with fixed pricing.
+                                Don&apos;t wait at taxi stands. Book your private ride now and travel in complete comfort, with your price agreed before you travel.
                             </p>
                             
                             {/* WhatsApp Direct Contact */}
                             <div className="mb-10 p-6 bg-white/5 rounded-[2rem] border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6">
                                 <div>
                                     <h4 className="text-white font-bold mb-1">Need to speak to someone?</h4>
-                                    <p className="text-gray-400 text-sm">Our 24/7 team is ready on WhatsApp</p>
+                                    <p className="text-gray-400 text-sm">Message our team on WhatsApp</p>
                                 </div>
                                 <a href="https://wa.me/923148932631" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-[#25D366] text-white font-bold py-3 px-6 rounded-xl hover:bg-[#128C7E] transition-colors">
                                     <MessageCircle className="w-6 h-6" />

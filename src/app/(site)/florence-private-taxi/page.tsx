@@ -47,16 +47,18 @@ import {
  * ## Shared component dropped
  *
  * The old page rendered through ServicePageContent, whose trust-badge row
- * emits "24/7 Availability", "English-Speaking" and "Fixed prices" across all
- * 21 pages using it. Building this one bespoke removes those three claims
- * here without touching the component, which still needs separate approval
- * for the other 20.
+ * used to emit "24/7 Availability" and "Fixed Pricing" across all 21 pages
+ * using it. Building this one bespoke removed those claims here first.
+ * UPDATE 2026-12-07: the component itself was corrected sitewide with the
+ * owner's approval, so the pages still using it no longer carry them either.
  *
  * ## Claims dropped
  *
  *   price tiers and "Fixed prices"   there is no price list
  *   "24/7"                           NOT confirmed by the owner
- *   "English-speaking"               NOT confirmed
+ *   "English-speaking"               was unconfirmed when this page was
+ *                                    written; the owner has since confirmed
+ *                                    it TRUE, so it may be used again
  *   "ZTL access" as a flat feature   see below — this was the big one
  *
  * ## THE ZTL CORRECTION — the most important fix on this page
@@ -183,12 +185,12 @@ export const metadata: Metadata = {
     // from every other page's CTA on this site.
     title: { absolute: 'Florence Private Taxi — Book a Driver | Italy Taxi Service' },
     description:
-        'Private taxi and driver in Florence — airport transfers, hotel pickups inside the ZTL, hourly hire and Tuscany day trips. Every journey quoted individually.',
+        'Private taxi and driver in Florence with English-speaking NCC drivers: airport transfers, ZTL hotel pickups, hourly hire, Tuscany day trips. Quoted per journey.',
     alternates: { canonical: CANONICAL },
     openGraph: {
         title: 'Florence Private Taxi — Book a Driver | Italy Taxi Service',
         description:
-            'Private taxi and driver in Florence with NCC-licensed drivers: Florence and Pisa airport transfers, ZTL hotel access, hourly hire, Chianti and Tuscany day trips.',
+            'Private taxi and driver in Florence with English-speaking, NCC-licensed drivers: Florence and Pisa airport transfers, ZTL hotel access, hourly hire, Tuscany day trips.',
         url: CANONICAL,
         images: [{ url: HERO_IMAGE, alt: HERO_ALT }],
     },
@@ -352,8 +354,8 @@ const faqs = [
         link: { text: 'our full Terms', href: '/terms-and-conditions' },
     },
     {
-        q: 'How is the price calculated, and is it fixed?',
-        a: 'There is no price list — a short run from the airport and a day across the Chianti hills are not the same job. Each journey is quoted from its own details. Once you accept the quotation it is fixed and all-inclusive under our Terms: tolls, road charges, fuel, parking and waiting within the complimentary period are inside it, and nothing is added at the end without your prior agreement.',
+        q: 'How is the price calculated?',
+        a: 'There is no price list — a short run from the airport and a day across the Chianti hills are not the same job. Each journey is quoted from its own details. Once you accept the quotation it is binding and all-inclusive under our Terms: tolls, road charges, fuel, parking and waiting within the complimentary period are inside it, and nothing is added at the end without your prior agreement.',
     },
     {
         q: 'How do I pay, and can I cancel?',
@@ -386,7 +388,7 @@ export default function FlorencePrivateTaxiPage() {
 
             <ServiceSchema
                 name="Florence Private Taxi and Chauffeur Service"
-                description="Private taxi and driver service in Florence (Firenze), Tuscany, with NCC-licensed drivers — noleggio con conducente. Covers transfers from Florence Peretola Airport (FLR) and Pisa International Airport (PSA), hotel and address pickups within and around the Florence ZTL restricted traffic zone, hourly hire, and day journeys to Chianti, Siena, San Gimignano, Lucca and the Val d'Orcia. Each journey is quoted individually and the fare is fixed and all-inclusive once accepted."
+                description="Private taxi and driver service in Florence (Firenze), Tuscany, with NCC-licensed drivers — noleggio con conducente. Covers transfers from Florence Peretola Airport (FLR) and Pisa International Airport (PSA), hotel and address pickups within and around the Florence ZTL restricted traffic zone, hourly hire, and day journeys to Chianti, Siena, San Gimignano, Lucca and the Val d'Orcia. Each journey is quoted individually and the fare is binding and all-inclusive once accepted."
                 url={CANONICAL}
                 image={HERO_IMAGE}
             />
@@ -416,7 +418,7 @@ export default function FlorencePrivateTaxiPage() {
                         <p className="text-white/75 text-lg leading-relaxed mb-4 max-w-2xl">
                             Airport transfers, hotel pickups in the historic centre, a car held by
                             the hour, and day journeys out into Chianti and the Tuscan hills — with
-                            NCC-licensed drivers and every journey quoted on its own details.
+                            English-speaking, NCC-licensed drivers and every journey quoted on its own details.
                         </p>
                         <p className="text-white/55 leading-relaxed mb-9 max-w-2xl">
                             Florence has the strictest traffic restrictions of any Italian city we
@@ -699,7 +701,7 @@ export default function FlorencePrivateTaxiPage() {
                         </h2>
                         <p className="text-gray-600 leading-relaxed">
                             There is no published price list. Each journey is quoted on its own
-                            details — and once you accept the quotation, it is fixed.
+                            details — and once you accept the quotation, it is binding.
                         </p>
                     </div>
 

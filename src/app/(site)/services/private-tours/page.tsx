@@ -12,7 +12,7 @@ import { itHreflangFor } from '@/lib/i18n/page-registry';
 
 export const metadata: Metadata = {
   title: "Private Sightseeing Tours in Italy",
-  description: "Discover Italy with expert private taxi tours. Amalfi Coast, Tuscany, Vatican, Colosseum, Lake Como and more. Custom itineraries, fixed prices, hotel pickup included.",
+  description: "Discover Italy with expert private taxi tours. Amalfi Coast, Tuscany, Vatican, Colosseum, Lake Como and more. Custom itineraries, prices agreed upfront, hotel pickup included.",
   alternates: {
     canonical: "/services/private-tours",
     languages: itHreflangFor('/services/private-tours'),
@@ -38,7 +38,7 @@ const faqs = [
   },
   {
     q: "Is the tour price per person or per vehicle?",
-    a: "Our tours are priced per vehicle, not per person. This makes private tours excellent value for families or small groups, as everyone travels together in one comfortable vehicle at a single fixed price."
+    a: "Our tours are priced per vehicle, not per person. This makes private tours excellent value for families or small groups, as everyone travels together in one comfortable vehicle at a single price for the whole vehicle."
   },
   {
     q: "Can we stop for lunch and wine during a Tuscany tour?",
@@ -107,7 +107,7 @@ export default function PrivateToursPage() {
         benefits={[
           "Fully customizable itinerary designed around your interests",
           "Pickup directly from your hotel, Airbnb, or cruise port",
-          "No per-person pricing — one fixed vehicle price for all",
+          "No per-person pricing — one price for the whole vehicle",
           "Expert local drivers with deep destination knowledge",
           "Flexible pace — stop as long or as briefly as you choose",
           "Lunch and wine stops included and encouraged",

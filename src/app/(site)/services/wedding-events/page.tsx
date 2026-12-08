@@ -5,20 +5,20 @@ import Footer from '@/components/Footer';
 import ServiceSchema from '@/components/ServiceSchema';
 import Link from 'next/link';
 import { Metadata } from 'next';
-import { CheckCircle, ChevronRight, MessageCircle, Star, Clock, Car, Users } from 'lucide-react';
+import { CheckCircle, ChevronRight, MessageCircle, Clock, Car, Users } from 'lucide-react';
 import TaxiButton from '@/components/TaxiButton';
 import { itHreflangFor } from '@/lib/i18n/page-registry';
 
 export const metadata: Metadata = {
   title: "Event Transportation Italy | Corporate & Private Event Taxi Service",
-  description: "Professional private taxi and transportation for corporate events, gala dinners, fashion shows, anniversary celebrations, and private parties across Italy. Luxury fleet, suited drivers, real-time logistics.",
+  description: "Professional private taxi and transportation for corporate events, gala dinners, fashion shows, anniversary celebrations, and private parties across Italy. Luxury fleet, suited English-speaking drivers, real-time logistics.",
   alternates: {
     canonical: "/services/wedding-events",
     languages: itHreflangFor('/services/wedding-events'),
   },
   openGraph: {
     title: "Event Transportation Italy | Corporate & Private Event Taxi",
-    description: "Luxury private taxi for corporate events, galas, and private parties across Italy. Suited drivers, multi-vehicle coordination, fixed pricing.",
+    description: "Luxury private taxi for corporate events, galas, and private parties across Italy. Suited English-speaking drivers, multi-vehicle coordination, price agreed upfront.",
     url: "https://www.italytaxiservice.com/services/wedding-events",
     images: [{ url: '/images/hero.webp', width: 1200, height: 630, alt: 'Italy Event Transportation' }],
   },
@@ -112,8 +112,8 @@ export default function WeddingEventsPage() {
             <div className="grid grid-cols-2 gap-4">
               {[
                 { icon: <Users className="w-6 h-6 text-gold mx-auto mb-2" />, stat: "3–20+", label: "Vehicles Per Event" },
-                { icon: <Star className="w-6 h-6 text-gold mx-auto mb-2" />, stat: "4.9★", label: "Client Rating" },
-                { icon: <Clock className="w-6 h-6 text-gold mx-auto mb-2" />, stat: "24/7", label: "On-Event Support" },
+                { icon: <MessageCircle className="w-6 h-6 text-gold mx-auto mb-2" />, stat: "English", label: "Speaking Drivers" },
+                { icon: <Clock className="w-6 h-6 text-gold mx-auto mb-2" />, stat: "Meet &amp; Greet", label: "On Arrival" },
                 { icon: <Car className="w-6 h-6 text-gold mx-auto mb-2" />, stat: "Luxury", label: "Mercedes Fleet" },
               ].map((s, i) => (
                 <div key={i} className="p-6 rounded-2xl border border-gray-100 text-center shadow-sm hover:border-gold hover:shadow-md transition-all">
@@ -211,7 +211,7 @@ export default function WeddingEventsPage() {
         <div className="container mx-auto px-6 max-w-4xl flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
             <h3 className="text-navy text-2xl font-extrabold mb-1">Plan your event transportation in Italy</h3>
-            <p className="text-navy/70 text-sm">Multi-vehicle logistics · Suited drivers · Corporate invoicing · 24/7 coordination</p>
+            <p className="text-navy/70 text-sm">Multi-vehicle logistics · Suited drivers · Corporate invoicing · Multi-day coordination</p>
           </div>
           <div className="flex gap-3 shrink-0">
             <TaxiButton href="/contact">Request a Quote</TaxiButton>

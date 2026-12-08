@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "Can I get an invoice for a business transfer?",
-    a: "Yes. Each journey is quoted and invoiced on its own, with an invoice for the individual transfer or service where applicable — which is what most expense systems need. There is no account to open and nothing to set up beforehand: send the journey details and a fixed all-inclusive price comes back, covering tolls, parking and fuel."
+    a: "Yes. Each journey is quoted and invoiced on its own, with an invoice for the individual transfer or service where applicable — which is what most expense systems need. There is no account to open and nothing to set up beforehand: send the journey details and an all-inclusive price comes back, covering tolls, parking and fuel."
   },
   {
     q: "How do I book transport for a business trip?",
@@ -62,7 +62,7 @@ const faqs = [
   },
   {
     q: "Do you offer corporate taxi accounts with monthly invoicing?",
-    a: "No. We don't run corporate accounts or consolidated monthly invoices. Instead, each transfer is quoted at a fixed, all-inclusive price and invoiced individually where applicable, which is usually what an expense claim needs. Companies can send a whole travel schedule in one request, and every leg comes back quoted together."
+    a: "No. We don't run corporate accounts or consolidated monthly invoices. Instead, each transfer is quoted at an all-inclusive price and invoiced individually where applicable, which is usually what an expense claim needs. Companies can send a whole travel schedule in one request, and every leg comes back quoted together."
   },
   {
     q: "Can I pre-book several cars for an event at Fiera Milano?",
@@ -71,14 +71,14 @@ const faqs = [
   },
   {
     q: "Is your service suitable for executives travelling late at night?",
-    a: "Yes. We operate 24/7 with licensed, insured NCC drivers in unmarked vehicles. For airport arrivals we track the flight and the driver meets you inside the arrivals hall with a name sign, so there's no waiting outside or searching for a car."
+    a: "Yes. We use licensed, insured NCC drivers in unmarked vehicles. For airport arrivals we track the flight and the driver meets you inside the arrivals hall with a name sign, so there's no waiting outside or searching for a car."
   }
 ];
 
 const pricing: PricingTier[] = [
   { label: "Executive Sedan", price: "From €65/hr", note: "Business-class · Up to 3 passengers" },
   { label: "Executive Van", price: "From €95/hr", note: "Group executive · Up to 7 passengers", popular: true },
-  { label: "Airport Transfer", price: "From €75", note: "Fixed fare · Milan, Rome & all airports" },
+  { label: "Airport Transfer", price: "From €75", note: "All-inclusive · Milan, Rome & all airports" },
 ];
 
 export default function BusinessCorporatePage() {
@@ -114,7 +114,7 @@ export default function BusinessCorporatePage() {
           "Hotel and city-to-city journeys work the same way: give us the full address with street and number at both ends, and the pickup time is set around your schedule rather than ours. For a day with several stops, hourly hire usually works better than separate bookings.",
           "We cover the main Italian business locations: Rome including the EUR district and Fiumicino, Milan including CityLife, Porta Nuova and the Rho exhibition centre, Florence including Fortezza da Basso and the Palazzo dei Congressi, Bologna including BolognaFiere, and airports across the country.",
           "For conferences and events, we can coordinate several vehicles around one arrival schedule. Send the delegate list and the arrival times and we will organise the pickups against it. Multi-vehicle bookings need as much notice as you can give, because each vehicle is arranged individually.",
-          "Invoicing is deliberately simple. Each journey is quoted, booked and invoiced on its own, with an invoice for the individual transfer where applicable — normally exactly what an expense claim needs. There is no account to open and nothing to set up: send the schedule and every leg comes back quoted at a fixed all-inclusive price covering tolls, parking and fuel."
+          "Invoicing is deliberately simple. Each journey is quoted, booked and invoiced on its own, with an invoice for the individual transfer where applicable — normally exactly what an expense claim needs. There is no account to open and nothing to set up: send the schedule and every leg comes back quoted at an all-inclusive price covering tolls, parking and fuel."
         ]}
         benefits={[
           "Executive Mercedes-Benz sedans and Vito minivans",
@@ -124,7 +124,7 @@ export default function BusinessCorporatePage() {
           "Multi-vehicle coordination for a single conference or event",
           "Flight monitoring for airport arrivals, with meet-and-greet in the arrivals hall",
           "Multi-city itineraries across Rome, Milan, Florence and Bologna",
-          "Fixed or hourly pricing, confirmed before you travel"
+          "Per-journey or hourly pricing, confirmed before you travel"
         ]}
         pricingTitle="Executive Taxi Pricing Overview"
         pricing={pricing}

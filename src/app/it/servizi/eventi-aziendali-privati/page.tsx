@@ -5,20 +5,20 @@ import Footer from '@/components/Footer';
 import ServiceSchema from '@/components/ServiceSchema';
 import Link from 'next/link';
 import { Metadata } from 'next';
-import { CheckCircle, ChevronRight, MessageCircle, Star, Clock, Car, Users } from 'lucide-react';
+import { CheckCircle, ChevronRight, MessageCircle, Clock, Car, Users } from 'lucide-react';
 import TaxiButton from '@/components/TaxiButton';
 import { enHreflangFor } from '@/lib/i18n/page-registry';
 
 export const metadata: Metadata = {
   title: "Trasporto Eventi in Italia | Taxi per Eventi Aziendali e Privati",
-  description: "Trasporto taxi professionale per eventi aziendali, cene di gala, sfilate di moda, anniversari e feste private in tutta Italia. Flotta di lusso, autisti in abito, logistica in tempo reale.",
+  description: "Trasporto taxi professionale per eventi aziendali, cene di gala, sfilate di moda, anniversari e feste private in tutta Italia. Flotta di lusso, autisti in abito di lingua inglese, logistica in tempo reale.",
   alternates: {
     canonical: "/it/servizi/eventi-aziendali-privati",
     languages: enHreflangFor('/it/servizi/eventi-aziendali-privati'),
   },
   openGraph: {
     title: "Trasporto Eventi in Italia | Taxi per Eventi Aziendali e Privati",
-    description: "Taxi privato di lusso per eventi aziendali, gala e feste private in tutta Italia. Autisti in abito, coordinamento multi-veicolo, prezzi fissi.",
+    description: "Taxi privato di lusso per eventi aziendali, gala e feste private in tutta Italia. Autisti in abito di lingua inglese, coordinamento multi-veicolo, prezzo concordato in anticipo.",
     url: "https://www.italytaxiservice.com/it/servizi/eventi-aziendali-privati",
     locale: 'it_IT',
     images: [{ url: '/images/hero.webp', width: 1200, height: 630, alt: 'Trasporto per Eventi in Italia' }],
@@ -113,8 +113,8 @@ export default function WeddingEventsPageIt() {
             <div className="grid grid-cols-2 gap-4">
               {[
                 { icon: <Users className="w-6 h-6 text-gold mx-auto mb-2" />, stat: "3–20+", label: "Veicoli per Evento" },
-                { icon: <Star className="w-6 h-6 text-gold mx-auto mb-2" />, stat: "4.9★", label: "Valutazione Clienti" },
-                { icon: <Clock className="w-6 h-6 text-gold mx-auto mb-2" />, stat: "24/7", label: "Supporto Durante l'Evento" },
+                { icon: <MessageCircle className="w-6 h-6 text-gold mx-auto mb-2" />, stat: "Inglese", label: "Autisti Anglofoni" },
+                { icon: <Clock className="w-6 h-6 text-gold mx-auto mb-2" />, stat: "Meet &amp; Greet", label: "All’Arrivo" },
                 { icon: <Car className="w-6 h-6 text-gold mx-auto mb-2" />, stat: "Lusso", label: "Flotta Mercedes" },
               ].map((s, i) => (
                 <div key={i} className="p-6 rounded-2xl border border-gray-100 text-center shadow-sm hover:border-gold hover:shadow-md transition-all">
@@ -212,7 +212,7 @@ export default function WeddingEventsPageIt() {
         <div className="container mx-auto px-6 max-w-4xl flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
             <h3 className="text-navy text-2xl font-extrabold mb-1">Pianifica il trasporto per il tuo evento in Italia</h3>
-            <p className="text-navy/70 text-sm">Logistica multi-veicolo · Autisti in abito · Fatturazione aziendale · Coordinamento 24/7</p>
+            <p className="text-navy/70 text-sm">Logistica multi-veicolo · Autisti in abito · Fatturazione aziendale · Coordinamento su più giorni</p>
           </div>
           <div className="flex gap-3 shrink-0">
             <TaxiButton href="/contact">Richiedi un Preventivo</TaxiButton>

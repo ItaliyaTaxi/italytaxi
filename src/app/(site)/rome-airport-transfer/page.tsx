@@ -18,20 +18,22 @@ import {
  * Owner instruction, 2026-12-01: publish the cash rates as "from €85" and
  * explicitly DO NOT describe them as fixed.
  *
- * The shared component makes that impossible. It hardcodes — not as props, so
- * a page cannot switch them off — "24/7 Availability", "Fixed Pricing" and
- * "English-Speaking" in its feature grid (ServicePageContent.tsx lines
- * 117–120) and "Fixed prices, professional drivers, and 24/7 customer
- * support." in its closing CTA (line 279). Passing the `pricing` prop would
- * therefore have printed "Fixed Pricing" directly beside "from €85".
+ * At the time, the shared component made that impossible. It hardcoded — not
+ * as props, so a page could not switch them off — "24/7 Availability" and
+ * "Fixed Pricing" in its feature grid and "Fixed prices, professional
+ * drivers, and 24/7 customer support." in its closing CTA. Passing the
+ * `pricing` prop would therefore have printed "Fixed Pricing" directly beside
+ * "from €85".
  *
- * Two of those three strings are also claims the owner has confirmed are
- * FALSE (24/7 operation, English-speaking drivers), and they remain live on
- * the other 19 pages that use the component. Fixing the component itself is a
- * separate, approved job; this page takes the route already used by
- * /milan-chauffeur-service and /florence-private-taxi and simply stops using
- * it. Its prose is reproduced below as ordinary sections, unchanged in
- * substance.
+ * UPDATE 2026-12-07: with the owner's approval the component was corrected
+ * sitewide — the badges now read "Flight Tracking" and "Price Agreed
+ * Upfront", and the false claims were also removed from the props passed by
+ * all 20 pages that render it. ("English-Speaking" stays: the owner has
+ * confirmed that one TRUE.)
+ *
+ * This page keeps its bespoke layout regardless, since it publishes the
+ * "from €85" cash rates and needs full control of the pricing copy. Its prose
+ * is reproduced below as ordinary sections, unchanged in substance.
  *
  * Nothing else moves: the URL, the canonical, the <title> (this page averages
  * position 20.6 and outperforms both dedicated airport pages, so its ranking

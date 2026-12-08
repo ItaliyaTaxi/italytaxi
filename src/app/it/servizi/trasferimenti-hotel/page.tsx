@@ -11,7 +11,7 @@ import { enHreflangFor } from '@/lib/i18n/page-registry';
 
 export const metadata: Metadata = {
   title: "Trasferimenti Hotel in Italia | Taxi Privato",
-  description: "Servizio di trasferimento hotel privato porta a porta in tutta Italia. Aeroporto-hotel, stazione-resort, hotel-hotel. Tutti gli indirizzi coperti, prezzi fissi, assistenza bagagli.",
+  description: "Servizio di trasferimento hotel privato porta a porta in tutta Italia. Aeroporto-hotel, stazione-resort, hotel-hotel. Tutti gli indirizzi coperti, prezzi concordati in anticipo, autisti NCC con licenza.",
   alternates: {
     canonical: "/it/servizi/trasferimenti-hotel",
     languages: enHreflangFor('/it/servizi/trasferimenti-hotel'),
@@ -29,11 +29,11 @@ const faqs = [
   },
   {
     q: "Il vostro autista può aiutare a trasportare bagagli pesanti?",
-    a: "Sì, l'assistenza bagagli è parte integrante del nostro servizio di trasferimento hotel. Gli autisti ti aiuteranno dalla hall dell'hotel al veicolo e dal veicolo fino al tuo alloggio all'arrivo."
+    a: "Il trasporto dei bagagli resta a cura del passeggero: i nostri autisti non forniscono assistenza bagagli. Indica il numero di bagagli in fase di prenotazione e assegniamo un veicolo con spazio sufficiente, fermandoci nel punto consentito più vicino al tuo alloggio."
   },
   {
-    q: "I prezzi per i prelievi in hotel sono fissi indipendentemente dal traffico?",
-    a: "Sì. Tutti i nostri prezzi per il trasferimento hotel sono fissi dal momento della prenotazione. Traffico, condizioni stradali e ora del giorno non influenzano il prezzo. Ciò che vedi al momento della prenotazione è esattamente ciò che pagherai."
+    q: "Il traffico può cambiare il prezzo di un prelievo in hotel?",
+    a: "Sì. Tutti i nostri prezzi per il trasferimento hotel sono concordati al momento della prenotazione. Traffico, condizioni stradali e ora del giorno non influenzano il prezzo. Ciò che vedi al momento della prenotazione è esattamente ciò che pagherai."
   },
   {
     q: "Fornite seggiolini per bambini per i trasferimenti hotel?",
@@ -50,8 +50,8 @@ const faqs = [
 ];
 
 const pricing: PricingTier[] = [
-  { label: "Aeroporto - Hotel", price: "Da €45", note: "Fisso · Tutti i principali aeroporti coperti" },
-  { label: "Stazione - Hotel", price: "Da €25", note: "Fisso · Qualsiasi stazione ferroviaria in Italia", popular: true },
+  { label: "Aeroporto - Hotel", price: "Da €45", note: "Tutto incluso · Tutti i principali aeroporti coperti" },
+  { label: "Stazione - Hotel", price: "Da €25", note: "Tutto incluso · Qualsiasi stazione ferroviaria in Italia", popular: true },
   { label: "Hotel - Hotel", price: "Da €30", note: "Trasferimento in città · Fino a 3 passeggeri" },
 ];
 
@@ -90,7 +90,7 @@ export default function HotelTransfersPageIt() {
       <PageHero
         titleTop="Trasferimenti Hotel Privati"
         titleBottom="in Tutta Italia"
-        description="Servizio taxi privato porta a porta verso qualsiasi hotel, Airbnb, villa o resort in Italia. Prezzi fissi, assistenza bagagli e accoglienza personalizzata a ogni prelievo."
+        description="Servizio taxi privato porta a porta verso qualsiasi hotel, Airbnb, villa o resort in Italia. Prezzi concordati in anticipo, autisti NCC con licenza e accoglienza personalizzata a ogni prelievo."
         backgroundImage="/images/hero.png"
         buttonText="Prenota il Trasferimento Hotel"
         breadcrumbs={[
@@ -104,7 +104,7 @@ export default function HotelTransfersPageIt() {
         introParagraphs={[
           "L'ultima cosa che vuoi dopo un lungo volo o viaggio in treno è cercare un taxi in una città italiana sconosciuta. Italy Taxi Service risolve completamente questo problema. Ti preleviamo dal tuo punto d'arrivo — aeroporto, stazione o porto crociere — e ti consegniamo direttamente nella hall del tuo hotel, alla porta del tuo Airbnb o al cancello della tua villa privata.",
           "Il nostro servizio di trasferimento hotel è pensato per le esigenze dei viaggiatori leisure e delle famiglie. Che tu stia arrivando tardi la sera dopo un volo in ritardo o facendo il check-out da un boutique hotel nel centro storico di Firenze alle 5 del mattino per una coincidenza mattutina, noi ci siamo.",
-          "Non ci sono tassametri, non è richiesto contante e non ci sono trattative. Prenoti online con un prezzo fisso confermato, ricevi in anticipo i dettagli di contatto del tuo autista e ti godi un'esperienza professionale e senza interruzioni, porta a porta."
+          "Non ci sono tassametri, non è richiesto contante e non ci sono trattative. Prenoti online con un prezzo confermato, ricevi in anticipo i dettagli di contatto del tuo autista e ti godi un'esperienza professionale e senza interruzioni, porta a porta."
         ]}
         detailTitle="Copriamo Ogni Tipo di Alloggio in Tutta Italia"
         detailParagraphs={[
@@ -117,11 +117,11 @@ export default function HotelTransfersPageIt() {
         benefits={[
           "Servizio di accoglienza in ogni hall d'hotel o atrio",
           "Copertura porta a porta inclusi Airbnb, ville e resort",
-          "Assistenza bagagli completa — dalla hall al veicolo e viceversa",
-          "Prezzi fissi e onnicomprensivi — nessuna sorpresa al check-out",
+          "Veicolo assegnato in base al numero di bagagli che indichi",
+          "Prezzi onnicomprensivi concordati in anticipo — nessuna sorpresa al check-out",
           "Seggiolini, rialzi e ovetti forniti gratuitamente",
           "Conoscenza delle zone ZTL — consegna sempre il più vicino possibile",
-          "Disponibilità 24/7 per check-out mattutini presto e arrivi notturni",
+          "Check-out mattutini presto e arrivi notturni su richiesta",
           "Monitoraggio di volo e treno per prelievi da aeroporto e stazione",
           "Veicoli disponibili dalle berline compatte ai minivan da 8 posti",
           "Trasferimenti hotel-hotel all'interno delle città e tra città",
@@ -129,7 +129,7 @@ export default function HotelTransfersPageIt() {
           "Cancellazione gratuita fino a 24 ore prima del prelievo"
         ]}
         pricingTitle="Panoramica dei Prezzi per il Trasferimento Hotel"
-        pricingNote="Ogni viaggio viene preventivato come tariffa fissa e tutto compreso — pedaggi, carburante e parcheggio inclusi, nessun tassametro e nessun costo aggiunto alla fine. Eventuali supplementi notturni, festivi o per attesa aggiuntiva previsti dalle nostre condizioni sono indicati nel preventivo prima della prenotazione."
+        pricingNote="Ogni viaggio viene preventivato singolarmente e confermato prima della partenza — pedaggi, carburante e parcheggio inclusi, nessun tassametro e nessun costo aggiunto alla fine. Eventuali supplementi notturni, festivi o per attesa aggiuntiva previsti dalle nostre condizioni sono indicati nel preventivo prima della prenotazione."
         pricingFootnote="Richiedi un preventivo esatto tramite il nostro modulo."
         ctaButtonText="Richiedi un preventivo"
         pricing={pricing}

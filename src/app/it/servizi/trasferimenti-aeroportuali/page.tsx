@@ -11,7 +11,7 @@ import { enHreflangFor } from '@/lib/i18n/page-registry';
 
 export const metadata: Metadata = {
   title: "Transfer Aeroportuali in Italia | Taxi Privato",
-  description: "Prenota transfer aeroportuali privati e a prezzo fisso in tutta Italia. Autisti professionisti di lingua inglese per Roma FCO, Milano MXP, Venezia VCE e oltre 30 aeroporti. Servizio 24/7.",
+  description: "Prenota transfer aeroportuali privati in tutta Italia, con prezzo concordato prima della partenza. Autisti professionisti di lingua inglese per Roma FCO, Milano MXP, Venezia VCE e oltre 30 aeroporti.",
   alternates: {
     canonical: "/it/servizi/trasferimenti-aeroportuali",
     languages: enHreflangFor('/it/servizi/trasferimenti-aeroportuali'),
@@ -36,8 +36,8 @@ const faqs = [
     a: "Sì. Operiamo da tutti i principali aeroporti italiani — Roma Fiumicino (FCO), Roma Ciampino (CIA), Milano Malpensa (MXP), Milano Linate (LIN), Venezia Marco Polo (VCE), Firenze (FLR), Napoli (NAP), Catania, Palermo, Bari, Bologna, Genova, Torino, Pisa, Verona, Bergamo (BGY), Brindisi, Cagliari e tutti gli aeroporti regionali. Se il tuo aeroporto non è elencato, contattaci pure — quasi certamente lo copriamo."
   },
   {
-    q: "I prezzi dei transfer aeroportuali sono fissi o a tassametro?",
-    a: "I nostri prezzi sono fissi al 100% dal momento della prenotazione. Non ci sono costi nascosti per traffico, pedaggi, bagagli o tempo di attesa entro il periodo di tolleranza. Il prezzo che vedi quando confermi la prenotazione è l'importo esatto che pagherai — nient'altro, indipendentemente dalla durata del viaggio o dalle condizioni stradali riscontrate."
+    q: "I prezzi dei transfer aeroportuali sono concordati o a tassametro?",
+    a: "I nostri prezzi sono concordati al momento della prenotazione. Non ci sono costi nascosti per traffico, pedaggi, bagagli o tempo di attesa entro il periodo di tolleranza. Il prezzo che vedi quando confermi la prenotazione è l'importo esatto che pagherai — nient'altro, indipendentemente dalla durata del viaggio o dalle condizioni stradali riscontrate."
   },
   {
     q: "Posso prenotare contemporaneamente anche il transfer di ritorno?",
@@ -73,13 +73,13 @@ export default function AirportTransfersPageIt() {
 
   return (
     <main className="min-h-screen text-navy-rich font-inter">
-      <ServiceSchema name="Transfer Aeroportuali Privati in Italia" description="Transfer aeroportuali privati affidabili a prezzo fisso da tutti i principali aeroporti italiani con autisti professionisti di lingua inglese." url={url} />
+      <ServiceSchema name="Transfer Aeroportuali Privati in Italia" description="Transfer aeroportuali privati affidabili, con prezzo concordato in anticipo, da tutti i principali aeroporti italiani con autisti professionisti di lingua inglese." url={url} />
       <Navbar />
 
       <PageHero
         titleTop="Transfer Aeroportuali Privati"
         titleBottom="Affidabili in Tutta Italia"
-        description="Prelievo e consegna aeroportuale a prezzo fisso in ogni principale aeroporto italiano. Autisti professionisti, monitoraggio del volo e 60 minuti di attesa gratuita — garantiti."
+        description="Prelievo e consegna aeroportuale in ogni principale aeroporto italiano, con prezzo concordato in anticipo. Autisti professionisti, monitoraggio del volo e 60 minuti di attesa gratuita — garantiti."
         backgroundImage="/images/hero.png"
         buttonText="Prenota il Transfer Aeroportuale"
         breadcrumbs={[
@@ -91,8 +91,8 @@ export default function AirportTransfersPageIt() {
       <ServicePageContent
         introTitle="Il Servizio di Transfer Aeroportuale Privato più Affidabile d'Italia"
         introParagraphs={[
-          "Arrivare in un nuovo Paese dovrebbe essere emozionante, non stressante. Italy Taxi Service elimina l'incertezza del trasporto a terra fornendo transfer privati prenotati in anticipo e a prezzo fisso da ogni principale aeroporto italiano fino al tuo hotel, Airbnb o destinazione finale. Niente code per il taxi, nessuna barriera linguistica, nessuna ansia da tassametro e nessun costo nascosto — solo un autista professionista che ti aspetta nel momento in cui esci dagli arrivi.",
-          "A differenza dei taxi pubblici in coda fuori dal terminal, i nostri autisti ti aspettano all'interno della sala arrivi — con un cartello personalizzato con il tuo nome — prima ancora che arrivino i tuoi bagagli. Che tu atterri a Roma Fiumicino alle 6 del mattino dopo un volo transatlantico notturno o a Milano Malpensa a mezzanotte dopo una coincidenza in ritardo, noi ci siamo. Il nostro servizio è attivo 24 ore su 24, 365 giorni all'anno.",
+          "Arrivare in un nuovo Paese dovrebbe essere emozionante, non stressante. Italy Taxi Service elimina l'incertezza del trasporto a terra fornendo transfer privati prenotati in anticipo, con prezzo concordato, da ogni principale aeroporto italiano fino al tuo hotel, Airbnb o destinazione finale. Niente code per il taxi, nessuna barriera linguistica, nessuna ansia da tassametro e nessun costo nascosto — solo un autista professionista che ti aspetta nel momento in cui esci dagli arrivi.",
+          "A differenza dei taxi pubblici in coda fuori dal terminal, i nostri autisti ti aspettano all'interno della sala arrivi — con un cartello personalizzato con il tuo nome — prima ancora che arrivino i tuoi bagagli. Che tu atterri a Roma Fiumicino alle 6 del mattino dopo un volo transatlantico notturno o a Milano Malpensa a mezzanotte dopo una coincidenza in ritardo, noi ci siamo.",
           "Monitoriamo il tuo volo in tempo reale, così i ritardi non sono mai un tuo problema. Se il tuo aereo resta bloccato al gate, viene dirottato o atterra con due ore di ritardo, il tuo autista si adegua automaticamente. Non ti verrà addebitato il tempo di attesa extra e non arriverai mai a trovare nessun veicolo ad aspettarti. Questa è la vera affidabilità.",
           "L'Italia è servita da oltre 30 aeroporti commerciali, dai grandi hub internazionali come Roma Fiumicino (uno dei più trafficati d'Europa) a scali regionali più piccoli come Rimini, Ancona, Reggio Calabria e Trieste. La nostra rete li copre tutti. Ovunque il tuo volo ti porti in Italia, un transfer privato professionale è disponibile.",
           "Per le famiglie che arrivano con bambini, i viaggiatori anziani e i gruppi con bagagli numerosi, il nostro servizio elimina ogni possibile attrito. I seggiolini per bambini vengono installati in anticipo. Le valigie multiple sono gestite dall'autista. Il veicolo attende a bordo strada mentre completi il tuo arrivo — niente fretta, niente pesi da portare, niente confusione."
@@ -102,7 +102,7 @@ export default function AirportTransfersPageIt() {
           "Prenotare il tuo transfer aeroportuale con Italy Taxi Service è interamente online e richiede meno di due minuti. Seleziona l'aeroporto di partenza, inserisci il numero di volo, scegli la destinazione e la categoria di veicolo, e conferma. Riceverai un'email immediata con tutti i dettagli della prenotazione, il numero di contatto dell'autista e una descrizione chiara di dove incontrarlo.",
           "Il giorno del viaggio, il nostro team di dispatch monitora il tuo volo in tempo reale. L'autista assegnato parte per l'aeroporto calcolando l'orario in base al tuo effettivo atterraggio — non a quello programmato — e attende nella zona di accoglienza designata all'interno della sala arrivi, ben visibile con il cartello con il tuo nome.",
           "Una volta raggiunto il veicolo, l'autista carica i tuoi bagagli e inizia il viaggio verso il tuo alloggio. All'interno del veicolo, goditi acqua in bottiglia gratuita, climatizzazione e Wi-Fi (su richiesta). La nostra flotta premium include berline Mercedes-Benz per viaggi singoli o di coppia, berline executive per i viaggiatori d'affari e spaziosi minivan per famiglie e gruppi fino a otto passeggeri.",
-          "Tutti i percorsi, inclusi quelli con pedaggi autostradali come il Grande Raccordo Anulare di Roma (A90) o l'autostrada A8 verso Milano, sono inclusi nel tuo preventivo fisso. Non c'è nulla di extra da pagare all'arrivo. L'autista sceglierà il percorso più sicuro e veloce verso la tua destinazione, gestendo il traffico in modo intelligente grazie a dati in tempo reale. Se il tuo alloggio si trova all'interno di una ZTL (zona a traffico limitato), l'autista parcheggerà nel punto accessibile più vicino e ti guiderà fino all'ingresso.",
+          "Tutti i percorsi, inclusi quelli con pedaggi autostradali come il Grande Raccordo Anulare di Roma (A90) o l'autostrada A8 verso Milano, sono inclusi nel tuo preventivo. Non c'è nulla di extra da pagare all'arrivo. L'autista sceglierà il percorso più sicuro e veloce verso la tua destinazione, gestendo il traffico in modo intelligente grazie a dati in tempo reale. Se il tuo alloggio si trova all'interno di una ZTL (zona a traffico limitato), l'autista parcheggerà nel punto accessibile più vicino e ti guiderà fino all'ingresso.",
           "Per le partenze, ti prendiamo dal tuo alloggio a un orario concordato in anticipo, calcolato con un margine comodo prima della scadenza del check-in. I nostri autisti conoscono i modelli del traffico italiano, la disposizione dei terminal aeroportuali e le tendenze delle code al check-in per ogni aeroporto che serviamo. Includiamo sempre un margine di sicurezza per garantirti un arrivo tranquillo e puntuale.",
           "I viaggiatori d'affari che prenotano transfer aeroportuali per dirigenti e clienti possono richiedere la nostra opzione di viaggio silenzioso — autisti formati per rispettare la privacy professionale, disponibili ad assistere con i bagagli ed esperti nel raggiungere direttamente i distretti d'affari. Fatturazione mensile e gestione degli account aziendali sono disponibili.",
           "I transfer di ritorno vengono gestiti con la stessa precisione. Per una partenza dall'Italia, ti prendiamo all'ingresso dell'hotel, ti assistiamo con i bagagli e ti consegniamo all'ingresso corretto del terminal. L'orario di partenza viene calcolato in base all'orario di apertura del check-in del tuo volo, alla durata del viaggio nelle condizioni di traffico previste e a un margine di sicurezza che garantisce di non sentirti mai di fretta.",
@@ -112,9 +112,9 @@ export default function AirportTransfersPageIt() {
           "Monitoraggio del volo in tempo reale — il prelievo si adegua automaticamente senza costi extra",
           "Servizio di accoglienza (Meet & Greet) all'interno della sala arrivi con cartello personalizzato",
           "60 minuti di attesa gratuita per i voli internazionali, 30 minuti per quelli nazionali",
-          "Prezzi fissi e onnicomprensivi dal momento della prenotazione — zero costi nascosti",
+          "Prezzi onnicomprensivi concordati alla prenotazione — zero costi nascosti",
           "Autisti professionisti di lingua inglese con licenza N.C.C.",
-          "Disponibilità 24/7 — voli mattutini e notturni completamente coperti",
+          "Voli mattutini e notturni coperti su richiesta",
           "Flotta premium Mercedes-Benz con aria condizionata completa",
           "Cancellazione gratuita fino a 24 ore prima del prelievo",
           "Seggiolini per bambini, rialzi e ovetti disponibili gratuitamente su richiesta",
@@ -123,7 +123,7 @@ export default function AirportTransfersPageIt() {
           "Conferma immediata via email con numero di contatto dell'autista e istruzioni per l'incontro"
         ]}
         pricingTitle="Esempi di Tariffe per il Transfer Aeroportuale"
-        pricingNote="Ogni viaggio viene preventivato come tariffa fissa e tutto compreso — pedaggi, carburante e parcheggio inclusi, nessun tassametro e nessun costo aggiunto alla fine. Eventuali supplementi notturni, festivi o per attesa aggiuntiva previsti dalle nostre condizioni sono indicati nel preventivo prima della prenotazione."
+        pricingNote="Ogni viaggio viene preventivato singolarmente e confermato prima della partenza — pedaggi, carburante e parcheggio inclusi, nessun tassametro e nessun costo aggiunto alla fine. Eventuali supplementi notturni, festivi o per attesa aggiuntiva previsti dalle nostre condizioni sono indicati nel preventivo prima della prenotazione."
         pricingFootnote="Richiedi un preventivo esatto tramite il nostro modulo."
         ctaButtonText="Richiedi un preventivo"
         pricing={pricing}
@@ -158,7 +158,7 @@ export default function AirportTransfersPageIt() {
             </div>
             <div>
               <h3 className="text-2xl font-bold text-navy mb-3">Transfer Aeroporto di Roma Ciampino (CIA)</h3>
-              <p>L&apos;aeroporto di Ciampino serve compagnie low-cost come Ryanair e Wizz Air ed è situato a 15 km a sud-est di Roma. Nonostante sia più piccolo e più vicino alla città, i taxi locali senza tassametro a Ciampino sono noti per applicare tariffe eccessive ai turisti. Il nostro transfer privato a prezzo fisso da Ciampino al centro di Roma parte da €35 e, con un tempo di percorrenza medio di 40 minuti, è uno dei collegamenti aeroporto-città più veloci d&apos;Italia.</p>
+              <p>L&apos;aeroporto di Ciampino serve compagnie low-cost come Ryanair e Wizz Air ed è situato a 15 km a sud-est di Roma. Nonostante sia più piccolo e più vicino alla città, i taxi locali senza tassametro a Ciampino sono noti per applicare tariffe eccessive ai turisti. Il nostro transfer privato da Ciampino al centro di Roma parte da €35 e, con un tempo di percorrenza medio di 40 minuti, è uno dei collegamenti aeroporto-città più veloci d&apos;Italia.</p>
             </div>
             <div>
               <h3 className="text-2xl font-bold text-navy mb-3">Transfer Aeroporto di Milano Malpensa (MXP)</h3>

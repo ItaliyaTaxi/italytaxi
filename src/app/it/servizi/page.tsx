@@ -8,7 +8,7 @@ import { enHreflangFor } from '@/lib/i18n/page-registry';
 
 export const metadata: Metadata = {
   title: "Servizi di Taxi Privato in Italia | Tutte le Soluzioni di Trasferimento",
-  description: "Servizi taxi completi in tutta Italia. Da transfer aeroportuali e trasferimenti città-città a noleggio a ore e trasporto per matrimoni.",
+  description: "Servizi taxi completi in tutta Italia: transfer aeroportuali, trasferimenti città-città, noleggio a ore e matrimoni. Autisti NCC di lingua inglese.",
   alternates: {
     canonical: "/it/servizi",
     languages: enHreflangFor('/it/servizi'),
@@ -26,8 +26,8 @@ export default function ServicesPageIt() {
       a: "Puoi usare il nostro modulo di prenotazione online per un preventivo istantaneo o contattarci su WhatsApp per un prezzo personalizzato in base alle tue esigenze specifiche."
     },
     {
-      q: "I vostri servizi taxi sono disponibili 24/7?",
-      a: "Sì, i nostri servizi sono disponibili 24 ore su 24, 7 giorni su 7. Consigliamo di prenotare con almeno 24 ore di anticipo per garantire la disponibilità."
+      q: "Per quali orari posso prenotare un transfer?",
+      a: "Sono disponibili su richiesta anche i transfer di prima mattina e notturni, compresi i voli fuori orario. Non siamo un servizio di dispatch attivo 24 ore su 24: un prelievo fuori dagli orari standard viene confermato in fase di prenotazione anziché garantito su richiesta immediata. Consigliamo di prenotare con almeno 24 ore di anticipo."
     },
     {
       q: "Fornite veicoli di lusso per eventi aziendali?",

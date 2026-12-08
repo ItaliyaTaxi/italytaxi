@@ -62,6 +62,15 @@ export interface CityData extends RichPageContent {
     hero_image: string;
     description: string;
     popular_tours: string[];
+    /**
+     * Optional hero H1 override. Without these the city page renders
+     * "Luxury Transfer in <name>", which is fine for cities whose name is the
+     * search term but wrong where the demand sits on a different phrase
+     * (e.g. Como, where the searched term is "Lake Como transfer").
+     */
+    heroTitleTop?: string;
+    heroTitleBottom?: string;
+    heroDescription?: string;
 }
 
 export interface TourData extends RichPageContent {
@@ -455,8 +464,15 @@ export const cities: CityData[] = [
         hero_image: "/images/Lake Como.avif",
         description: "Explore the stunning shores of Lake Como with our luxury taxi service.",
         popular_tours: ["Bellagio Visit", "Villa Carlotta Tour", "Varenna Lakeside Walk"],
-        seoTitleAbsolute: 'Como Taxi Service & Lake Transfers | Book Your Ride', // 51 chars
-        metaDescription: 'Private taxi service in Como and across Lake Como. Transfers from Milan and Malpensa, journey times to every lake town, and fixed all-inclusive prices.',
+        // Cluster hub. Owns the generic "lake como transfer" group and the local
+        // "como taxi" group; Milan-origin demand belongs to
+        // /route/milan-to-lake-como-taxi and wedding demand to
+        // /services/lake-como-wedding-transfers.
+        seoTitleAbsolute: 'Lake Como Transfers | Como Taxi & Private Car Service', // 53 chars
+        metaDescription: 'Private Lake Como transfers and Como taxi service: Milan, Malpensa, Bellagio, Varenna. NCC-licensed English-speaking drivers, price confirmed before you book.',
+        heroTitleTop: 'Lake Como Transfers',
+        heroTitleBottom: 'and Como Taxi Service',
+        heroDescription: 'Private transfers across Lake Como and taxi service in Como town — from Milan, Malpensa, Bellagio, Varenna and Menaggio, with NCC-licensed English-speaking drivers.',
         sections: [
             { h2: 'Getting to Como from Milan and the Airports', p: [
                 'Como sits at the southern tip of the lake, the closest point to Milan, which is why it is the easiest of the lake towns to reach. The run from Milan is about 50 km and roughly 45 minutes.',
@@ -491,7 +507,7 @@ export const cities: CityData[] = [
             { q: 'How long does it take to reach Bellagio or Varenna?', a: 'Longer than Como, because the lakeside roads north are narrow and slow. Milan to Bellagio is about 80 km and roughly an hour and a half; Milan to Varenna about 90 km and an hour and forty minutes.' },
             { q: 'Can the driver reach my hotel door?', a: 'In most cases yes, though Como has a historic centre with limited vehicle access and some lakeside hotels sit on narrow roads. Where vehicles are not permitted, your driver stops at the nearest legal point.' },
             { q: 'Are the ferries worth using?', a: 'For the central stretch of the lake, usually yes. The car ferry between Bellagio, Varenna, Menaggio and Cadenabbia crosses in minutes against a long drive around the shoreline.' },
-            { q: 'Is the price fixed before I travel?', a: 'Yes. Each journey is quoted as a fixed all-inclusive fare covering motorway tolls, fuel and parking, confirmed before you travel. Night and public-holiday surcharges permitted under our terms are shown in the quote before you book.' },
+            { q: 'Do I know the price before I travel?', a: 'Yes. Each journey is quoted before you book, covering motorway tolls, fuel and parking, and that quote is confirmed in writing. Night and public-holiday surcharges permitted under our terms are shown in the quote before you book.' },
         ],
         relatedLinks: [
             { href: '/route/milan-to-lake-como-taxi', label: 'Milan to Lake Como transfer' },
@@ -797,6 +813,11 @@ export const routes: RouteData[] = [
         from: 'Milan',
         to: 'Lake Como',
         title: 'Milan to Lake Como Taxi Transfer',
+        // Cluster spoke: owns Milan- and Malpensa-origin demand only. The
+        // generic "lake como transfer" group belongs to /city/como and the
+        // wedding group to /services/lake-como-wedding-transfers.
+        seoTitleAbsolute: 'Milan to Lake Como Taxi Transfer | Private Car & Driver', // 55 chars
+        metaDescription: 'Private taxi from Milan or Malpensa to Lake Como: Como, Bellagio, Varenna and Menaggio. About 45 minutes to Como town, quoted per journey before you book.',
         hero_image: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&q=60&w=1200',
         description: 'Escape Milan\'s city bustle and arrive at the breathtaking shores of Lake Como with our private taxi. Professional drivers and the most direct route from Milan city centre or Malpensa Airport.',
         distance: '~50 km',
@@ -824,10 +845,10 @@ export const routes: RouteData[] = [
                 'That matters for planning your transfer: if your hotel is on the eastern branch, arriving at Varenna directly can make more sense than being driven to Bellagio and crossing. Equally, if you are staying centrally and only need the lake once, a single road transfer plus ferries for the rest of the stay is usually the cheaper plan.',
                 'We are happy to advise on which arrival point suits your itinerary when you enquire — including whether a direct transfer or a transfer plus ferry works better for your hotel.',
             ]},
-            { h2: 'Weddings, Events and Group Travel', p: [
-                'Lake Como handles a large volume of destination weddings, and the transport needs are different from a single airport run: guests arriving on different flights across several days, a shuttle pattern between hotel and venue, and timings that have to hold regardless of traffic.',
+            { h2: 'Group Travel and Event Transfers', p: [
+                'A group arriving for an event on the lake needs something different from a single airport run: guests landing on different flights across several days, a shuttle pattern between hotel and venue, and timings that have to hold regardless of traffic.',
                 'These are quoted per journey like any other transfer, with each leg priced and confirmed in advance. If you are coordinating a group, send the full schedule in one enquiry rather than booking legs separately — it is easier to keep the timings consistent and to assign suitable vehicles across the whole programme.',
-                'The same applies to corporate groups attending events in Milan who are staying on the lake, which is an increasingly common pattern during the city\'s trade-fair calendar.',
+                'Corporate groups attending events in Milan while staying on the lake are an increasingly common pattern during the city\'s trade-fair calendar. If you are planning a destination wedding, our Lake Como wedding transfer page covers guest shuttles, venue access and multi-day schedules in detail.',
             ]},
             { h2: 'Seasonal Considerations on the Lake Road', p: [
                 'Lake Como\'s season runs hard from late spring to early autumn, and the single-carriageway lakeside roads carry far more traffic in July and August than they were built for. A transfer that is comfortable in April can take noticeably longer in peak summer, especially on weekend afternoons.',
@@ -847,19 +868,19 @@ export const routes: RouteData[] = [
             { q: 'How long does it take to reach Bellagio or Varenna?', a: 'Longer than Como town, because the lakeside roads north are narrow and slow. Milan to Bellagio is about 80 km and roughly 1 hour 30 minutes, and Milan to Varenna about 90 km and roughly 1 hour 40 minutes, against about 45 minutes to Como.' },
             { q: 'Which Milan airport is best for Lake Como?', a: 'Malpensa. It is the most convenient airport for the lake because it sits north-west of Milan, so the transfer never crosses the city: about 50 minutes to Como town. Linate and Bergamo are also served but take longer in traffic. Send your flight number and hotel and we track the flight and quote the exact journey.' },
             { q: 'Can the driver reach my hotel door?', a: 'In most cases yes, but parts of the lake have restricted-traffic zones and stepped lanes — Bellagio and Varenna in particular. Where vehicles are not permitted, your driver stops at the nearest legal point. Give us the hotel name when booking so the approach is planned in advance.' },
-            { q: 'Do you cover wedding and group transport on Lake Como?', a: 'Yes. Each leg is quoted and confirmed in advance. For a group, send the whole schedule in a single enquiry rather than booking legs separately, so timings stay consistent and suitable vehicles are assigned across the programme.' },
+            { q: 'Do you cover group transport on Lake Como?', a: 'Yes. Each leg is quoted and confirmed in advance. For a group, send the whole schedule in a single enquiry rather than booking legs separately, so timings stay consistent and suitable vehicles are assigned across the programme. Destination weddings are covered on our dedicated Lake Como wedding transfers page.' },
             { q: 'Is a surcharge ever added to this transfer?', a: 'Journeys starting between 22:00 and 06:00 and on Italian public holidays can carry a surcharge. Where one applies it is calculated into the quote you receive before you book, so the figure you confirm is the figure you pay. Tolls, fuel and parking are already included.' },
             { q: 'Is there a train to Bellagio?', a: 'No. Bellagio has no railway station. By public transport you take a train to Como or Varenna and continue by ferry or bus, which usually means at least one change with luggage. A private transfer takes you from Milan or Malpensa to your Bellagio hotel in one journey, to the nearest point a car can reach.' },
         ],
         relatedLinks: [
             { href: '/distance/milan-to-lake-como-distance', label: 'Milan to Lake Como Distance Guide' },
-            { href: '/blog/lake-como-wedding-transfers', label: 'Lake Como Wedding & Event Transfers' },
+            { href: '/services/lake-como-wedding-transfers', label: 'Lake Como wedding transfers' },
             { href: '/route/milan-to-bellagio-taxi', label: 'Continue to Bellagio' },
             { href: '/route/milan-to-varenna-taxi', label: 'Transfers to Varenna' },
             { href: '/route/milan-malpensa-to-como-taxi', label: 'Arriving at Malpensa instead' },
             { href: '/route/malpensa-to-bellagio-taxi', label: 'Malpensa Airport to Bellagio' },
             { href: '/route/malpensa-to-varenna-taxi', label: 'Malpensa Airport to Varenna' },
-            { href: '/city/como', label: 'Como taxi service' },
+            { href: '/city/como', label: 'Lake Como transfers and Como taxi service' },
             { href: '/airport/milan-malpensa', label: 'Milan Malpensa airport transfers' },
             { href: '/tour/lake-como', label: 'A full day on Lake Como with a driver' },
             { href: '/day-trips/milan-to-lake-como-day-trip', label: 'Milan to Lake Como day trip' },

@@ -13,21 +13,21 @@ import { enHreflangFor } from '@/lib/i18n/page-registry';
 
 export const metadata: Metadata = {
   title: "Trasferimenti Città-Città in Italia | Taxi Privato",
-  description: "Taxi privati per trasferimenti intercity tra tutte le città italiane. Roma-Firenze, Milano-Venezia, Napoli-Amalfi e altro. Prezzo fisso, servizio porta a porta.",
+  description: "Taxi privati per trasferimenti intercity tra tutte le città italiane. Roma-Firenze, Milano-Venezia, Napoli-Amalfi e altro. Prezzo concordato in anticipo, servizio porta a porta.",
   alternates: {
     canonical: "/it/servizi/trasferimenti-citta-citta",
     languages: enHreflangFor('/it/servizi/trasferimenti-citta-citta'),
   },
   openGraph: {
     title: "Trasferimenti Città-Città in Italia | Taxi Privato",
-    description: "Taxi privati per trasferimenti intercity tra tutte le città italiane. Prezzo fisso, servizio porta a porta con autisti professionisti.",
+    description: "Taxi privati per trasferimenti intercity tra tutte le città italiane. Prezzo concordato in anticipo, servizio porta a porta con autisti professionisti.",
   },
 };
 
 const faqs = [
   {
     q: "Come prenoto un taxi privato tra città italiane?",
-    a: "La prenotazione è semplice — usa il nostro modulo online, inserisci la città di partenza, la destinazione, la data e il numero di passeggeri. Riceverai immediatamente un prezzo fisso e la conferma della prenotazione via email. In alternativa, contattaci su WhatsApp per un preventivo personalizzato."
+    a: "La prenotazione è semplice — usa il nostro modulo online, inserisci la città di partenza, la destinazione, la data e il numero di passeggeri. Riceverai immediatamente un prezzo e la conferma della prenotazione via email. In alternativa, contattaci su WhatsApp per un preventivo personalizzato."
   },
   {
     q: "Un taxi privato intercity è più economico del treno in Italia?",
@@ -39,7 +39,7 @@ const faqs = [
   },
   {
     q: "Quanto dura il viaggio da Roma a Firenze in taxi privato?",
-    a: "Il viaggio da Roma a Firenze richiede circa 2,5–3 ore a seconda del traffico e del percorso scelto. Utilizziamo sempre le autostrade a pedaggio per il viaggio più rapido e confortevole — tutti i costi dei pedaggi sono inclusi nel prezzo fisso."
+    a: "Il viaggio da Roma a Firenze richiede circa 2,5–3 ore a seconda del traffico e del percorso scelto. Utilizziamo sempre le autostrade a pedaggio per il viaggio più rapido e confortevole — tutti i costi dei pedaggi sono inclusi nel prezzo preventivato."
   },
   {
     q: "Quanti bagagli posso portare in un trasferimento città-città?",
@@ -81,7 +81,7 @@ export default function CityToCityPageIt() {
       <PageHero
         titleTop="Trasferimenti Città-Città"
         titleBottom="Privati e Comodi in Italia"
-        description="Evita i treni affollati. Viaggia porta a porta tra Roma, Firenze, Milano, Venezia e ogni città italiana in un veicolo privato e climatizzato a prezzo fisso."
+        description="Evita i treni affollati. Viaggia porta a porta tra Roma, Firenze, Milano, Venezia e ogni città italiana in un veicolo privato e climatizzato, con prezzo concordato in anticipo."
         backgroundImage="/images/hero.png"
         buttonText="Prenota il Trasferimento Intercity"
         breadcrumbs={[
@@ -94,7 +94,7 @@ export default function CityToCityPageIt() {
         introTitle="Il Modo più Intelligente di Viaggiare tra le Città Italiane"
         introParagraphs={[
           "La rete ferroviaria italiana è eccellente — ma non è sempre la scelta più pratica. I treni richiedono di raggiungere la stazione, acquistare i biglietti, gestire le coincidenze e trasportare i bagagli attraverso snodi affollati prima di prendere un altro taxi per la destinazione finale.",
-          "Il nostro servizio di taxi intercity privato offre un unico viaggio porta a porta senza interruzioni. Il tuo autista ti preleva dal tuo alloggio e ti accompagna direttamente al tuo hotel, villa o appartamento nella città di destinazione — senza cambi, senza code e con un prezzo fisso concordato in anticipo.",
+          "Il nostro servizio di taxi intercity privato offre un unico viaggio porta a porta senza interruzioni. Il tuo autista ti preleva dal tuo alloggio e ti accompagna direttamente al tuo hotel, villa o appartamento nella città di destinazione — senza cambi, senza code e con un prezzo concordato in anticipo.",
           "Che tu stia viaggiando da Roma a Firenze per un weekend, collegando Milano a Venezia per una riunione di lavoro o intraprendendo un grande tour dell'Italia, i nostri veicoli confortevoli e i nostri autisti esperti rendono il viaggio stesso un piacere."
         ]}
         detailTitle="Perché Famiglie, Gruppi e Viaggiatori d'Affari ci Scelgono"
@@ -107,20 +107,20 @@ export default function CityToCityPageIt() {
         ]}
         benefits={[
           "Vero servizio porta a porta — niente treni, niente stazioni",
-          "Prezzi fissi con tutti i pedaggi e le tasse autostradali inclusi",
+          "Tutti i pedaggi e le tasse autostradali inclusi nel preventivo",
           "Parti all'orario che preferisci, non secondo l'orario dei treni",
           "Ampia capacità di bagaglio — nessuna restrizione",
           "Soste di comfort incluse sui percorsi superiori a 3 ore",
           "Flotta di veicoli premium, inclusi minivan da 8 posti per i gruppi",
           "Autisti professionisti di lingua inglese esperti dei percorsi",
-          "Disponibilità 24/7 — partenze mattutine presto e arrivi notturni",
+          "Partenze mattutine presto e arrivi notturni su richiesta",
           "Soste panoramiche opzionali per fotografare i luoghi lungo il percorso",
           "Cancellazione gratuita fino a 24 ore prima del prelievo",
           "Adatto per itinerari multi-città in Italia",
           "Seggiolini per bambini disponibili gratuitamente su richiesta"
         ]}
         pricingTitle="Esempi di Tariffe per Trasferimenti Intercity"
-        pricingNote="Ogni viaggio viene preventivato come tariffa fissa e tutto compreso — pedaggi, carburante e parcheggio inclusi, nessun tassametro e nessun costo aggiunto alla fine. Eventuali supplementi notturni, festivi o per attesa aggiuntiva previsti dalle nostre condizioni sono indicati nel preventivo prima della prenotazione."
+        pricingNote="Ogni viaggio viene preventivato singolarmente e confermato prima della partenza — pedaggi, carburante e parcheggio inclusi, nessun tassametro e nessun costo aggiunto alla fine. Eventuali supplementi notturni, festivi o per attesa aggiuntiva previsti dalle nostre condizioni sono indicati nel preventivo prima della prenotazione."
         pricingFootnote="Richiedi un preventivo esatto tramite il nostro modulo."
         ctaButtonText="Richiedi un preventivo"
         pricing={pricing}
