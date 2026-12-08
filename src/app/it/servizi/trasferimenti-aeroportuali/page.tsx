@@ -54,14 +54,14 @@ const faqs = [
 ];
 
 const pricing: PricingTier[] = [
-  { label: "Berlina Economy", price: "Da €45", note: "Roma FCO → Centro città (fino a 3 pax)" },
+  { label: "Berlina Economy", price: "Da €85", note: "Roma FCO → Centro città (fino a 3 pax)" },
   { label: "Business Class", price: "Da €90", note: "Milano MXP → Centro città (fino a 3 pax)", popular: true },
   { label: "Minivan di Gruppo", price: "Da €99", note: "Venezia VCE → Centro città (fino a 7 pax)" },
 ];
 
 const routes: RouteItem[] = [
-  { from: "Roma Fiumicino (FCO)", to: "Centro di Roma", duration: "~35–55 min", price: "Da €45" },
-  { from: "Roma Ciampino (CIA)", to: "Centro di Roma", duration: "~25–40 min", price: "Da €35" },
+  { from: "Roma Fiumicino (FCO)", to: "Centro di Roma", duration: "~35–55 min", price: "Da €85" },
+  { from: "Roma Ciampino (CIA)", to: "Centro di Roma", duration: "~25–40 min", price: "Da €85" },
   { from: "Milano Malpensa (MXP)", to: "Centro di Milano", duration: "~50–70 min", price: "Da €90" },
   { from: "Aeroporto di Venezia (VCE)", to: "Venezia / Mestre", duration: "~20–30 min", price: "Da €55" },
   { from: "Aeroporto di Firenze (FLR)", to: "Centro di Firenze", duration: "~20–30 min", price: "Da €35" },
@@ -154,11 +154,11 @@ export default function AirportTransfersPageIt() {
           <div className="space-y-8 text-gray-700 text-lg leading-relaxed">
             <div>
               <h3 className="text-2xl font-bold text-navy mb-3">Transfer Aeroporto di Roma Fiumicino (FCO)</h3>
-              <p>L&apos;Aeroporto Internazionale Leonardo da Vinci — universalmente noto come Fiumicino — è il più grande e trafficato d&apos;Italia, con oltre 40 milioni di passeggeri all&apos;anno. Situato a 32 km a sud-ovest del centro di Roma, il viaggio verso il centro città richiede tra 35 e 55 minuti a seconda del traffico. Il nostro transfer privato da FCO al centro di Roma parte da €45 e copre tutte le destinazioni, incluso il centro storico, Trastevere, Parioli, il quartiere EUR e Ostia.</p>
+              <p>L&apos;Aeroporto Internazionale Leonardo da Vinci — universalmente noto come Fiumicino — è il più grande e trafficato d&apos;Italia, con oltre 40 milioni di passeggeri all&apos;anno. Situato a 32 km a sud-ovest del centro di Roma, il viaggio verso il centro città richiede tra 35 e 55 minuti a seconda del traffico. Il nostro transfer privato da FCO al centro di Roma parte da €85 e copre tutte le destinazioni, incluso il centro storico, Trastevere, Parioli, il quartiere EUR e Ostia.</p>
             </div>
             <div>
               <h3 className="text-2xl font-bold text-navy mb-3">Transfer Aeroporto di Roma Ciampino (CIA)</h3>
-              <p>L&apos;aeroporto di Ciampino serve compagnie low-cost come Ryanair e Wizz Air ed è situato a 15 km a sud-est di Roma. Nonostante sia più piccolo e più vicino alla città, i taxi locali senza tassametro a Ciampino sono noti per applicare tariffe eccessive ai turisti. Il nostro transfer privato da Ciampino al centro di Roma parte da €35 e, con un tempo di percorrenza medio di 40 minuti, è uno dei collegamenti aeroporto-città più veloci d&apos;Italia.</p>
+              <p>L&apos;aeroporto di Ciampino serve compagnie low-cost come Ryanair e Wizz Air ed è situato a 15 km a sud-est di Roma. Nonostante sia più piccolo e più vicino alla città, i taxi locali senza tassametro a Ciampino sono noti per applicare tariffe eccessive ai turisti. Il nostro transfer privato da Ciampino al centro di Roma parte da €85 e, con un tempo di percorrenza medio di 40 minuti, è uno dei collegamenti aeroporto-città più veloci d&apos;Italia.</p>
             </div>
             <div>
               <h3 className="text-2xl font-bold text-navy mb-3">Transfer Aeroporto di Milano Malpensa (MXP)</h3>

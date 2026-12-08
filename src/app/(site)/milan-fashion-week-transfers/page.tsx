@@ -49,7 +49,7 @@ const faqs = [
 ];
 
 const pricing: PricingTier[] = [
-  { label: "Economy Sedan", price: "From €75", note: "Malpensa MXP → Milan Centre (up to 3 pax)" },
+  { label: "Economy Sedan", price: "From €90", note: "Malpensa MXP → Milan Centre (up to 3 pax)" },
   { label: "Business Class", price: "From €110", note: "MXP → Milan Centre — Mercedes E/S-Class", popular: true },
   { label: "Linate Transfer", price: "From €45", note: "LIN → Milan Centre (up to 3 pax)" },
   { label: "Bergamo Transfer", price: "From €90", note: "BGY → Milan Centre (up to 3 pax)" },
@@ -57,7 +57,7 @@ const pricing: PricingTier[] = [
 ];
 
 const routes: RouteItem[] = [
-  { from: "Milan Malpensa (MXP)", to: "Milan City Centre / Quadrilatero della Moda", duration: "~50–70 min", price: "From €75" },
+  { from: "Milan Malpensa (MXP)", to: "Milan City Centre / Quadrilatero della Moda", duration: "~50–70 min", price: "From €90" },
   { from: "Milan Linate (LIN)", to: "Milan City Centre", duration: "~20–30 min", price: "From €45" },
   { from: "Milan Bergamo / Orio al Serio (BGY)", to: "Milan City Centre", duration: "~50–65 min", price: "From €90" },
   { from: "Hotel (Brera / Quadrilatero / Porta Nuova)", to: "Fashion Week venue or showroom", duration: "Varies by location", price: "On request" },

@@ -181,6 +181,8 @@ export default async function ItalianDistancePage({ params }: { params: Promise<
                         drivingDuration={facts.drivingDuration}
                         trainDuration={facts.trainDuration}
                         drivingDistance={facts.drivingDistance}
+                        fromPrice={facts.fromPrice}
+                        fromPriceNote={facts.fromPriceNoteIt}
                     />
 
                     <h2 className="text-2xl font-bold text-navy mt-12 mb-4">Centro-Centro o Porta a Porta</h2>

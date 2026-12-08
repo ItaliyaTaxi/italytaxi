@@ -83,6 +83,8 @@ export default function DistancePageContent({ page }: { page: DistancePage }) {
                         drivingDuration={page.drivingDuration}
                         trainDuration={page.trainDuration}
                         drivingDistance={page.drivingDistance}
+                        fromPrice={page.fromPrice}
+                        fromPriceNote={page.fromPriceNote}
                     />
                     <p className="text-xs text-gray-500 italic mb-8">{page.straightLineNote}</p>
 

@@ -50,14 +50,14 @@ const faqs = [
 ];
 
 const pricing: PricingTier[] = [
-  { label: "Civitavecchia → Roma", price: "Da €80", note: "~70 min · Fino a 3 passeggeri" },
+  { label: "Civitavecchia → Roma", price: "Da €190", note: "~70 min · Fino a 3 passeggeri" },
   { label: "Livorno → Firenze", price: "Da €70", note: "~1 ora · Più richiesto", popular: true },
   { label: "Porto di Napoli → Città", price: "Da €35", note: "~20 min · Fino a 3 passeggeri" },
 ];
 
 const routes: RouteItem[] = [
-  { from: "Porto di Civitavecchia", to: "Centro di Roma", duration: "~70 min", price: "Da €80" },
-  { from: "Porto di Civitavecchia", to: "Roma Fiumicino (FCO)", duration: "~60 min", price: "Da €90" },
+  { from: "Porto di Civitavecchia", to: "Centro di Roma", duration: "~70 min", price: "Da €190" },
+  { from: "Porto di Civitavecchia", to: "Roma Fiumicino (FCO)", duration: "~60 min", price: "Da €190" },
   { from: "Porto di Livorno", to: "Centro di Firenze", duration: "~60 min", price: "Da €70" },
   { from: "Porto di Napoli", to: "Centro di Napoli", duration: "~20 min", price: "Da €35" },
   { from: "Porto di Napoli", to: "Pompei", duration: "~30 min", price: "Da €55" },

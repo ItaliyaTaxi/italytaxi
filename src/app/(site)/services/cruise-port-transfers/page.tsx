@@ -50,14 +50,14 @@ const faqs = [
 ];
 
 const pricing: PricingTier[] = [
-  { label: "Civitavecchia → Rome", price: "From €80", note: "~70 min · Up to 3 passengers" },
+  { label: "Civitavecchia → Rome", price: "From €190", note: "~70 min · Up to 3 passengers" },
   { label: "Livorno → Florence", price: "From €70", note: "~1 hr · Most requested", popular: true },
   { label: "Naples Port → City", price: "From €35", note: "~20 min · Up to 3 passengers" },
 ];
 
 const routes: RouteItem[] = [
-  { from: "Civitavecchia Port", to: "Rome City Centre", duration: "~70 min", price: "From €80" },
-  { from: "Civitavecchia Port", to: "Rome Fiumicino (FCO)", duration: "~60 min", price: "From €90" },
+  { from: "Civitavecchia Port", to: "Rome City Centre", duration: "~70 min", price: "From €190" },
+  { from: "Civitavecchia Port", to: "Rome Fiumicino (FCO)", duration: "~60 min", price: "From €190" },
   { from: "Livorno Port", to: "Florence Centre", duration: "~60 min", price: "From €70" },
   { from: "Naples Port", to: "Naples City Centre", duration: "~20 min", price: "From €35" },
   { from: "Naples Port", to: "Pompeii", duration: "~30 min", price: "From €55" },

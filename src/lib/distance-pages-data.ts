@@ -53,6 +53,16 @@ export interface DistancePage {
     byTrain: string[];
 
     byPrivateTransfer: string[];
+    // Starting rate for this pair, shown in the in-article booking box.
+    // ONLY set this where the rate is owner-confirmed or published
+    // consistently across the site. It always renders behind a "from" —
+    // these are starting rates, never fixed prices. Leave unset if in doubt:
+    // the box renders fine without it.
+    fromPrice?: string;
+    fromPriceNote?: string;
+    // Italian rendering of fromPriceNote. The /it/distance pages read the
+    // English facts object, so without this the English note leaks through.
+    fromPriceNoteIt?: string;
     routePageSlug: string; // slug in the /route/[slug] cluster
     routePageLabel: string;
     secondaryRoutePageSlug?: string; // for symmetric pairs with route pages in both directions
@@ -141,6 +151,7 @@ export const distancePages: DistancePage[] = [
     },
     {
         slug: 'rome-to-florence-distance',
+        fromPrice: '€250',
         seoTitleAbsolute: 'Rome to Florence Distance & Private Transfer | Get a Quote',
         itSlug: 'distanza-da-roma-a-firenze',
         origin: 'Rome',
@@ -273,6 +284,7 @@ export const distancePages: DistancePage[] = [
     },
     {
         slug: 'rome-to-naples-distance',
+        fromPrice: '€200',
         seoTitleAbsolute: 'Rome to Naples Distance & Transfer | Reserve a Car',
         itSlug: 'distanza-da-roma-a-napoli',
         origin: 'Rome',
@@ -338,6 +350,7 @@ export const distancePages: DistancePage[] = [
     },
     {
         slug: 'milan-to-venice-distance',
+        fromPrice: '€260',
         itSlug: 'distanza-da-milano-a-venezia',
         origin: 'Milan',
         dest: 'Venice',
@@ -403,6 +416,7 @@ export const distancePages: DistancePage[] = [
     },
     {
         slug: 'naples-to-amalfi-coast-distance',
+        fromPrice: '€150',
         seoTitleAbsolute: 'Naples to Amalfi Coast Distance & Taxi | Book a Transfer',
         itSlug: 'distanza-da-napoli-alla-costiera-amalfitana',
         origin: 'Naples',
@@ -856,6 +870,9 @@ export const distancePages: DistancePage[] = [
     },
     {
         slug: 'rome-fiumicino-to-civitavecchia-distance',
+        fromPrice: '€190',
+        fromPriceNote: 'up to 3 passengers and 3 bags',
+        fromPriceNoteIt: 'fino a 3 passeggeri e 3 bagagli',
         seoTitleAbsolute: 'Fiumicino to Civitavecchia Distance | Book a Transfer',
         itSlug: 'distanza-dallaeroporto-di-fiumicino-a-civitavecchia',
         origin: 'Rome Fiumicino Airport',
