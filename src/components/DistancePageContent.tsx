@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/PageHero';
+import DistanceBookingBox from '@/components/DistanceBookingBox';
 import FAQSection from '@/components/FAQSection';
 import { Ruler, Car, TrainFront, Clock, ChevronRight } from 'lucide-react';
 import type { DistancePage } from '@/lib/distance-pages-data';
@@ -33,7 +34,7 @@ export default function DistancePageContent({ page }: { page: DistancePage }) {
                 description={`How far apart are ${origin} and ${dest}? Straight-line, driving and train distances compared, with real travel times.`}
                 backgroundImage={page.heroImage}
                 buttonText="Get a Transfer Quote"
-                buttonLink="/book-now"
+                buttonLink={`/route/${page.routePageSlug}`}
                 breadcrumbs={[
                     { name: 'Home', item: '/' },
                     { name: h1, item: `/distance/${slug}` },
@@ -68,6 +69,21 @@ export default function DistancePageContent({ page }: { page: DistancePage }) {
                             <p className="text-navy font-extrabold text-sm">{page.trainDuration}</p>
                         </div>
                     </div>
+
+                    {/* Booking box — placed directly after the distance answer.
+                        The reader has what they searched for by this point, so
+                        this is where the ride is worth offering. It links to the
+                        /route/ page rather than /book-now so the ranking strength
+                        of this page feeds a page that can rank. */}
+                    <DistanceBookingBox
+                        origin={origin}
+                        dest={dest}
+                        routeHref={`/route/${page.routePageSlug}`}
+                        routeLabel={page.routePageLabel}
+                        drivingDuration={page.drivingDuration}
+                        trainDuration={page.trainDuration}
+                        drivingDistance={page.drivingDistance}
+                    />
                     <p className="text-xs text-gray-500 italic mb-8">{page.straightLineNote}</p>
 
                     {/* City-centre vs door-to-door */}

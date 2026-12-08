@@ -3,6 +3,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import FAQSection from '@/components/FAQSection';
 import RouteMapLoader from '@/components/RouteMapLoader';
+import DistanceBookingBox from '@/components/DistanceBookingBox';
 import { ArrowRight, MapPin, Route as RouteIcon, Clock, Info, ChevronRight } from 'lucide-react';
 import type { RichDistancePage } from '@/lib/rich-distance-pages-data';
 
@@ -121,6 +122,21 @@ export default function RichDistancePageContent({ page }: { page: RichDistancePa
                     {page.howFarIsIt.map((p, i) => (
                         <p key={i} className="text-[#3F3B2E] leading-relaxed mb-4">{p}</p>
                     ))}
+
+                    {/* Booking box — immediately after the distance answer, for
+                        the same reason as the standard template: the reader has
+                        what they searched for, and the primary link goes to the
+                        /route/ page rather than /book-now. */}
+                    <DistanceBookingBox
+                        origin={origin}
+                        dest={dest}
+                        routeHref={`/route/${page.routePageSlug}`}
+                        drivingDuration={page.drivingDurationRange}
+                        drivingDistance={page.drivingDistanceKm}
+                        trainDuration={
+                            page.transportOptions.find((t) => /train|rail/i.test(t.mode))?.time
+                        }
+                    />
                 </section>
 
                 {/* ── Journey timeline ──────────────────────────────────────── */}

@@ -3,6 +3,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import FAQSection from '@/components/FAQSection';
 import RouteMapLoader from '@/components/RouteMapLoader';
+import DistanceBookingBox from '@/components/DistanceBookingBox';
 import { ArrowRight, MapPin, Route as RouteIcon, Clock, Info, ChevronRight } from 'lucide-react';
 import type { RichDistancePage } from '@/lib/rich-distance-pages-data';
 import type { RichDistancePageIt } from '@/lib/rich-distance-pages-it-data';
@@ -120,6 +121,21 @@ export default function RichDistancePageContentIt({ page, facts }: { page: RichD
                     {page.howFarIsIt.map((p, i) => (
                         <p key={i} className="text-[#3F3B2E] leading-relaxed mb-4">{p}</p>
                     ))}
+
+                    {/* Booking box, directly after the distance answer. Falls
+                        back to the city-to-city service page where no Italian
+                        route page exists, since the IT route slugs differ from
+                        the English ones. */}
+                    <DistanceBookingBox
+                        lang="it"
+                        origin={origin}
+                        dest={dest}
+                        routeHref={page.routePageSlugIt ? `/it/route/${page.routePageSlugIt}` : '/it/servizi/trasferimenti-citta-citta'}
+                        routeLabel={page.routePageLabelIt}
+                        drivingDuration={facts.drivingDurationRange}
+                        drivingDistance={facts.drivingDistanceKm}
+                        trainDuration={page.transportOptions.find((t) => /tren|rail/i.test(t.mode))?.time}
+                    />
                 </section>
 
                 {/* ── Journey timeline ──────────────────────────────────────── */}

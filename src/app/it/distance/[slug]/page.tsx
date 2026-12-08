@@ -11,6 +11,7 @@ import { getAllItDistancePages, type DistanceLangContentIt } from '@/lib/distanc
 import { findRichDistancePage } from '@/lib/rich-distance-pages-data';
 import { getAllRichDistancePagesIt, findRichDistancePageIt } from '@/lib/rich-distance-pages-it-data';
 import RichDistancePageContentIt from '@/components/RichDistancePageContentIt';
+import DistanceBookingBox from '@/components/DistanceBookingBox';
 
 import { DISTANCE_GUIDES_LAST_REVIEWED, formatReviewDate, distanceArticleSchema } from '@/lib/distance-review';
 
@@ -165,6 +166,22 @@ export default async function ItalianDistancePage({ params }: { params: Promise<
                         </div>
                     </div>
                     <p className="text-xs text-gray-500 italic mb-8">{facts.straightLineNote}</p>
+
+                    {/* Booking box, directly after the distance answer. The
+                        primary link goes to the Italian route page where one
+                        exists, and falls back to the city-to-city service page
+                        otherwise: the IT route slugs differ from the English
+                        ones, so a derived /it/route/{englishSlug} would 404. */}
+                    <DistanceBookingBox
+                        lang="it"
+                        origin={facts.origin}
+                        dest={facts.dest}
+                        routeHref={c.routePageSlugIt ? `/it/route/${c.routePageSlugIt}` : '/it/servizi/trasferimenti-citta-citta'}
+                        routeLabel={c.routePageLabelIt}
+                        drivingDuration={facts.drivingDuration}
+                        trainDuration={facts.trainDuration}
+                        drivingDistance={facts.drivingDistance}
+                    />
 
                     <h2 className="text-2xl font-bold text-navy mt-12 mb-4">Centro-Centro o Porta a Porta</h2>
                     {c.centreVsDoorToDoor.map((p, i) => (
