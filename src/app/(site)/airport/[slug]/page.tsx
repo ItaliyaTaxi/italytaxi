@@ -10,6 +10,7 @@ import ServiceSchema from '@/components/ServiceSchema';
 import Image from 'next/image';
 import Link from 'next/link';
 import { extraRoutesRome } from '@/lib/extra-routes-rome';
+import VehiclePriceTable, { type VehicleTier } from '@/components/VehiclePriceTable';
 
 // ── Airport-specific unique content ─────────────────────────────────────────
 interface AirportRichData {
@@ -26,6 +27,18 @@ interface AirportRichData {
     // that omit it render exactly the generic list. FAQSection builds the
     // FAQPage schema from the same combined array.
     extraFaqs?: { q: string; a: string; link?: { text: string; href: string } }[];
+    // Meta description override. Airports that omit it use the generated one.
+    seoDescription?: string;
+    // Starting rates per vehicle, rendered above the journey-times block.
+    // Opt-in: airports without confirmed rates render exactly as before.
+    // Only ever populate this from rates the owner has confirmed.
+    pricing?: {
+        routeLabel: string;
+        heading?: string;
+        intro?: string;
+        note?: string;
+        vehicles: VehicleTier[];
+    };
 }
 
 // Shorter display names used in the H1 and generated <title> where the full
@@ -60,6 +73,46 @@ const airportRichData: Record<string, AirportRichData> = {
         relatedRoutes: extraRoutesRome.map((r) => ({ href: `/route/${r.slug}`, label: `Fiumicino to ${r.to}` })),
     },
     'milan-malpensa': {
+        // Owner-confirmed 2026-12-08: starting rates €90 / €115 / €125 for the
+        // Malpensa–Milan run. This replaces the conflicting "Da €75" that was
+        // published on /it/servizi/trasferimenti-aeroportuali. Same three-tier
+        // structure as the Rome page (€85 / €110 / €120).
+        // "from" is mandatory — these are starting rates, never a fixed price.
+        seoTitle: 'Malpensa Airport Transfer to Milan from €90 | Private Car',
+        seoDescription:
+            'Malpensa (MXP) to central Milan from €90 per car, €115 per van. Meet & greet in Terminal 1 or 2, flight tracking, 60 minutes free waiting. See all prices.',
+        pricing: {
+            routeLabel: 'Malpensa Airport to central Milan',
+            heading: 'Malpensa to Milan — starting rates',
+            intro:
+                'Prices are per vehicle, not per person, and cover motorway tolls, fuel and parking. They are starting rates for the Malpensa–Milan city-centre run: your own address, party size and luggage are priced into the figure you are given before you book, and nothing is added afterwards without your agreement.',
+            note:
+                'Journeys starting between 22:00 and 06:00 and on Italian public holidays can carry a surcharge; where one applies it is shown before you book. For comparison, the official licensed-taxi tariff set by Regione Lombardia is €114 from Malpensa to the city of Milan. Lake Como, Bergamo, Lugano and Turin are priced separately — send the address for those.',
+            vehicles: [
+                {
+                    tier: 'Sedan',
+                    examples: 'Mercedes E-Class, BMW 5 Series or similar',
+                    passengers: 'Up to 3 passengers',
+                    bags: 'Up to 3 suitcases',
+                    from: '€90',
+                    popular: true,
+                },
+                {
+                    tier: 'Van',
+                    examples: 'Mercedes V-Class or similar',
+                    passengers: 'Up to 7 passengers',
+                    bags: 'Up to 10 suitcases',
+                    from: '€115',
+                },
+                {
+                    tier: 'Large van',
+                    examples: 'Mercedes V-Class or similar',
+                    passengers: '8 passengers',
+                    bags: 'Up to 10 suitcases',
+                    from: '€125',
+                },
+            ],
+        },
         terminalPickup:
             'Milan Malpensa Airport (MXP) has two terminals: Terminal 2 is used only by easyJet; every other airline — including ITA Airways, Ryanair and Wizz Air — uses Terminal 1. Confirm your terminal when booking — the terminals are 3km apart and not walkable. Your driver will meet you in the arrivals hall of your correct terminal, name sign displayed, immediately after you clear customs. Terminal 1: exit into the arrivals hall, where your driver waits with a name sign. Terminal 2: exit directly from the single arrivals gate — the meeting area is just outside. From MXP, the drive to Milan city centre takes about 50–65 minutes under normal conditions. If you are connecting to Lake Como (about 50 min) or Bergamo (55–70 min), confirm at booking so the driver is positioned correctly.',
         travelTimes: [
@@ -75,7 +128,7 @@ const airportRichData: Record<string, AirportRichData> = {
         extraFaqs: [
             {
                 q: 'How much is a taxi from Malpensa to Milan?',
-                a: 'Official taxis charge a fixed €114 from Malpensa to any address in the city of Milan, €94 to Fiera Milano in Rho and €128 to Linate airport, set by Regione Lombardia. Our private transfers are quoted per journey on request: send your flight, address, passengers and luggage, and you receive a fixed, all-inclusive price before you confirm, usually within 2–3 hours.',
+                a: 'Official licensed taxis charge a fixed €114 from Malpensa to any address in the city of Milan, €94 to Fiera Milano in Rho and €128 to Linate airport, set by Regione Lombardia. Our private transfers start from €90 for a car carrying up to 3 passengers and 3 bags, from €115 for a van carrying up to 7 passengers, and from €125 for a van carrying 8. Those are starting rates rather than a tariff: send your flight, address, passengers and luggage and the figure for your actual journey is confirmed in writing before you book, usually within 2–3 hours. Tolls, fuel and parking are inside it.',
             },
             {
                 q: 'Which Malpensa terminal will I arrive at?',
@@ -288,7 +341,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         // An airport that sets seoTitle in airportRichData controls its whole
         // <title>; the rest use "{display name} Transfer & Taxi | Italy Taxi Service".
         title: { absolute: airportRichData[slug]?.seoTitle ?? `${airportDisplayName(airport)} Transfer & Taxi | Italy Taxi Service` },
-        description: `Book the most reliable and affordable private taxi transfer to or from ${airportName}. 24/7 service, top-rated English-speaking drivers, and fixed pricing.`,
+        // The generated description previously claimed "24/7 service" and
+        // "fixed pricing" on every airport page. Both are owner-confirmed
+        // FALSE. Airports can override this with seoDescription.
+        description:
+            airportRichData[slug]?.seoDescription ??
+            `Private taxi transfers to and from ${airportName}. NCC-licensed, English-speaking drivers, meet & greet on arrival and flight tracking. Get your price before you book.`,
         alternates: {
             canonical: `/airport/${slug}`,
         }
@@ -421,6 +479,17 @@ export default async function AirportPage({ params }: { params: Promise<{ slug: 
                         </div>
                     </div>
                 </section>
+            )}
+
+            {/* ── Starting rates per vehicle (airports with confirmed rates only) ────── */}
+            {rich?.pricing && (
+                <VehiclePriceTable
+                    routeLabel={rich.pricing.routeLabel}
+                    heading={rich.pricing.heading}
+                    intro={rich.pricing.intro}
+                    note={rich.pricing.note}
+                    vehicles={rich.pricing.vehicles}
+                />
             )}
 
             {/* ── NEW: Travel Times to Key Destinations ───────────────────────────────── */}

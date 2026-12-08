@@ -7,6 +7,7 @@ import Breadcrumb from '@/components/Breadcrumb';
 import ServiceSchema from '@/components/ServiceSchema';
 import BookingForm from '@/components/BookingForm';
 import FAQSection from '@/components/FAQSection';
+import VehiclePriceTable from '@/components/VehiclePriceTable';
 import {
     Plane, Train, Bus, Car, Building2, Mountain, MapPin, ChevronRight,
     MessageCircle, PlaneLanding, PlaneTakeoff, Users, Luggage, CalendarClock,
@@ -98,14 +99,18 @@ const WHATSAPP =
 export const metadata: Metadata = {
     // Absolute: the title already carries the brand, so it bypasses the
     // layout's "%s | Italy Taxi Service" template instead of doubling it.
-    title: { absolute: 'Milan Malpensa Airport Transfers & Taxi | Italy Taxi Service' },
+    // Price moved into the title and description on 2026-12-08. Every
+    // competitor ranking above this page for "malpensa airport transfer"
+    // shows a number in the snippet; this page showed none. "from €90" is
+    // owner-confirmed as a STARTING rate — never write it as a fixed price.
+    title: { absolute: 'Malpensa Airport Transfer to Milan from €90 | Private Car' }, // 58 chars
     description:
-        'Book a private transfer from Milan Malpensa Airport to Milan, Lake Como, Bergamo and other destinations. Share your journey details and request a quote.',
+        'Malpensa (MXP) to central Milan from €90 per car, €115 per van. Meet & greet in Terminal 1 or 2, flight tracking and 60 minutes free waiting. See all prices.',
     alternates: { canonical: CANONICAL },
     openGraph: {
-        title: 'Milan Malpensa Airport Transfers & Taxi | Italy Taxi Service',
+        title: 'Malpensa Airport Transfer to Milan from €90 | Private Car',
         description:
-            'Private transfers to and from Milan Malpensa (MXP), Terminal 1 and Terminal 2 — to Milan, Lake Como, Bergamo and beyond.',
+            'Private transfers to and from Milan Malpensa (MXP), Terminal 1 and Terminal 2 — from €90 per car to central Milan, plus Lake Como, Bergamo and beyond.',
         url: CANONICAL,
         images: [{ url: HERO_IMAGE, alt: HERO_ALT }],
     },
@@ -365,6 +370,42 @@ export default function MilanMalpensaAirportPage() {
                     </div>
                 </div>
             </section>
+
+            {/* ── A2. Starting rates per vehicle ───────────────────────────────
+                Placed directly below the hero: competitors ranking above this
+                page all show a price before the first scroll, and this page
+                previously showed none. Rates are owner-confirmed starting
+                rates (2026-12-08) — they must always read "from". */}
+            <VehiclePriceTable
+                routeLabel="Malpensa Airport to central Milan"
+                heading="Malpensa to Milan — starting rates"
+                intro="Prices are per vehicle, not per person, and cover motorway tolls, fuel and parking. These are starting rates for the Malpensa to Milan city-centre run: your own address, party size and luggage are priced into the figure you are given before you book, and nothing is added afterwards without your agreement."
+                note="Journeys starting between 22:00 and 06:00 and on Italian public holidays can carry a surcharge; where one applies it is shown before you book. For comparison, the official licensed-taxi tariff set by Regione Lombardia is €114 from Malpensa to the city of Milan. Lake Como, Bergamo, Lugano and Turin are priced separately — send the address and we will quote those."
+                vehicles={[
+                    {
+                        tier: 'Sedan',
+                        examples: 'Mercedes E-Class, BMW 5 Series or similar',
+                        passengers: 'Up to 3 passengers',
+                        bags: 'Up to 3 suitcases',
+                        from: '€90',
+                        popular: true,
+                    },
+                    {
+                        tier: 'Van',
+                        examples: 'Mercedes V-Class or similar',
+                        passengers: 'Up to 7 passengers',
+                        bags: 'Up to 10 suitcases',
+                        from: '€115',
+                    },
+                    {
+                        tier: 'Large van',
+                        examples: 'Mercedes V-Class or similar',
+                        passengers: '8 passengers',
+                        bags: 'Up to 10 suitcases',
+                        from: '€125',
+                    },
+                ]}
+            />
 
             {/* ── B. The airport in brief ──────────────────────────────────── */}
             <section className="bg-white py-16 md:py-20 border-b border-gray-100">

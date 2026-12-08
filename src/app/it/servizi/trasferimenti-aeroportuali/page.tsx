@@ -55,14 +55,14 @@ const faqs = [
 
 const pricing: PricingTier[] = [
   { label: "Berlina Economy", price: "Da €45", note: "Roma FCO → Centro città (fino a 3 pax)" },
-  { label: "Business Class", price: "Da €75", note: "Milano MXP → Centro città (fino a 3 pax)", popular: true },
+  { label: "Business Class", price: "Da €90", note: "Milano MXP → Centro città (fino a 3 pax)", popular: true },
   { label: "Minivan di Gruppo", price: "Da €99", note: "Venezia VCE → Centro città (fino a 7 pax)" },
 ];
 
 const routes: RouteItem[] = [
   { from: "Roma Fiumicino (FCO)", to: "Centro di Roma", duration: "~35–55 min", price: "Da €45" },
   { from: "Roma Ciampino (CIA)", to: "Centro di Roma", duration: "~25–40 min", price: "Da €35" },
-  { from: "Milano Malpensa (MXP)", to: "Centro di Milano", duration: "~50–70 min", price: "Da €75" },
+  { from: "Milano Malpensa (MXP)", to: "Centro di Milano", duration: "~50–70 min", price: "Da €90" },
   { from: "Aeroporto di Venezia (VCE)", to: "Venezia / Mestre", duration: "~20–30 min", price: "Da €55" },
   { from: "Aeroporto di Firenze (FLR)", to: "Centro di Firenze", duration: "~20–30 min", price: "Da €35" },
   { from: "Aeroporto di Napoli (NAP)", to: "Centro di Napoli", duration: "~20–35 min", price: "Da €40" },
