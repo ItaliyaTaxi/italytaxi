@@ -52,11 +52,90 @@ export async function submitBooking(_prevState: unknown, formData: FormData) {
     const flightNumber = ((formData.get('flight_number') as string) || '').trim();
     const sourceForm = ((formData.get('source_form') as string) || '').trim() || 'Unknown Form';
 
-    const returnTrip = formData.get('return_trip') === 'on';
+    /* Trip type. BookingForm posts `trip_type`; HeroBookingForm still posts
+     * only the original `return_trip` checkbox and is unchanged, so the
+     * checkbox is honoured as a fallback. With neither field present — a bare
+     * direct POST — this resolves to a plain outbound trip exactly as before. */
+    const rawTripType = ((formData.get('trip_type') as string) || '').trim();
+    const tripType: 'outbound' | 'roundtrip' | 'chauffeur' =
+        rawTripType === 'chauffeur' ? 'chauffeur'
+            : rawTripType === 'roundtrip' ? 'roundtrip'
+                : formData.get('return_trip') === 'on' ? 'roundtrip'
+                    : 'outbound';
+
+    const returnTrip = tripType === 'roundtrip';
+    const isChauffeur = tripType === 'chauffeur';
     const returnPickup = ((formData.get('return_pickup') as string) || '').trim();
     const returnDropoff = ((formData.get('return_dropoff') as string) || '').trim();
     const returnDatetime = ((formData.get('return_datetime') as string) || '').trim();
     const returnFlightNumber = ((formData.get('return_flight_number') as string) || '').trim();
+
+    /* ── Chauffeur hire ────────────────────────────────────────────────────
+     *
+     * The customer books the car and driver for a number of hours and sets
+     * their own stops, so there is no drop-off to collect. Everything
+     * downstream — checkBooking, createLead, the CRM — requires one, so the
+     * day's end stands in for it: the finish location if given, otherwise back
+     * at the start. The form posts the same fallback in a hidden field; this
+     * repeats it server-side so a submission that skipped the form still
+     * validates.
+     *
+     * The itinerary itself goes into service_type and customer_message, which
+     * already exist, are already shown in the CRM and both emails, and are
+     * read by nothing that branches on their value. No migration is needed,
+     * and `trip_selection` is deliberately left as 'outbound' — crm.ts treats
+     * any other value as "has a return leg" and would render an empty return
+     * block in the customer's confirmation email.
+     */
+    const capped = (value: FormDataEntryValue | null, max: number) =>
+        ((value as string) || '').toString().trim().slice(0, max);
+
+    const chauffeurHoursRaw = capped(formData.get('chauffeur_hours'), 40);
+    const chauffeurFinish = capped(formData.get('chauffeur_finish'), 300);
+
+    const stopLocations = formData.getAll('stop_location').map((v) => capped(v, 200));
+    const stopHours = formData.getAll('stop_hours').map((v) => capped(v, 40));
+    const chauffeurStops = stopLocations
+        .map((location, i) => ({ location, hours: stopHours[i] ?? '' }))
+        .filter((s) => s.location.length > 0)
+        .slice(0, 8);
+
+    /** "4" reads as "4 hours"; "Full day (10+)" and "Not sure yet" read as-is. */
+    const hoursLabel = /^\d+$/.test(chauffeurHoursRaw)
+        ? `${chauffeurHoursRaw} hours`
+        : chauffeurHoursRaw;
+
+    const chauffeurSummary = (() => {
+        if (!isChauffeur) return '';
+        const lines = ['Chauffeur hire — car and driver at disposal, no fixed drop-off.'];
+        if (hoursLabel) lines.push(`Hours requested: ${hoursLabel}`);
+        if (pickup) lines.push(`Starts at: ${pickup}`);
+        if (chauffeurStops.length > 0) {
+            lines.push('Stops:');
+            chauffeurStops.forEach((s, i) => {
+                lines.push(`  ${i + 1}. ${s.location}${s.hours ? ` — ${s.hours}` : ''}`);
+            });
+        }
+        lines.push(chauffeurFinish ? `Finishes at: ${chauffeurFinish}` : 'Finishes back at the start.');
+        return lines.join('\n');
+    })();
+
+    /* Stands in for the missing drop-off, for validation and for the record.
+     *
+     * Deliberately "Back at X" rather than a bare repeat of the pickup.
+     * antiSpam's `nameLooksDerived` refuses a booking when pickup and drop-off
+     * are identical, a single bare word, and equal to the passenger's name —
+     * narrow, but a chauffeur day that starts and ends in one city would make
+     * that the normal shape rather than a rare one, and a customer actually
+     * called Florence hiring a car in Florence would have been told to
+     * "provide the passenger's name". The prefix keeps the two ends distinct,
+     * and reads correctly under the "Finishes" label in both emails.
+     *
+     * Synthesised only here, never in the form, so there is one source of
+     * truth and a submission that bypassed the form behaves identically. */
+    const effectiveDropoff = isChauffeur
+        ? (chauffeurFinish || (pickup ? `Back at ${pickup}` : ''))
+        : dropoff;
 
     /* ─────────── Gate: nothing below this reaches the CRM or email ───────────
      *
@@ -116,7 +195,7 @@ export async function submitBooking(_prevState: unknown, formData: FormData) {
         email,
         phone,
         pickup,
-        dropoff,
+        dropoff: effectiveDropoff,
         datetime,
         sourceForm,
     });
@@ -136,7 +215,7 @@ export async function submitBooking(_prevState: unknown, formData: FormData) {
     }
 
     // 6. Duplicate — the same journey from the same person, minutes apart.
-    if (await isDuplicateBooking(getServiceSupabase(), { email, phone, pickup, dropoff, datetime })) {
+    if (await isDuplicateBooking(getServiceSupabase(), { email, phone, pickup, dropoff: effectiveDropoff, datetime })) {
         console.warn('[BOOKING] rejected: duplicate | form:', sourceForm);
         return REJECTED(
             'We already have this request. We will be in touch shortly — no need to send it again.',
@@ -150,9 +229,18 @@ export async function submitBooking(_prevState: unknown, formData: FormData) {
         email,
         phone,
         pickupLocation: pickup,
-        dropoffLocation: dropoff,
+        dropoffLocation: effectiveDropoff,
         bookingDatetime: datetime,
         flightNumber: flightNumber || undefined,
+        tripType,
+        ...(isChauffeur
+            ? {
+                  serviceType: hoursLabel
+                      ? `Chauffeur service — ${hoursLabel}`
+                      : 'Chauffeur service',
+                  customerMessage: chauffeurSummary,
+              }
+            : {}),
         hasReturnTrip: returnTrip,
         ...(returnTrip
             ? {

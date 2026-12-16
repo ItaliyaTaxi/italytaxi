@@ -66,11 +66,39 @@ export default function BookingForm({ sourceName = 'Book Now Page' }: { sourceNa
         /* eslint-enable react-hooks/set-state-in-effect */
     }, []);
 
-    const [returnTrip, setReturnTrip] = useState(false);
+    /* Trip type. Replaces the old "Add Return Trip" checkbox with a three-way
+       choice, because a chauffeur booking is not a point-to-point transfer at
+       all: the customer hires the car and driver for a number of hours and
+       sets their own stops, so there is no single drop-off to ask for.
+
+       `return_trip` is still posted as a hidden field when "Round trip" is
+       chosen. HeroBookingForm posts that same checkbox and submits to the same
+       server action, so keeping the field means neither form changes meaning
+       for the server and the hero form needs no edit at all. */
+    type TripType = 'outbound' | 'roundtrip' | 'chauffeur';
+    const [tripType, setTripType] = useState<TripType>('outbound');
+    const returnTrip = tripType === 'roundtrip';
+    const isChauffeur = tripType === 'chauffeur';
+
     const [returnPickup, setReturnPickup] = useState('');
     const [returnDropoff, setReturnDropoff] = useState('');
     const [returnDatetime, setReturnDatetime] = useState('');
     const [returnFlight, setReturnFlight] = useState('');
+
+    // Chauffeur-at-disposal details.
+    const [chauffeurHours, setChauffeurHours] = useState('');
+    const [chauffeurFinish, setChauffeurFinish] = useState('');
+    const [stops, setStops] = useState<{ location: string; hours: string }[]>([
+        { location: '', hours: '' },
+    ]);
+
+    const MAX_STOPS = 8;
+    const updateStop = (index: number, patch: Partial<{ location: string; hours: string }>) =>
+        setStops((current) => current.map((s, i) => (i === index ? { ...s, ...patch } : s)));
+    const addStop = () =>
+        setStops((current) => (current.length >= MAX_STOPS ? current : [...current, { location: '', hours: '' }]));
+    const removeStop = (index: number) =>
+        setStops((current) => (current.length <= 1 ? current : current.filter((_, i) => i !== index)));
 
     // A Turnstile token is redeemed exactly once at siteverify, so a rejected
     // attempt needs a fresh challenge before the visitor can retry.
@@ -179,6 +207,43 @@ export default function BookingForm({ sourceName = 'Book Now Page' }: { sourceNa
                         />
                     </div>
 
+                    {/* Trip type, asked first because it decides which fields
+                        below are relevant. `trip_type` is the field the server
+                        reads; `return_trip` is kept for the round-trip case so
+                        the server contract is identical to before. */}
+                    <input type="hidden" name="trip_type" value={tripType} />
+                    {returnTrip && <input type="hidden" name="return_trip" value="on" />}
+
+                    <div className="space-y-2">
+                        <label className="taxi-form-label">What do you need?</label>
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Trip type">
+                            {([
+                                { value: 'outbound', label: 'One Way', hint: 'A to B' },
+                                { value: 'roundtrip', label: 'Round Trip', hint: 'There and back' },
+                                { value: 'chauffeur', label: 'Chauffeur Only', hint: 'By the hour, your stops' },
+                            ] as { value: TripType; label: string; hint: string }[]).map((opt) => {
+                                const active = tripType === opt.value;
+                                return (
+                                    <button
+                                        key={opt.value}
+                                        type="button"
+                                        role="radio"
+                                        aria-checked={active}
+                                        onClick={() => setTripType(opt.value)}
+                                        className={`text-left px-4 py-3 rounded-xl border transition-all ${
+                                            active
+                                                ? 'border-gold bg-gold/10 text-white'
+                                                : 'border-white/15 text-gray-300 hover:border-white/40'
+                                        }`}
+                                    >
+                                        <span className="block text-sm font-bold">{opt.label}</span>
+                                        <span className="block text-[11px] opacity-70 mt-0.5">{opt.hint}</span>
+                                    </button>
+                                );
+                            })}
+                        </div>
+                    </div>
+
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="space-y-1">
                             <label className="taxi-form-label">Full Name</label>
@@ -208,9 +273,9 @@ export default function BookingForm({ sourceName = 'Book Now Page' }: { sourceNa
                         </div>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className={`grid grid-cols-1 gap-6 ${isChauffeur ? '' : 'md:grid-cols-2'}`}>
                         <div className="space-y-1">
-                            <label className="taxi-form-label">Pickup Location</label>
+                            <label className="taxi-form-label">{isChauffeur ? 'Start Location' : 'Pickup Location'}</label>
                             <input
                                 name="pickup"
                                 type="text"
@@ -221,18 +286,28 @@ export default function BookingForm({ sourceName = 'Book Now Page' }: { sourceNa
                                 className="taxi-form-input"
                             />
                         </div>
-                        <div className="space-y-1">
-                            <label className="taxi-form-label">Drop-off Location</label>
-                            <input
-                                name="dropoff"
-                                type="text"
-                                required
-                                placeholder="e.g., Rome Center / Destination Address"
-                                value={dropoff}
-                                onChange={(e) => setDropoff(e.target.value)}
-                                className="taxi-form-input"
-                            />
-                        </div>
+                        {isChauffeur ? (
+                            /* No drop-off field at all for a chauffeur hire —
+                               there is no single destination to ask for. The
+                               server derives one from the finish location, or
+                               from the start when the day ends where it began.
+                               Deriving it in one place only, on the server,
+                               keeps the form and a direct POST identical. */
+                            null
+                        ) : (
+                            <div className="space-y-1">
+                                <label className="taxi-form-label">Drop-off Location</label>
+                                <input
+                                    name="dropoff"
+                                    type="text"
+                                    required
+                                    placeholder="e.g., Rome Center / Destination Address"
+                                    value={dropoff}
+                                    onChange={(e) => setDropoff(e.target.value)}
+                                    className="taxi-form-input"
+                                />
+                            </div>
+                        )}
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -279,19 +354,106 @@ export default function BookingForm({ sourceName = 'Book Now Page' }: { sourceNa
                         </div>
                     </div>
 
-                    {/* Return trip toggle */}
-                    <div className="pt-2">
-                        <label className="inline-flex items-center gap-3 cursor-pointer select-none">
-                            <input
-                                type="checkbox"
-                                name="return_trip"
-                                checked={returnTrip}
-                                onChange={(e) => setReturnTrip(e.target.checked)}
-                                className="w-4 h-4 accent-[#C9A84C]"
-                            />
-                            <span className="taxi-form-label !m-0">Add Return Trip</span>
-                        </label>
-                    </div>
+                    {isChauffeur && (
+                        <div className="border-t border-white/10 pt-6 space-y-6 animate-fade-in">
+                            <div>
+                                <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Chauffeur Details</p>
+                                <p className="text-[11px] text-gray-400 mt-1">
+                                    The car and driver stay with you for the day. Tell us roughly where you would like
+                                    to go and how long you want at each place — we will work the timing out with you.
+                                </p>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div className="space-y-1">
+                                    <label className="taxi-form-label">How Many Hours?</label>
+                                    <select
+                                        name="chauffeur_hours"
+                                        required={isChauffeur}
+                                        value={chauffeurHours}
+                                        onChange={(e) => setChauffeurHours(e.target.value)}
+                                        className="taxi-form-input [&>option]:text-black"
+                                    >
+                                        <option value="">Select hours</option>
+                                        {['2', '3', '4', '5', '6', '7', '8', '9', '10'].map((h) => (
+                                            <option key={h} value={h}>{h} hours</option>
+                                        ))}
+                                        <option value="Full day (10+)">Full day (10+ hours)</option>
+                                        <option value="Not sure yet">Not sure yet</option>
+                                    </select>
+                                </div>
+                                <div className="space-y-1">
+                                    <label className="taxi-form-label">
+                                        Finish At <span className="text-xs opacity-60 normal-case">(optional)</span>
+                                    </label>
+                                    <input
+                                        name="chauffeur_finish"
+                                        type="text"
+                                        placeholder="Leave empty to return to the start"
+                                        value={chauffeurFinish}
+                                        onChange={(e) => setChauffeurFinish(e.target.value)}
+                                        className="taxi-form-input"
+                                    />
+                                </div>
+                            </div>
+
+                            <div className="space-y-3">
+                                <label className="taxi-form-label">Stops Along the Way</label>
+                                {stops.map((stop, i) => (
+                                    <div key={i} className="grid grid-cols-1 sm:grid-cols-[1fr_auto_auto] gap-3 items-end">
+                                        <div className="space-y-1">
+                                            <input
+                                                name="stop_location"
+                                                type="text"
+                                                placeholder={i === 0 ? 'e.g., Lucca' : 'e.g., Pisa'}
+                                                value={stop.location}
+                                                onChange={(e) => updateStop(i, { location: e.target.value })}
+                                                className="taxi-form-input"
+                                            />
+                                        </div>
+                                        <select
+                                            name="stop_hours"
+                                            value={stop.hours}
+                                            onChange={(e) => updateStop(i, { hours: e.target.value })}
+                                            className="taxi-form-input [&>option]:text-black sm:w-40"
+                                            aria-label={`Time at stop ${i + 1}`}
+                                        >
+                                            <option value="">Time there</option>
+                                            <option value="30 minutes">30 minutes</option>
+                                            {['1', '2', '3', '4', '5'].map((h) => (
+                                                <option key={h} value={`${h} hour${h === '1' ? '' : 's'}`}>
+                                                    {h} hour{h === '1' ? '' : 's'}
+                                                </option>
+                                            ))}
+                                            <option value="Just passing through">Just passing through</option>
+                                        </select>
+                                        <button
+                                            type="button"
+                                            onClick={() => removeStop(i)}
+                                            disabled={stops.length <= 1}
+                                            aria-label={`Remove stop ${i + 1}`}
+                                            className={`px-3 py-3 rounded-xl border text-sm transition-all ${
+                                                stops.length <= 1
+                                                    ? 'border-white/10 text-gray-600 cursor-not-allowed'
+                                                    : 'border-white/20 text-gray-300 hover:border-white/50 hover:text-white'
+                                            }`}
+                                        >
+                                            ✕
+                                        </button>
+                                    </div>
+                                ))}
+                                {stops.length < MAX_STOPS && (
+                                    <button
+                                        type="button"
+                                        onClick={addStop}
+                                        className="text-xs font-bold uppercase tracking-widest text-gold border-b border-gold/60 hover:text-white hover:border-white transition-all"
+                                    >
+                                        + Add Another Stop
+                                    </button>
+                                )}
+                            </div>
+                        </div>
+                    )}
 
                     {returnTrip && (
                         <div className="border-t border-white/10 pt-6 space-y-6 animate-fade-in">

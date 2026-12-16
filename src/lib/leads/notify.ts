@@ -88,6 +88,14 @@ export async function sendLeadNotifications(
     const ret = lead.hasReturnTrip ? formatDateTime(lead.returnDatetime || '') : null;
     const result: NotifyResult = { adminSent: false, customerSent: false };
 
+    /* A chauffeur hire has no drop-off the customer chose, so labelling the
+       stand-in value "Drop-off" would read as though we had invented a
+       destination. The hours and the stops travel in `customerMessage`, which
+       is rendered further down for both recipients. Leads without `tripType`
+       — /api/leads and HeroBookingForm — are unaffected. */
+    const isChauffeur = lead.tripType === 'chauffeur';
+    const tripHeading = isChauffeur ? 'Chauffeur Service' : 'Outbound Trip';
+
     const adminReturnBlock =
         lead.hasReturnTrip && ret
             ? `
@@ -128,7 +136,7 @@ export async function sendLeadNotifications(
                     <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto">
                         <div style="background:#0F1C2E;padding:24px 32px;border-radius:10px 10px 0 0">
                             <h2 style="color:#C9A84C;margin:0;font-size:20px">New Quote Request</h2>
-                            <p style="color:#ffffff66;font-size:11px;margin:4px 0 0;letter-spacing:1px;text-transform:uppercase">Site: ${esc(brand.name)} &middot; Source: ${esc(lead.sourceForm)}${lead.hasReturnTrip ? ' · Return Trip' : ''}</p>
+                            <p style="color:#ffffff66;font-size:11px;margin:4px 0 0;letter-spacing:1px;text-transform:uppercase">Site: ${esc(brand.name)} &middot; Source: ${esc(lead.sourceForm)}${lead.hasReturnTrip ? ' · Return Trip' : ''}${isChauffeur ? ' · Chauffeur Hire' : ''}</p>
                         </div>
                         <div style="padding:32px;border:1px solid #eee;border-top:none;border-radius:0 0 10px 10px">
                             <table style="border-collapse:collapse;width:100%;font-family:Arial,sans-serif">
@@ -139,10 +147,10 @@ export async function sendLeadNotifications(
                                 ${lead.luggage ? `<tr><td style="${cellLabel}"><strong>Luggage</strong></td><td style="${cellValue}">${esc(lead.luggage)}</td></tr>` : ''}
                                 ${extraRows}
                             </table>
-                            <h3 style="margin:24px 0 10px;font-size:14px;color:#0F1C2E;letter-spacing:0.5px;text-transform:uppercase;border-bottom:2px solid #C9A84C;padding-bottom:6px">Outbound Trip</h3>
+                            <h3 style="margin:24px 0 10px;font-size:14px;color:#0F1C2E;letter-spacing:0.5px;text-transform:uppercase;border-bottom:2px solid #C9A84C;padding-bottom:6px">${tripHeading}</h3>
                             <table style="border-collapse:collapse;width:100%;font-family:Arial,sans-serif">
-                                <tr><td style="${cellLabel}"><strong>Pickup</strong></td><td style="${cellValue}">${esc(lead.pickupLocation)}</td></tr>
-                                <tr><td style="${cellLabel}"><strong>Drop-off</strong></td><td style="${cellValue}">${esc(lead.dropoffLocation)}</td></tr>
+                                <tr><td style="${cellLabel}"><strong>${isChauffeur ? 'Starts' : 'Pickup'}</strong></td><td style="${cellValue}">${esc(lead.pickupLocation)}</td></tr>
+                                <tr><td style="${cellLabel}"><strong>${isChauffeur ? 'Finishes' : 'Drop-off'}</strong></td><td style="${cellValue}">${esc(lead.dropoffLocation)}</td></tr>
                                 <tr><td style="${cellLabel}"><strong>Date &amp; Time</strong></td><td style="${cellValue}">${outbound.date} at ${outbound.time}</td></tr>
                                 ${lead.flightNumber ? `<tr><td style="${cellLabel}"><strong>Flight No.</strong></td><td style="${cellValue}">${esc(lead.flightNumber)}</td></tr>` : ''}
                             </table>
@@ -169,6 +177,21 @@ export async function sendLeadNotifications(
                     <tr><td style="${labelStyle}">Date &amp; Time</td><td style="${valueStyle}">${ret.date} at ${ret.time}</td></tr>
                     ${lead.returnFlightNumber ? `<tr><td style="${labelStyle}">Flight Number</td><td style="${valueStyle}">${esc(lead.returnFlightNumber)}</td></tr>` : ''}
                 </table>
+            </div>
+        `
+            : '';
+
+    /* The customer's own itinerary, echoed back so they can check it. Gated on
+       `isChauffeur` rather than on `customerMessage` being present: the Rome
+       site's intake also sets customerMessage, and those confirmations have
+       never shown it, so an ungated block would silently change their email
+       too. */
+    const clientChauffeurBlock =
+        isChauffeur && lead.customerMessage
+            ? `
+            <div style="background:#f9f9f9;border-left:4px solid #C9A84C;padding:20px;border-radius:0 8px 8px 0;margin:16px 0">
+                <p style="margin:0 0 14px;font-size:11px;font-weight:bold;color:#888;text-transform:uppercase;letter-spacing:1.5px">Your Itinerary</p>
+                <p style="font-size:13px;color:#0F1C2E;line-height:1.6;white-space:pre-wrap;margin:0">${esc(lead.customerMessage)}</p>
             </div>
         `
             : '';
@@ -201,15 +224,16 @@ export async function sendLeadNotifications(
                                 </table>
                             </div>
                             <div style="background:#f9f9f9;border-left:4px solid #C9A84C;padding:20px;border-radius:0 8px 8px 0;margin:16px 0">
-                                <p style="margin:0 0 14px;font-size:11px;font-weight:bold;color:#888;text-transform:uppercase;letter-spacing:1.5px">Outbound Trip</p>
+                                <p style="margin:0 0 14px;font-size:11px;font-weight:bold;color:#888;text-transform:uppercase;letter-spacing:1.5px">${tripHeading}</p>
                                 <table style="border-collapse:collapse;width:100%">
-                                    <tr><td style="${labelStyle}">Pickup Location</td><td style="${valueStyle}">${esc(lead.pickupLocation)}</td></tr>
-                                    <tr><td style="${labelStyle}">Drop-off Location</td><td style="${valueStyle}">${esc(lead.dropoffLocation)}</td></tr>
+                                    <tr><td style="${labelStyle}">${isChauffeur ? 'Start Location' : 'Pickup Location'}</td><td style="${valueStyle}">${esc(lead.pickupLocation)}</td></tr>
+                                    <tr><td style="${labelStyle}">${isChauffeur ? 'Finishes At' : 'Drop-off Location'}</td><td style="${valueStyle}">${esc(lead.dropoffLocation)}</td></tr>
                                     <tr><td style="${labelStyle}">Date &amp; Time</td><td style="${valueStyle}">${outbound.date} at ${outbound.time}</td></tr>
                                     ${lead.flightNumber ? `<tr><td style="${labelStyle}">Flight Number</td><td style="${valueStyle}">${esc(lead.flightNumber)}</td></tr>` : ''}
                                 </table>
                             </div>
                             ${clientReturnBlock}
+                            ${clientChauffeurBlock}
                             <p style="color:#555;line-height:1.7">If anything looks incorrect or you need to make changes, reply to this email or reach us at:<br>
                             📧 <a href="mailto:${esc(brand.contactEmail)}" style="color:#C9A84C">${esc(brand.contactEmail)}</a></p>
                         </div>

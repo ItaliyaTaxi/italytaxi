@@ -35,6 +35,20 @@ export interface LeadInput {
     bookingDatetime: string;
     flightNumber?: string;
 
+    /**
+     * What kind of booking this is. Optional and purely descriptive: it is not
+     * written to the `trip_selection` column, because the CRM reads any value
+     * other than 'outbound' there as "this lead has a return leg". A chauffeur
+     * hire has no return leg, so it stays 'outbound' in the database and is
+     * distinguished here, for the notification emails, and by `serviceType`
+     * and `customerMessage` in the record itself.
+     *
+     * Absent on leads from /api/leads and from HeroBookingForm, which is why
+     * every consumer must treat undefined as 'outbound' or 'roundtrip' per
+     * `hasReturnTrip`.
+     */
+    tripType?: 'outbound' | 'roundtrip' | 'chauffeur';
+
     hasReturnTrip: boolean;
     returnPickupLocation?: string;
     returnDropoffLocation?: string;
