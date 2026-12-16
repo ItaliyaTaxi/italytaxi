@@ -1,6 +1,7 @@
 'use server';
 
 import { getServiceSupabase } from '@/lib/supabase/server';
+import { isChauffeurServiceType } from '@/lib/leads/chauffeur';
 import { revalidatePath } from 'next/cache';
 import { sendEmail } from '@/lib/mailer';
 
@@ -42,6 +43,13 @@ export interface ConfirmBookingInput {
     return_datetime?: string;
     return_flight_number?: string;
     admin_notes?: string;
+    /* Read-only here, and deliberately absent from the update payload below:
+     * the confirm modal does not edit them, so writing them back could only
+     * blank what the booking already holds. They are passed so the
+     * confirmation email can tell a chauffeur hire from a transfer and show
+     * its itinerary. */
+    service_type?: string | null;
+    customer_message?: string | null;
 }
 
 const formatWhen = (raw: string) => {
@@ -95,6 +103,11 @@ interface ClientConfirmationEmailArgs {
     returnDropoff?: string | null;
     returnFlightNumber?: string | null;
     adminNotes?: string | null;
+    /** True for a chauffeur hire: relabels the trip card and shows the
+     *  itinerary. False leaves the email byte-identical to before. */
+    isChauffeur?: boolean;
+    /** The stored itinerary (hours, stops, where the day ends). */
+    itinerary?: string | null;
 }
 
 /** Renders one leg (outbound or return) of the trip-details card. */
@@ -108,8 +121,11 @@ function renderTripLeg(args: {
     luggage?: string | null;
     flightNumber?: string | null;
     isFirst: boolean;
+    /** A chauffeur hire starts and finishes rather than being picked up and
+     *  dropped off, and its "drop-off" is a stand-in the server derived. */
+    isChauffeur?: boolean;
 }): string {
-    const { heading, pickup, dropoff, date, time, passengers, luggage, flightNumber, isFirst } = args;
+    const { heading, pickup, dropoff, date, time, passengers, luggage, flightNumber, isFirst, isChauffeur } = args;
     // No icons or small images here by design — inline SVG is silently stripped by
     // several major email clients (confirmed by live testing: Gmail removed every
     // <svg> icon in this card, and Outlook has similarly inconsistent support), and
@@ -131,9 +147,9 @@ function renderTripLeg(args: {
             </td>
         </tr>
         <tr><td>
-            ${field('Pickup', `<span style="font-size:15px;">${escapeHtml(pickup)}</span>`)}
-            ${field('Drop-off', `<span style="font-size:15px;">${escapeHtml(dropoff)}</span>`)}
-            ${field('Date &amp; Time', `${escapeHtml(date)}${time ? ` · ${escapeHtml(time)}` : ''}`)}
+            ${field(isChauffeur ? 'Starts' : 'Pickup', `<span style="font-size:15px;">${escapeHtml(pickup)}</span>`)}
+            ${field(isChauffeur ? 'Finishes' : 'Drop-off', `<span style="font-size:15px;">${escapeHtml(dropoff)}</span>`)}
+            ${field(isChauffeur ? 'Starts At' : 'Date &amp; Time', `${escapeHtml(date)}${time ? ` · ${escapeHtml(time)}` : ''}`)}
             ${flightNumber ? field('Flight', escapeHtml(flightNumber)) : ''}
             ${passengers != null ? field('Passengers', String(passengers)) : ''}
             ${luggage ? field('Luggage', escapeHtml(luggage)) : ''}
@@ -143,11 +159,11 @@ function renderTripLeg(args: {
 
 /** Builds the full client-facing "booking confirmed" email HTML. Table-based layout with inline styles throughout for maximum compatibility with Gmail, Outlook, Apple Mail and mobile mail apps. */
 function buildClientConfirmationEmailHtml(args: ClientConfirmationEmailArgs): string {
-    const { reference, fullName, tripLabel, outboundHeading, outbound, pickup, dropoff, passengers, luggage, flightNumber, hasReturn, returnHeading, ret, returnPickup, returnDropoff, returnFlightNumber, adminNotes } = args;
+    const { reference, fullName, tripLabel, outboundHeading, outbound, pickup, dropoff, passengers, luggage, flightNumber, hasReturn, returnHeading, ret, returnPickup, returnDropoff, returnFlightNumber, adminNotes, isChauffeur, itinerary } = args;
 
     const outboundLeg = renderTripLeg({
         heading: outboundHeading, pickup, dropoff, date: outbound.date, time: outbound.time,
-        passengers, luggage, flightNumber, isFirst: true,
+        passengers, luggage, flightNumber, isFirst: true, isChauffeur,
     });
 
     const returnLeg = hasReturn && ret ? renderTripLeg({
@@ -158,6 +174,21 @@ function buildClientConfirmationEmailHtml(args: ClientConfirmationEmailArgs): st
         flightNumber: returnFlightNumber,
         isFirst: false,
     }) : '';
+
+    /* The hours and the stops the customer asked for, shown back to them so
+     * they can check the day before it runs. Same card as "Good to Know" —
+     * white-space:pre-wrap keeps the one-stop-per-line layout intact, which is
+     * the whole point of storing it as text. Gated on both flags so a
+     * transfer, which never carries an itinerary, renders exactly as before. */
+    const itineraryBlock = isChauffeur && itinerary ? `
+    <tr><td style="padding:0 32px 8px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FBF7ED;border-left:3px solid #C9A84C;border-radius:0 10px 10px 0;">
+            <tr><td style="padding:16px 20px;">
+                <div style="font-family:Arial,Helvetica,sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;color:#9AA0AB;text-transform:uppercase;margin-bottom:6px;">Your Itinerary</div>
+                <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#4A5160;white-space:pre-wrap;">${escapeHtml(itinerary)}</div>
+            </td></tr>
+        </table>
+    </td></tr>` : '';
 
     const notesBlock = adminNotes ? `
     <tr><td style="padding:0 32px 8px;">
@@ -194,7 +225,7 @@ function buildClientConfirmationEmailHtml(args: ClientConfirmationEmailArgs): st
 </style>
 </head>
 <body style="margin:0;padding:0;background:#F0EEE8;">
-  <div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;">Your transfer is confirmed — reference ${escapeHtml(reference)}. Pickup: ${escapeHtml(pickup)}.</div>
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;">Your ${isChauffeur ? 'chauffeur hire' : 'transfer'} is confirmed — reference ${escapeHtml(reference)}. ${isChauffeur ? 'Starts' : 'Pickup'}: ${escapeHtml(pickup)}.</div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F0EEE8;">
     <tr>
       <td align="center" style="padding:32px 12px;">
@@ -215,7 +246,7 @@ function buildClientConfirmationEmailHtml(args: ClientConfirmationEmailArgs): st
                   <span style="font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:800;letter-spacing:1.2px;color:#0F1C2E;">&#10003;&nbsp; BOOKING CONFIRMED</span>
                 </td>
               </tr></table>
-              <div style="font-family:Arial,Helvetica,sans-serif;font-size:23px;font-weight:800;color:#FFFFFF;margin:18px 0 8px;line-height:1.3;">Your Transfer Is Confirmed</div>
+              <div style="font-family:Arial,Helvetica,sans-serif;font-size:23px;font-weight:800;color:#FFFFFF;margin:18px 0 8px;line-height:1.3;">Your ${isChauffeur ? 'Chauffeur Hire' : 'Transfer'} Is Confirmed</div>
               <div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#C7CCD6;max-width:400px;margin:0 auto;">Thank you for choosing Italy Taxi Service, ${firstName}. Your ${escapeHtml(tripLabel.toLowerCase())} has been successfully confirmed.</div>
             </td>
           </tr>
@@ -240,7 +271,7 @@ function buildClientConfirmationEmailHtml(args: ClientConfirmationEmailArgs): st
             </td>
           </tr>
 
-          ${notesBlock}
+          ${itineraryBlock}${notesBlock}
 
           <!-- What happens next -->
           <tr>
@@ -360,9 +391,15 @@ export async function confirmBookingAction(id: string, booking: ConfirmBookingIn
     const outbound = formatWhen(booking.booking_datetime);
     const ret = hasReturn ? formatWhen(booking.return_datetime || '') : null;
 
-    const tripLabel = booking.trip_selection === 'outbound' ? 'One-Way Transfer'
-        : booking.trip_selection === 'both' ? 'Two Transfers'
-            : 'Round Trip';
+    /* A chauffeur hire is stored with trip_selection 'outbound', so without
+     * this it would be announced to the customer as a "One-Way Transfer" with
+     * a derived drop-off and no mention of the hours or stops they asked for. */
+    const isChauffeur = isChauffeurServiceType(booking.service_type);
+
+    const tripLabel = isChauffeur ? 'Chauffeur Hire'
+        : booking.trip_selection === 'outbound' ? 'One-Way Transfer'
+            : booking.trip_selection === 'both' ? 'Two Transfers'
+                : 'Round Trip';
 
     // ── Admin notification ──────────────────────────────────────────────
     try {
@@ -390,13 +427,15 @@ export async function confirmBookingAction(id: string, booking: ConfirmBookingIn
                         <tr><td style="padding:10px;border:1px solid #ddd;background:#f9f9f9"><strong>Passengers</strong></td><td style="padding:10px;border:1px solid #ddd">${booking.passengers}</td></tr>
                         ${booking.luggage ? `<tr><td style="padding:10px;border:1px solid #ddd;background:#f9f9f9"><strong>Luggage</strong></td><td style="padding:10px;border:1px solid #ddd">${booking.luggage}</td></tr>` : ''}
                     </table>
-                    <h3 style="margin:24px 0 10px;font-size:14px;color:#0F1C2E">Outbound Trip</h3>
+                    <h3 style="margin:24px 0 10px;font-size:14px;color:#0F1C2E">${isChauffeur ? 'Chauffeur Hire' : 'Outbound Trip'}</h3>
                     <table style="border-collapse:collapse;width:100%">
-                        <tr><td style="padding:10px;border:1px solid #ddd;background:#f9f9f9"><strong>Pickup</strong></td><td style="padding:10px;border:1px solid #ddd">${booking.pickup_location}</td></tr>
-                        <tr><td style="padding:10px;border:1px solid #ddd;background:#f9f9f9"><strong>Dropoff</strong></td><td style="padding:10px;border:1px solid #ddd">${booking.dropoff_location}</td></tr>
-                        <tr><td style="padding:10px;border:1px solid #ddd;background:#f9f9f9"><strong>Date &amp; Time</strong></td><td style="padding:10px;border:1px solid #ddd">${outbound.date} at ${outbound.time}</td></tr>
+                        <tr><td style="padding:10px;border:1px solid #ddd;background:#f9f9f9"><strong>${isChauffeur ? 'Starts' : 'Pickup'}</strong></td><td style="padding:10px;border:1px solid #ddd">${booking.pickup_location}</td></tr>
+                        <tr><td style="padding:10px;border:1px solid #ddd;background:#f9f9f9"><strong>${isChauffeur ? 'Finishes' : 'Dropoff'}</strong></td><td style="padding:10px;border:1px solid #ddd">${booking.dropoff_location}</td></tr>
+                        <tr><td style="padding:10px;border:1px solid #ddd;background:#f9f9f9"><strong>${isChauffeur ? 'Starts At' : 'Date &amp; Time'}</strong></td><td style="padding:10px;border:1px solid #ddd">${outbound.date} at ${outbound.time}</td></tr>
+                        ${isChauffeur && booking.service_type ? `<tr><td style="padding:10px;border:1px solid #ddd;background:#f9f9f9"><strong>Service</strong></td><td style="padding:10px;border:1px solid #ddd">${booking.service_type}</td></tr>` : ''}
                         ${booking.flight_number ? `<tr><td style="padding:10px;border:1px solid #ddd;background:#f9f9f9"><strong>Flight No.</strong></td><td style="padding:10px;border:1px solid #ddd">${booking.flight_number}</td></tr>` : ''}
                     </table>
+                    ${isChauffeur && booking.customer_message ? `<h3 style="margin:24px 0 10px;font-size:14px;color:#0F1C2E">Itinerary</h3><p style="color:#555;white-space:pre-wrap">${booking.customer_message}</p>` : ''}
                     ${adminReturnRow}
                     ${booking.admin_notes ? `<h3 style="margin:24px 0 10px;font-size:14px;color:#0F1C2E">Notes</h3><p style="color:#555;white-space:pre-wrap">${booking.admin_notes}</p>` : ''}
                     <p style="color:#999;font-size:12px;margin-top:20px">Italy Taxi Service — CRM System</p>
@@ -409,9 +448,13 @@ export async function confirmBookingAction(id: string, booking: ConfirmBookingIn
 
     // ── Client confirmation email ───────────────────────────────────────
     try {
-        const outboundHeading = booking.trip_selection === 'roundtrip' ? 'Outbound Trip' : (hasReturn ? 'Transfer 1' : 'Trip Details');
+        const outboundHeading = isChauffeur ? 'Chauffeur Hire'
+            : booking.trip_selection === 'roundtrip' ? 'Outbound Trip'
+                : (hasReturn ? 'Transfer 1' : 'Trip Details');
         const returnHeading = booking.trip_selection === 'roundtrip' ? 'Return Trip' : 'Transfer 2';
-        const subjectLabel = booking.trip_selection === 'roundtrip' ? 'Round Trip' : booking.trip_selection === 'both' ? 'Transfers' : 'Booking';
+        const subjectLabel = isChauffeur ? 'Chauffeur Hire'
+            : booking.trip_selection === 'roundtrip' ? 'Round Trip'
+                : booking.trip_selection === 'both' ? 'Transfers' : 'Booking';
         const reference = bookingReference(id);
 
         await sendEmail({
@@ -435,6 +478,8 @@ export async function confirmBookingAction(id: string, booking: ConfirmBookingIn
                 returnDropoff: booking.return_dropoff_location,
                 returnFlightNumber: booking.return_flight_number,
                 adminNotes: booking.admin_notes,
+                isChauffeur,
+                itinerary: booking.customer_message,
             }),
         });
     } catch (e) {

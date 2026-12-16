@@ -234,6 +234,11 @@ export default function CRMPage() {
                 return_datetime: confirmForm.return_datetime,
                 return_flight_number: confirmForm.return_flight_number,
                 admin_notes: confirmForm.admin_notes,
+                /* From the booking row, not confirmForm: the confirm modal
+                 * does not edit these. They tell the confirmation email that
+                 * this is a chauffeur hire and carry its itinerary. */
+                service_type: confirmBooking.service_type,
+                customer_message: confirmBooking.customer_message,
             });
             setBookings(bookings.map(b => b.id === confirmBooking.id ? { ...b, ...confirmForm, status: 'confirmed', has_return_trip: confirmForm.trip_selection !== 'outbound' } : b));
             setConfirmResult({ ok: true, msg: 'Confirmed — email sent to client.' });

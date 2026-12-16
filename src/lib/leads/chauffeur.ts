@@ -68,6 +68,21 @@ export function chauffeurServiceType(hoursLabel: string): string {
     return hoursLabel ? `Chauffeur service — ${hoursLabel}` : 'Chauffeur service';
 }
 
+/**
+ * Whether a stored booking is a chauffeur hire.
+ *
+ * `trip_selection` cannot say so — it has to stay 'outbound' — so `service_type`
+ * is the marker, and chauffeurServiceType above is the only thing that writes
+ * it. Kept beside that function so the two cannot drift apart.
+ *
+ * Matches the prefix rather than the whole value because the hours are
+ * appended ("Chauffeur service — 8 hours"), and ignores case so a value an
+ * admin has retyped by hand in the CRM's edit modal still registers.
+ */
+export function isChauffeurServiceType(serviceType: string | null | undefined): boolean {
+    return (serviceType || '').trim().toLowerCase().startsWith('chauffeur service');
+}
+
 /** Drops blank rows, caps each field and caps the list. */
 export function normaliseChauffeurStops(stops: readonly ChauffeurStop[]): ChauffeurStop[] {
     return stops
