@@ -2,6 +2,17 @@
 
 import { useState, useMemo } from 'react';
 import { createManualLeadAction } from '@/app/actions/crm';
+import {
+    CHAUFFEUR_HOUR_OPTIONS,
+    CHAUFFEUR_STOP_TIME_OPTIONS,
+    MAX_CHAUFFEUR_STOPS,
+    chauffeurDropoff,
+    chauffeurHoursLabel,
+    chauffeurServiceType,
+    composeChauffeurSummary,
+    normaliseChauffeurStops,
+    type ChauffeurStop,
+} from '@/lib/leads/chauffeur';
 
 interface AddLeadModalProps {
     isOpen: boolean;
@@ -29,14 +40,32 @@ export default function AddLeadModal({
     const [flightNumber, setFlightNumber] = useState('');
     const [sourceForm, setSourceForm] = useState('WhatsApp');
     const [status, setStatus] = useState<'pending' | 'confirmed' | 'cancelled'>('confirmed');
-    const [tripSelection, setTripSelection] = useState<'outbound' | 'both' | 'roundtrip'>('outbound');
-    
+
+    /* What the admin picked. 'chauffeur' is a fourth choice in this form only:
+     * it is never written to trip_selection, which stays 'outbound' because
+     * confirmBookingAction reads any other value as "has a return leg". */
+    const [tripMode, setTripMode] = useState<'outbound' | 'both' | 'roundtrip' | 'chauffeur'>('outbound');
+    const isChauffeur = tripMode === 'chauffeur';
+    const tripSelection: 'outbound' | 'both' | 'roundtrip' = isChauffeur ? 'outbound' : tripMode;
+
     // Return trip fields
     const [returnPickupLocation, setReturnPickupLocation] = useState('');
     const [returnDropoffLocation, setReturnDropoffLocation] = useState('');
     const [returnDatetime, setReturnDatetime] = useState('');
     const [returnFlightNumber, setReturnFlightNumber] = useState('');
-    
+
+    // Chauffeur hire fields — hours at disposal, where the day ends, and the stops
+    const [chauffeurHours, setChauffeurHours] = useState('');
+    const [chauffeurFinish, setChauffeurFinish] = useState('');
+    const [stops, setStops] = useState<ChauffeurStop[]>([{ location: '', hours: '' }]);
+
+    const updateStop = (index: number, patch: Partial<ChauffeurStop>) =>
+        setStops(current => current.map((s, i) => (i === index ? { ...s, ...patch } : s)));
+    const addStop = () =>
+        setStops(current => (current.length >= MAX_CHAUFFEUR_STOPS ? current : [...current, { location: '', hours: '' }]));
+    const removeStop = (index: number) =>
+        setStops(current => (current.length <= 1 ? current : current.filter((_, i) => i !== index)));
+
     const [adminNotes, setAdminNotes] = useState('');
     
     const [loading, setLoading] = useState(false);
@@ -72,7 +101,12 @@ export default function AddLeadModal({
             setErrorMsg('Customer name is required.');
             return;
         }
-        if (!pickupLocation.trim() || !dropoffLocation.trim()) {
+        if (isChauffeur) {
+            if (!pickupLocation.trim()) {
+                setErrorMsg('A start location is required.');
+                return;
+            }
+        } else if (!pickupLocation.trim() || !dropoffLocation.trim()) {
             setErrorMsg('Pickup and drop-off locations are required.');
             return;
         }
@@ -89,13 +123,23 @@ export default function AddLeadModal({
 
         setLoading(true);
 
+        /* A chauffeur hire has no drop-off, so the day's end stands in for one:
+         * the finish location if given, otherwise back at the start. The
+         * itinerary itself goes into service_type and customer_message, which
+         * is exactly what a website chauffeur booking records. */
+        const chauffeurStops = isChauffeur ? normaliseChauffeurStops(stops) : [];
+        const hoursLabel = isChauffeur ? chauffeurHoursLabel(chauffeurHours) : '';
+        const effectiveDropoff = isChauffeur
+            ? chauffeurDropoff(pickupLocation.trim(), chauffeurFinish.trim())
+            : dropoffLocation.trim();
+
         try {
             const res = await createManualLeadAction({
                 full_name: fullName.trim(),
                 email: email.trim() || undefined,
                 phone: phone.trim() || undefined,
                 pickup_location: pickupLocation.trim(),
-                dropoff_location: dropoffLocation.trim(),
+                dropoff_location: effectiveDropoff,
                 booking_datetime: bookingDatetime,
                 passengers: Number(passengers) || 1,
                 luggage: luggage.trim() || undefined,
@@ -109,6 +153,17 @@ export default function AddLeadModal({
                 return_datetime: hasReturn ? returnDatetime : undefined,
                 return_flight_number: hasReturn ? returnFlightNumber.trim() : undefined,
                 admin_notes: adminNotes.trim() || undefined,
+                ...(isChauffeur
+                    ? {
+                          service_type: chauffeurServiceType(hoursLabel),
+                          customer_message: composeChauffeurSummary({
+                              hoursLabel,
+                              start: pickupLocation.trim(),
+                              stops: chauffeurStops,
+                              finish: chauffeurFinish.trim(),
+                          }),
+                      }
+                    : {}),
             });
 
             if (res.success && res.data) {
@@ -278,17 +333,18 @@ export default function AddLeadModal({
                         <label className="block text-[10px] font-black uppercase tracking-widest text-gray-400 mb-3">
                             Trip Type
                         </label>
-                        <div className="grid grid-cols-3 gap-3">
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                             {[
                                 { value: 'outbound', label: 'One-Way Transfer', desc: 'Single trip' },
                                 { value: 'both', label: 'Two Transfers', desc: 'Two distinct legs' },
                                 { value: 'roundtrip', label: 'Round Trip', desc: 'Outbound + Return' },
+                                { value: 'chauffeur', label: 'Chauffeur Only', desc: 'By the hour, own stops' },
                             ].map(opt => (
                                 <button
                                     key={opt.value}
                                     type="button"
-                                    onClick={() => setTripSelection(opt.value as any)}
-                                    className={`text-left p-4 rounded-2xl border-2 transition-all ${tripSelection === opt.value ? 'border-gold bg-gold/10' : 'border-gray-100 hover:border-gray-200'}`}
+                                    onClick={() => setTripMode(opt.value as any)}
+                                    className={`text-left p-4 rounded-2xl border-2 transition-all ${tripMode === opt.value ? 'border-gold bg-gold/10' : 'border-gray-100 hover:border-gray-200'}`}
                                 >
                                     <p className="font-black text-navy text-sm">{opt.label}</p>
                                     <p className="text-[10px] text-gray-400 font-semibold mt-0.5">{opt.desc}</p>
@@ -300,38 +356,43 @@ export default function AddLeadModal({
                     {/* Section 4: Outbound Transfer Details */}
                     <div className="p-5 bg-[#F8FAFC] rounded-2xl border border-gray-100 space-y-4">
                         <p className="text-[10px] font-black uppercase tracking-widest text-gold">
-                            {tripSelection === 'roundtrip' ? 'Outbound Trip' : tripSelection === 'both' ? 'Transfer 1' : 'Transfer Details'}
+                            {tripMode === 'roundtrip' ? 'Outbound Trip'
+                                : tripMode === 'both' ? 'Transfer 1'
+                                    : tripMode === 'chauffeur' ? 'Chauffeur Hire'
+                                        : 'Transfer Details'}
                         </p>
                         <div className="grid grid-cols-2 gap-4">
                             <div className="col-span-2">
                                 <label className="block text-[10px] font-black uppercase tracking-widest text-gray-400 mb-2">
-                                    Pickup Location <span className="text-red-500">*</span>
+                                    {isChauffeur ? 'Start Location' : 'Pickup Location'} <span className="text-red-500">*</span>
                                 </label>
                                 <input
                                     type="text"
                                     required
                                     value={pickupLocation}
                                     onChange={e => setPickupLocation(e.target.value)}
-                                    placeholder="e.g. Rome Fiumicino Airport (FCO)"
+                                    placeholder={isChauffeur ? 'e.g. Hotel Brunelleschi, Florence' : 'e.g. Rome Fiumicino Airport (FCO)'}
                                     className="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm font-semibold text-navy focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20"
                                 />
                             </div>
-                            <div className="col-span-2">
-                                <label className="block text-[10px] font-black uppercase tracking-widest text-gray-400 mb-2">
-                                    Drop-off Location <span className="text-red-500">*</span>
-                                </label>
-                                <input
-                                    type="text"
-                                    required
-                                    value={dropoffLocation}
-                                    onChange={e => setDropoffLocation(e.target.value)}
-                                    placeholder="e.g. Hotel Artemide, Rome"
-                                    className="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm font-semibold text-navy focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20"
-                                />
-                            </div>
+                            {!isChauffeur && (
+                                <div className="col-span-2">
+                                    <label className="block text-[10px] font-black uppercase tracking-widest text-gray-400 mb-2">
+                                        Drop-off Location <span className="text-red-500">*</span>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        required
+                                        value={dropoffLocation}
+                                        onChange={e => setDropoffLocation(e.target.value)}
+                                        placeholder="e.g. Hotel Artemide, Rome"
+                                        className="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm font-semibold text-navy focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20"
+                                    />
+                                </div>
+                            )}
                             <div>
                                 <label className="block text-[10px] font-black uppercase tracking-widest text-gray-400 mb-2">
-                                    Trip Date &amp; Time <span className="text-red-500">*</span>
+                                    {isChauffeur ? 'Start Date & Time' : 'Trip Date & Time'} <span className="text-red-500">*</span>
                                 </label>
                                 <input
                                     type="datetime-local"
@@ -374,6 +435,100 @@ export default function AddLeadModal({
                             </div>
                         </div>
                     </div>
+
+                    {/* Section 4b: Chauffeur Hire Details (hours + stops) */}
+                    {isChauffeur && (
+                        <div className="p-5 bg-[#F8FAFC] rounded-2xl border border-gray-100 space-y-4">
+                            <div className="flex items-baseline justify-between gap-3">
+                                <p className="text-[10px] font-black uppercase tracking-widest text-gold">Hours &amp; Stops</p>
+                                <p className="text-[10px] font-semibold text-gray-400">Saved to the lead as its itinerary</p>
+                            </div>
+                            <div className="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label className="block text-[10px] font-black uppercase tracking-widest text-gray-400 mb-2">
+                                        Hours Requested
+                                    </label>
+                                    <select
+                                        value={chauffeurHours}
+                                        onChange={e => setChauffeurHours(e.target.value)}
+                                        className="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm font-bold text-navy bg-white focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20"
+                                    >
+                                        <option value="">Select hours</option>
+                                        {CHAUFFEUR_HOUR_OPTIONS.map(opt => (
+                                            <option key={opt.value} value={opt.value}>{opt.label}</option>
+                                        ))}
+                                    </select>
+                                </div>
+                                <div>
+                                    <label className="block text-[10px] font-black uppercase tracking-widest text-gray-400 mb-2">
+                                        Finish At <span className="normal-case text-gray-300 font-semibold">(optional)</span>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        value={chauffeurFinish}
+                                        onChange={e => setChauffeurFinish(e.target.value)}
+                                        placeholder="Leave empty to return to the start"
+                                        className="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm font-semibold text-navy focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20"
+                                    />
+                                </div>
+                            </div>
+
+                            <div className="space-y-3">
+                                <label className="block text-[10px] font-black uppercase tracking-widest text-gray-400">
+                                    Stops Along The Way
+                                </label>
+                                {stops.map((stop, i) => (
+                                    <div key={i} className="flex flex-col sm:flex-row gap-2">
+                                        <input
+                                            type="text"
+                                            value={stop.location}
+                                            onChange={e => updateStop(i, { location: e.target.value })}
+                                            placeholder={`Stop ${i + 1} — e.g. Lucca`}
+                                            aria-label={`Stop ${i + 1} location`}
+                                            className="flex-1 px-4 py-3 border border-gray-200 rounded-xl text-sm font-semibold text-navy focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20"
+                                        />
+                                        <select
+                                            value={stop.hours}
+                                            onChange={e => updateStop(i, { hours: e.target.value })}
+                                            aria-label={`Time at stop ${i + 1}`}
+                                            className="px-4 py-3 border border-gray-200 rounded-xl text-sm font-bold text-navy bg-white sm:w-44 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20"
+                                        >
+                                            <option value="">Time there</option>
+                                            {CHAUFFEUR_STOP_TIME_OPTIONS.map(opt => (
+                                                <option key={opt} value={opt}>{opt}</option>
+                                            ))}
+                                        </select>
+                                        <button
+                                            type="button"
+                                            onClick={() => removeStop(i)}
+                                            disabled={stops.length <= 1}
+                                            aria-label={`Remove stop ${i + 1}`}
+                                            className="px-4 py-3 rounded-xl border border-gray-200 bg-white text-gray-400 font-bold text-sm hover:bg-gray-50 hover:text-red-500 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                                        >
+                                            ✕
+                                        </button>
+                                    </div>
+                                ))}
+                                {stops.length < MAX_CHAUFFEUR_STOPS && (
+                                    <button
+                                        type="button"
+                                        onClick={addStop}
+                                        className="text-xs font-black uppercase tracking-widest text-gold hover:text-navy transition-all"
+                                    >
+                                        + Add Another Stop
+                                    </button>
+                                )}
+                                <p className="text-[11px] text-gray-400 font-semibold leading-relaxed">
+                                    No drop-off is needed. The lead is filed as finishing{' '}
+                                    {chauffeurFinish.trim()
+                                        ? <span className="text-navy">at {chauffeurFinish.trim()}</span>
+                                        : pickupLocation.trim()
+                                            ? <span className="text-navy">back at {pickupLocation.trim()}</span>
+                                            : 'back at the start'}.
+                                </p>
+                            </div>
+                        </div>
+                    )}
 
                     {/* Section 5: Return Transfer Details (if roundtrip/both) */}
                     {tripSelection !== 'outbound' && (

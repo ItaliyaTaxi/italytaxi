@@ -517,6 +517,13 @@ export interface CreateManualLeadInput {
     return_datetime?: string;
     return_flight_number?: string;
     admin_notes?: string;
+    /* Carry the same two columns a website lead uses, so a chauffeur hire
+     * entered by hand records its itinerary exactly the way the public form
+     * does. Both are display-and-search only in the CRM and in the emails —
+     * nothing branches on their value. Omitted on an ordinary transfer, where
+     * they stay null and the row is byte-identical to before. */
+    service_type?: string;
+    customer_message?: string;
 }
 
 export async function createManualLeadAction(input: CreateManualLeadInput) {
@@ -546,6 +553,8 @@ export async function createManualLeadAction(input: CreateManualLeadInput) {
             return_datetime: input.has_return_trip ? (input.return_datetime || null) : null,
             return_flight_number: input.has_return_trip ? (input.return_flight_number || null) : null,
             admin_notes: input.admin_notes || null,
+            service_type: input.service_type || null,
+            customer_message: input.customer_message || null,
         };
 
         let { data, error } = await supabase.from('bookings').insert([payload]).select('*').single();

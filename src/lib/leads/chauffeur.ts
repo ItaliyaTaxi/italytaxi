@@ -1,0 +1,100 @@
+/* ────────────────────────────────────────────────────────────────────────────
+ * Chauffeur-hire record shape.
+ *
+ * A chauffeur booking has no drop-off: the customer hires the car and driver
+ * for a number of hours and sets their own stops. Nothing downstream was
+ * changed to accommodate that — the itinerary travels in `service_type` and
+ * `customer_message`, which already exist, are already shown in the CRM and in
+ * both emails, and are read by nothing that branches on their value.
+ *
+ * `trip_selection` must stay 'outbound' for a chauffeur lead: crm.ts treats
+ * any other value as "has a return leg" and would render an empty return block
+ * in the customer's confirmation email.
+ *
+ * This module exists so a chauffeur lead typed into the CRM by hand is
+ * indistinguishable from one submitted on the website. The same composition
+ * is currently inlined in src/app/actions/booking.ts (the public form's
+ * action), which is deliberately left untouched; the two must stay in step,
+ * and composeChauffeurSummary is verified against it by replay.
+ * ──────────────────────────────────────────────────────────────────────────── */
+
+export interface ChauffeurStop {
+    location: string;
+    hours: string;
+}
+
+/** Hour choices offered for the hire itself. Values are stored verbatim. */
+export const CHAUFFEUR_HOUR_OPTIONS: { value: string; label: string }[] = [
+    ...['2', '3', '4', '5', '6', '7', '8', '9', '10'].map((h) => ({
+        value: h,
+        label: `${h} hours`,
+    })),
+    { value: 'Full day (10+)', label: 'Full day (10+ hours)' },
+    { value: 'Not sure yet', label: 'Not sure yet' },
+];
+
+/** Time-at-stop choices. Values are stored verbatim. */
+export const CHAUFFEUR_STOP_TIME_OPTIONS: string[] = [
+    '30 minutes',
+    ...['1', '2', '3', '4', '5'].map((h) => `${h} hour${h === '1' ? '' : 's'}`),
+    'Just passing through',
+];
+
+/** Most stops accepted on one itinerary. */
+export const MAX_CHAUFFEUR_STOPS = 8;
+
+/** "4" reads as "4 hours"; "Full day (10+)" and "Not sure yet" read as-is. */
+export function chauffeurHoursLabel(raw: string): string {
+    const value = (raw || '').trim();
+    return /^\d+$/.test(value) ? `${value} hours` : value;
+}
+
+/** Goes into `service_type`, where the CRM lists and searches it. */
+export function chauffeurServiceType(hoursLabel: string): string {
+    return hoursLabel ? `Chauffeur service — ${hoursLabel}` : 'Chauffeur service';
+}
+
+/** Goes into `customer_message`, which both the CRM and the client email
+ *  render with whitespace preserved, so the line breaks survive. */
+export function composeChauffeurSummary(input: {
+    hoursLabel: string;
+    start: string;
+    stops: ChauffeurStop[];
+    finish: string;
+}): string {
+    const lines = ['Chauffeur hire — car and driver at disposal, no fixed drop-off.'];
+    if (input.hoursLabel) lines.push(`Hours requested: ${input.hoursLabel}`);
+    if (input.start) lines.push(`Starts at: ${input.start}`);
+    if (input.stops.length > 0) {
+        lines.push('Stops:');
+        input.stops.forEach((s, i) => {
+            lines.push(`  ${i + 1}. ${s.location}${s.hours ? ` — ${s.hours}` : ''}`);
+        });
+    }
+    lines.push(input.finish ? `Finishes at: ${input.finish}` : 'Finishes back at the start.');
+    return lines.join('\n');
+}
+
+/* Stands in for the missing drop-off, for validation and for the record.
+ *
+ * Deliberately "Back at X" rather than a bare repeat of the start. antiSpam's
+ * `nameLooksDerived` refuses a booking when pickup and drop-off are identical,
+ * a single bare word, and equal to the passenger's name — narrow, but a
+ * chauffeur day that starts and ends in one city would make that the normal
+ * shape, and a customer actually called Florence hiring a car in Florence
+ * would have been told to "provide the passenger's name". The prefix keeps the
+ * two ends distinct, and reads correctly under the "Finishes" label. */
+export function chauffeurDropoff(start: string, finish: string): string {
+    const end = (finish || '').trim();
+    if (end) return end;
+    const from = (start || '').trim();
+    return from ? `Back at ${from}` : '';
+}
+
+/** Drops blank rows and caps the list, matching the public form's handling. */
+export function normaliseChauffeurStops(stops: ChauffeurStop[]): ChauffeurStop[] {
+    return stops
+        .map((s) => ({ location: (s.location || '').trim(), hours: (s.hours || '').trim() }))
+        .filter((s) => s.location.length > 0)
+        .slice(0, MAX_CHAUFFEUR_STOPS);
+}
