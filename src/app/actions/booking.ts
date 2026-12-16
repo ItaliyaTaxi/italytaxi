@@ -1,6 +1,7 @@
 'use server';
 
 import { headers } from 'next/headers';
+import { buildChauffeurRecord, chauffeurStopsFromFields } from '@/lib/leads/chauffeur';
 import { createLead } from '@/lib/leads/createLead';
 import { leadBrands, sendLeadNotifications } from '@/lib/leads/notify';
 import type { LeadInput } from '@/lib/leads/types';
@@ -76,9 +77,9 @@ export async function submitBooking(_prevState: unknown, formData: FormData) {
      * their own stops, so there is no drop-off to collect. Everything
      * downstream — checkBooking, createLead, the CRM — requires one, so the
      * day's end stands in for it: the finish location if given, otherwise back
-     * at the start. The form posts the same fallback in a hidden field; this
-     * repeats it server-side so a submission that skipped the form still
-     * validates.
+     * at the start. The form deliberately posts no drop-off at all for a
+     * chauffeur hire, hidden or otherwise; deriving it only here means the
+     * form and a direct POST behave identically.
      *
      * The itinerary itself goes into service_type and customer_message, which
      * already exist, are already shown in the CRM and both emails, and are
@@ -86,56 +87,26 @@ export async function submitBooking(_prevState: unknown, formData: FormData) {
      * and `trip_selection` is deliberately left as 'outbound' — crm.ts treats
      * any other value as "has a return leg" and would render an empty return
      * block in the customer's confirmation email.
+     *
+     * The derivation — field caps, hours label, itinerary text and the
+     * stand-in drop-off — lives in lib/leads/chauffeur.ts, which the CRM's
+     * manual entry calls too, so a hand-typed chauffeur lead and a website one
+     * record identically.
      */
-    const capped = (value: FormDataEntryValue | null, max: number) =>
-        ((value as string) || '').toString().trim().slice(0, max);
+    const chauffeur = isChauffeur
+        ? buildChauffeurRecord({
+              hours: formData.get('chauffeur_hours'),
+              finish: formData.get('chauffeur_finish'),
+              start: pickup,
+              stops: chauffeurStopsFromFields(
+                  formData.getAll('stop_location'),
+                  formData.getAll('stop_hours'),
+              ),
+          })
+        : null;
 
-    const chauffeurHoursRaw = capped(formData.get('chauffeur_hours'), 40);
-    const chauffeurFinish = capped(formData.get('chauffeur_finish'), 300);
-
-    const stopLocations = formData.getAll('stop_location').map((v) => capped(v, 200));
-    const stopHours = formData.getAll('stop_hours').map((v) => capped(v, 40));
-    const chauffeurStops = stopLocations
-        .map((location, i) => ({ location, hours: stopHours[i] ?? '' }))
-        .filter((s) => s.location.length > 0)
-        .slice(0, 8);
-
-    /** "4" reads as "4 hours"; "Full day (10+)" and "Not sure yet" read as-is. */
-    const hoursLabel = /^\d+$/.test(chauffeurHoursRaw)
-        ? `${chauffeurHoursRaw} hours`
-        : chauffeurHoursRaw;
-
-    const chauffeurSummary = (() => {
-        if (!isChauffeur) return '';
-        const lines = ['Chauffeur hire — car and driver at disposal, no fixed drop-off.'];
-        if (hoursLabel) lines.push(`Hours requested: ${hoursLabel}`);
-        if (pickup) lines.push(`Starts at: ${pickup}`);
-        if (chauffeurStops.length > 0) {
-            lines.push('Stops:');
-            chauffeurStops.forEach((s, i) => {
-                lines.push(`  ${i + 1}. ${s.location}${s.hours ? ` — ${s.hours}` : ''}`);
-            });
-        }
-        lines.push(chauffeurFinish ? `Finishes at: ${chauffeurFinish}` : 'Finishes back at the start.');
-        return lines.join('\n');
-    })();
-
-    /* Stands in for the missing drop-off, for validation and for the record.
-     *
-     * Deliberately "Back at X" rather than a bare repeat of the pickup.
-     * antiSpam's `nameLooksDerived` refuses a booking when pickup and drop-off
-     * are identical, a single bare word, and equal to the passenger's name —
-     * narrow, but a chauffeur day that starts and ends in one city would make
-     * that the normal shape rather than a rare one, and a customer actually
-     * called Florence hiring a car in Florence would have been told to
-     * "provide the passenger's name". The prefix keeps the two ends distinct,
-     * and reads correctly under the "Finishes" label in both emails.
-     *
-     * Synthesised only here, never in the form, so there is one source of
-     * truth and a submission that bypassed the form behaves identically. */
-    const effectiveDropoff = isChauffeur
-        ? (chauffeurFinish || (pickup ? `Back at ${pickup}` : ''))
-        : dropoff;
+    /** Stands in for the missing drop-off, for validation and for the record. */
+    const effectiveDropoff = chauffeur ? chauffeur.dropoffLocation : dropoff;
 
     /* ─────────── Gate: nothing below this reaches the CRM or email ───────────
      *
@@ -233,12 +204,10 @@ export async function submitBooking(_prevState: unknown, formData: FormData) {
         bookingDatetime: datetime,
         flightNumber: flightNumber || undefined,
         tripType,
-        ...(isChauffeur
+        ...(chauffeur
             ? {
-                  serviceType: hoursLabel
-                      ? `Chauffeur service — ${hoursLabel}`
-                      : 'Chauffeur service',
-                  customerMessage: chauffeurSummary,
+                  serviceType: chauffeur.serviceType,
+                  customerMessage: chauffeur.summary,
               }
             : {}),
         hasReturnTrip: returnTrip,

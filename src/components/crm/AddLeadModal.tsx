@@ -6,11 +6,7 @@ import {
     CHAUFFEUR_HOUR_OPTIONS,
     CHAUFFEUR_STOP_TIME_OPTIONS,
     MAX_CHAUFFEUR_STOPS,
-    chauffeurDropoff,
-    chauffeurHoursLabel,
-    chauffeurServiceType,
-    composeChauffeurSummary,
-    normaliseChauffeurStops,
+    buildChauffeurRecord,
     type ChauffeurStop,
 } from '@/lib/leads/chauffeur';
 
@@ -125,13 +121,18 @@ export default function AddLeadModal({
 
         /* A chauffeur hire has no drop-off, so the day's end stands in for one:
          * the finish location if given, otherwise back at the start. The
-         * itinerary itself goes into service_type and customer_message, which
-         * is exactly what a website chauffeur booking records. */
-        const chauffeurStops = isChauffeur ? normaliseChauffeurStops(stops) : [];
-        const hoursLabel = isChauffeur ? chauffeurHoursLabel(chauffeurHours) : '';
-        const effectiveDropoff = isChauffeur
-            ? chauffeurDropoff(pickupLocation.trim(), chauffeurFinish.trim())
-            : dropoffLocation.trim();
+         * itinerary itself goes into service_type and customer_message. Built
+         * by the same function the public form's action uses, so a lead typed
+         * in here is indistinguishable from one booked on the website. */
+        const chauffeur = isChauffeur
+            ? buildChauffeurRecord({
+                  hours: chauffeurHours,
+                  finish: chauffeurFinish,
+                  start: pickupLocation.trim(),
+                  stops,
+              })
+            : null;
+        const effectiveDropoff = chauffeur ? chauffeur.dropoffLocation : dropoffLocation.trim();
 
         try {
             const res = await createManualLeadAction({
@@ -153,15 +154,10 @@ export default function AddLeadModal({
                 return_datetime: hasReturn ? returnDatetime : undefined,
                 return_flight_number: hasReturn ? returnFlightNumber.trim() : undefined,
                 admin_notes: adminNotes.trim() || undefined,
-                ...(isChauffeur
+                ...(chauffeur
                     ? {
-                          service_type: chauffeurServiceType(hoursLabel),
-                          customer_message: composeChauffeurSummary({
-                              hoursLabel,
-                              start: pickupLocation.trim(),
-                              stops: chauffeurStops,
-                              finish: chauffeurFinish.trim(),
-                          }),
+                          service_type: chauffeur.serviceType,
+                          customer_message: chauffeur.summary,
                       }
                     : {}),
             });
