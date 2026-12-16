@@ -70,16 +70,25 @@ export default function Navbar() {
         { name: 'Rome Ciampino', path: '/airport/rome-ciampino' },
         { name: 'Milan Malpensa', path: '/airport/milan-malpensa' },
         { name: 'Milan Linate', path: '/airport/milan-linate' },
+        /* Grouped with the other two Milan airports deliberately: the page
+         * itself is "Bergamo Airport (BGY)", but the searches that reach it
+         * are Milan-framed ("bergamo airport transfer milan", "milano bergamo
+         * transfer"), and page-data.ts already names it Milan Bergamo. */
+        { name: 'Milan Bergamo', path: '/airport/bergamo' },
         { name: 'Venice Marco Polo', path: '/airport/venice' },
+        { name: 'Treviso Airport', path: '/airport/treviso' },
         { name: 'Naples Airport', path: '/airport/naples' },
         { name: 'Florence Airport', path: '/airport/florence' },
         { name: 'Bologna Marconi', path: '/airport/bologna-marconi' },
         { name: 'Pisa Airport', path: '/airport/pisa' },
         { name: 'Verona Airport', path: '/airport/verona' },
+        { name: 'Turin Airport', path: '/airport/turin' },
         { name: 'Palermo Airport', path: '/airport/palermo' },
         { name: 'Catania Airport', path: '/airport/catania-fontanarossa' },
         { name: 'Bari Airport', path: '/airport/bari' },
         { name: 'Genoa Airport', path: '/airport/genoa' },
+        { name: 'Olbia Costa Smeralda', path: '/airport/olbia' },
+        { name: 'Cagliari Airport', path: '/airport/cagliari' },
     ];
 
     // Kept in sync with `cities` in src/lib/page-data.ts — the actual source
